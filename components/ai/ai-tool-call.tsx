@@ -36,9 +36,7 @@ export function AIToolCall({
       <m.div
         initial={{ opacity: 0, y: 6 }}
         animate={
-          status === "error"
-            ? { opacity: 1, y: 0, x: [-3, 3, -2, 0] }
-            : { opacity: 1, y: 0, x: 0 }
+          status === "error" ? { opacity: 1, y: 0, x: [-3, 3, -2, 0] } : { opacity: 1, y: 0, x: 0 }
         }
         transition={status === "error" ? { duration: 0.32 } : SPRING_SNAPPY}
         data-glass-surface="ai-tool-call"

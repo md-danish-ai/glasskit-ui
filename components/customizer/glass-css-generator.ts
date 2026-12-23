@@ -1,33 +1,6 @@
-export type GlassConfig = {
-  rgb: string; // e.g. "255, 255, 255"
-  alpha: number; // 0 to 1
-  blur: number; // 0 to 40 (px)
-  outlineAlpha: number; // 0 to 1
-  radius: number; // 0 to 32 (px)
-  shadowEnabled: boolean;
-};
+import type { BackdropTheme, GlassConfig } from "@app-types/glass";
 
-export type BackdropTheme =
-  | "daylight"
-  | "tahoe"
-  | "vision"
-  | "linear"
-  | "stripe"
-  | "emerald"
-  | "amber"
-  | "topo"
-  | "architect"
-  | "obsidian"
-  | "sonoma"
-  | "sakura"
-  | "raycast"
-  | "nord"
-  | "matcha"
-  | "synthwave"
-  | "terrazzo"
-  | "copper"
-  | "oceanic"
-  | "prism";
+export type { BackdropTheme, GlassConfig };
 
 export const DEFAULT_GLASS_CONFIG: GlassConfig = {
   rgb: "255, 255, 255",

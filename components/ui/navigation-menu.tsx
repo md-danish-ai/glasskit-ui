@@ -55,7 +55,7 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}
-      <ChevronDownIcon className="relative top-[1px] ml-1 size-3.5 transition duration-200 group-data-[state=open]:rotate-180" />
+      <ChevronDownIcon className="relative top-px ml-1 size-3.5 transition duration-200 group-data-[state=open]:rotate-180" />
     </NavigationMenuPrimitive.Trigger>
   );
 }

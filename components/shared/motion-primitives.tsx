@@ -168,10 +168,7 @@ export function RippleSurface({
   };
 
   return (
-    <div
-      onClick={handleClick}
-      className={cn("relative overflow-hidden", className)}
-    >
+    <div onClick={handleClick} className={cn("relative overflow-hidden", className)}>
       {children}
       <AnimatePresence>
         {ripples.map((ripple) => (

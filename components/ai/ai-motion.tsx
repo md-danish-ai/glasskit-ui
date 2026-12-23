@@ -3,13 +3,7 @@
 import { m } from "motion/react";
 import { cn } from "@lib/utils";
 
-export function TextShimmer({
-  children,
-  className,
-}: {
-  children: string;
-  className?: string;
-}) {
+export function TextShimmer({ children, className }: { children: string; className?: string }) {
   return (
     <m.span
       animate={{ backgroundPositionX: ["100%", "-100%"] }}
@@ -58,10 +52,7 @@ export function StreamingCaret({ className }: { className?: string }) {
       aria-hidden="true"
       animate={{ opacity: [1, 0.15, 1] }}
       transition={{ duration: 0.85, repeat: Infinity, ease: "easeInOut" }}
-      className={cn(
-        "ml-1 inline-block h-4 w-1.5 rounded-full bg-current align-middle",
-        className
-      )}
+      className={cn("ml-1 inline-block h-4 w-1.5 rounded-full bg-current align-middle", className)}
     />
   );
 }

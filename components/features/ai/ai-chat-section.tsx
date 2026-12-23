@@ -24,12 +24,7 @@ import {
 } from "@ui/message-scroller";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { AIMessage } from "@components/ai/ai-message";
-import {
-  StreamingCaret,
-  TextShimmer,
-  TypingWave,
-  VoiceWaveform,
-} from "@components/ai/ai-motion";
+import { StreamingCaret, TextShimmer, TypingWave, VoiceWaveform } from "@components/ai/ai-motion";
 import { AIPromptInput } from "@components/ai/ai-prompt-input";
 import { AIToolCall } from "@components/ai/ai-tool-call";
 import { Button } from "@ui/button";
@@ -185,11 +180,7 @@ export function AIChatSection() {
               <span className="text-[11px] uppercase tracking-wider opacity-65">
                 Voice Waveform
               </span>
-              <Button
-                variant="ghost"
-                size="xs"
-                onClick={() => setListening((prev) => !prev)}
-              >
+              <Button variant="ghost" size="xs" onClick={() => setListening((prev) => !prev)}>
                 {listening ? "Pause" : "Listen"}
               </Button>
             </div>

@@ -6,11 +6,7 @@ import { Badge } from "@ui/badge";
 import { KpiCard } from "@ui-cards/kpi-card";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { PageHeader } from "@components/shared/page-header";
-import {
-  ScrollReveal,
-  StaggerGrid,
-  StaggerItem,
-} from "@components/shared/motion-primitives";
+import { ScrollReveal, StaggerGrid, StaggerItem } from "@components/shared/motion-primitives";
 import { GLASS_PRESETS } from "@components/customizer/glass-presets";
 import { useGlassTheme } from "@hooks/use-glass-theme";
 import { DASHBOARD_KPIS } from "@data/dashboard";

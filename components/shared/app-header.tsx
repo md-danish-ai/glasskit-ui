@@ -36,7 +36,7 @@ export function AppHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
               value={activePresetId}
               onSelect={applyPreset}
               size="sm"
-              className="w-[215px]"
+              className="w-53.75"
             />
           </div>
 
