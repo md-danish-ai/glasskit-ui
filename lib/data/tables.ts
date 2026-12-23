@@ -4,7 +4,7 @@ export const COMPONENT_USAGE_ROWS: ComponentUsageRow[] = [
   {
     id: "card",
     component: "Card",
-    category: "Data Display",
+    category: "Tables & Data Display",
     surface: "[data-slot=card]",
     status: "Synced",
     renders: "12.4k",
@@ -12,7 +12,7 @@ export const COMPONENT_USAGE_ROWS: ComponentUsageRow[] = [
   {
     id: "dialog",
     component: "Dialog",
-    category: "Overlays",
+    category: "Dialogs & Overlays",
     surface: "[data-slot=dialog-content]",
     status: "Active",
     renders: "8.2k",
@@ -52,7 +52,7 @@ export const COMPONENT_USAGE_ROWS: ComponentUsageRow[] = [
   {
     id: "sheet",
     component: "Sheet",
-    category: "Overlays",
+    category: "Dialogs & Overlays",
     surface: "[data-slot=sheet-content]",
     status: "Synced",
     renders: "6.4k",
@@ -60,7 +60,7 @@ export const COMPONENT_USAGE_ROWS: ComponentUsageRow[] = [
   {
     id: "popover",
     component: "Popover",
-    category: "Overlays",
+    category: "Dialogs & Overlays",
     surface: "[data-slot=popover-content]",
     status: "Active",
     renders: "7.5k",

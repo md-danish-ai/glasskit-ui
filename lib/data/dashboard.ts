@@ -20,7 +20,7 @@ export const DASHBOARD_KPIS: KpiMetric[] = [
   {
     id: "charts",
     label: "Chart Variants",
-    value: "13",
+    value: "14",
     delta: "Recharts v3",
     trend: "up",
     hint: "Live glass token colors",

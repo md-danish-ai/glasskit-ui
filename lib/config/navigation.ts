@@ -23,9 +23,8 @@ export const NAVIGATION_TREE: NavEntry[] = [
     label: "Dashboard",
     href: "/dashboard",
     icon: "dashboard",
-    description:
-      "KPI overview and every major Recharts visualization styled with live glass tokens.",
-    count: 13,
+    description: "KPI overview and 14 Recharts visualizations styled with live glass tokens.",
+    count: 14,
   },
   {
     id: "components",
@@ -35,7 +34,7 @@ export const NAVIGATION_TREE: NavEntry[] = [
     items: [
       {
         id: "actions",
-        label: "Actions",
+        label: "Buttons & Actions",
         href: "/components/actions",
         icon: "actions",
         description: "Buttons, button groups, badges, toggles, toggle groups, and keyboard hints.",
@@ -61,7 +60,7 @@ export const NAVIGATION_TREE: NavEntry[] = [
       },
       {
         id: "overlays",
-        label: "Overlays",
+        label: "Dialogs & Overlays",
         href: "/components/overlays",
         icon: "overlays",
         description:
@@ -70,7 +69,7 @@ export const NAVIGATION_TREE: NavEntry[] = [
       },
       {
         id: "feedback",
-        label: "Feedback & Loaders",
+        label: "Loaders & Feedback",
         href: "/components/feedback",
         icon: "feedback",
         description:
@@ -79,7 +78,7 @@ export const NAVIGATION_TREE: NavEntry[] = [
       },
       {
         id: "data-display",
-        label: "Data Display",
+        label: "Tables & Data Display",
         href: "/components/data-display",
         icon: "data-display",
         description:
@@ -96,7 +95,7 @@ export const NAVIGATION_TREE: NavEntry[] = [
     items: [
       {
         id: "inputs",
-        label: "AI Inputs",
+        label: "Prompt Inputs",
         href: "/ai/inputs",
         icon: "ai-inputs",
         description:
@@ -114,7 +113,7 @@ export const NAVIGATION_TREE: NavEntry[] = [
       },
       {
         id: "tool-calling",
-        label: "Tool Calling",
+        label: "Tool Calls & Traces",
         href: "/ai/tool-calling",
         icon: "ai-tools",
         description:
