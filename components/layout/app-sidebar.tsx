@@ -23,8 +23,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { Badge } from "@/components/ui/badge";
+} from "@ui/sidebar";
+import { Badge } from "@ui/badge";
 
 export type ShowcaseCategory =
   | "all"

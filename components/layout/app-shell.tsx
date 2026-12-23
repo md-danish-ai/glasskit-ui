@@ -4,14 +4,14 @@ import * as React from "react";
 import {
   SidebarInset,
   SidebarProvider,
-} from "@/components/ui/sidebar";
+} from "@ui/sidebar";
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
+} from "@ui/sheet";
 import { AppSidebar, type ShowcaseCategory } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import {
@@ -19,10 +19,10 @@ import {
   DEFAULT_GLASS_CONFIG,
   type GlassConfig,
   applyGlassConfigToDocument,
-} from "@/components/customizer/glass-css-generator";
-import { type GlassPreset } from "@/components/customizer/glass-presets";
-import { GlassCustomizerTool } from "@/components/customizer/glass-customizer-tool";
-import { ComponentRegistry } from "@/components/showcase/component-registry";
+} from "@components/customizer/glass-css-generator";
+import { type GlassPreset } from "@components/customizer/glass-presets";
+import { GlassCustomizerTool } from "@components/customizer/glass-customizer-tool";
+import { ComponentRegistry } from "@components/showcase/component-registry";
 
 export function AppShell() {
   const [activeCategory, setActiveCategory] =

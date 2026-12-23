@@ -7,7 +7,7 @@ import {
   Panel as ResizablePanelPrimitive,
   Separator as ResizableSeparatorPrimitive,
 } from "react-resizable-panels";
-import { cn } from "@/lib/utils";
+import { cn } from "@lib/utils";
 
 function ResizablePanelGroup({
   className,

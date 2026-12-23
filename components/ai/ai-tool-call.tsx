@@ -2,18 +2,19 @@
 
 import * as React from "react";
 import {
+  AlertCircleIcon,
   CheckCircle2Icon,
   ChevronDownIcon,
   Loader2Icon,
   WrenchIcon,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@lib/utils";
+import { Badge } from "@ui/badge";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+} from "@ui/collapsible";
 
 export function AIToolCall({
   name,
@@ -48,6 +49,8 @@ export function AIToolCall({
             >
               {status === "running" ? (
                 <Loader2Icon className="size-3 animate-spin" />
+              ) : status === "error" ? (
+                <AlertCircleIcon className="size-3" />
               ) : (
                 <CheckCircle2Icon className="size-3 text-emerald-400" />
               )}

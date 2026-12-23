@@ -2,15 +2,15 @@
 
 import * as React from "react";
 import { BotIcon, SparklesIcon, Wand2Icon } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { AIMessage } from "@/components/ai/ai-message";
-import { AIToolCall } from "@/components/ai/ai-tool-call";
-import { AIPromptInput } from "@/components/ai/ai-prompt-input";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ui/card";
+import { Badge } from "@ui/badge";
+import { AIMessage } from "@components/ai/ai-message";
+import { AIToolCall } from "@components/ai/ai-tool-call";
+import { AIPromptInput } from "@components/ai/ai-prompt-input";
 import {
   type GlassConfig,
   generateGlassCss,
-} from "@/components/customizer/glass-css-generator";
+} from "@components/customizer/glass-css-generator";
 
 type ChatEntry = {
   id: string;

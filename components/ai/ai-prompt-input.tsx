@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import { PaperclipIcon, SendHorizontalIcon, SparklesIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@ui/button";
+import { Textarea } from "@ui/textarea";
+import { Badge } from "@ui/badge";
 
 const SUGGESTIONS = [
   "Generate Aurora glass CSS tokens",
@@ -66,7 +66,13 @@ export function AIPromptInput({
         />
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Button variant="ghost" size="icon-sm" type="button" title="Attach file">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              type="button"
+              title="Attach file"
+              aria-label="Attach file"
+            >
               <PaperclipIcon className="size-4" />
             </Button>
             <span className="text-[11px] opacity-65">

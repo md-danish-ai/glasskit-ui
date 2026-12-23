@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "../styles/glass-customizer.css";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@ui/sonner";
 
 export const metadata: Metadata = {
   title: "glasskit-ui — Live Glassmorphism Component Workbench",

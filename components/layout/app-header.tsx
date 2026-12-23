@@ -2,17 +2,17 @@
 
 import * as React from "react";
 import { SearchIcon, SlidersHorizontalIcon, SparklesIcon, XIcon } from "lucide-react";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { SidebarTrigger } from "@ui/sidebar";
+import { Input } from "@ui/input";
+import { Button } from "@ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { GLASS_PRESETS, type GlassPreset } from "@/components/customizer/glass-presets";
+} from "@ui/select";
+import { GLASS_PRESETS, type GlassPreset } from "@components/customizer/glass-presets";
 
 export function AppHeader({
   searchQuery,

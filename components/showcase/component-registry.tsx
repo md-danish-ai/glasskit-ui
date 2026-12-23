@@ -20,17 +20,17 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import type { ShowcaseCategory } from "@/components/layout/app-sidebar";
-import type { GlassConfig } from "@/components/customizer/glass-css-generator";
-import { GLASS_PRESETS, type GlassPreset } from "@/components/customizer/glass-presets";
+import type { ShowcaseCategory } from "@components/layout/app-sidebar";
+import type { GlassConfig } from "@components/customizer/glass-css-generator";
+import { GLASS_PRESETS, type GlassPreset } from "@components/customizer/glass-presets";
 import { AIComponentsSection } from "./ai-components-section";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+} from "@ui/accordion";
+import { Alert, AlertDescription, AlertTitle } from "@ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -41,10 +41,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+} from "@ui/alert-dialog";
+import { AspectRatio } from "@ui/aspect-ratio";
+import { Avatar, AvatarFallback } from "@ui/avatar";
+import { Badge } from "@ui/badge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -52,9 +52,9 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
+} from "@ui/breadcrumb";
+import { Button } from "@ui/button";
+import { Calendar } from "@ui/calendar";
 import {
   Card,
   CardContent,
@@ -62,26 +62,26 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@ui/card";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel";
+} from "@ui/carousel";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/components/ui/chart";
-import { Checkbox } from "@/components/ui/checkbox";
+} from "@ui/chart";
+import { Checkbox } from "@ui/checkbox";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+} from "@ui/collapsible";
 import {
   Command,
   CommandEmpty,
@@ -89,13 +89,13 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command";
+} from "@ui/command";
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuTrigger,
-} from "@/components/ui/context-menu";
+} from "@ui/context-menu";
 import {
   Dialog,
   DialogContent,
@@ -104,7 +104,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
+} from "@ui/dialog";
 import {
   Drawer,
   DrawerClose,
@@ -114,7 +114,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/ui/drawer";
+} from "@ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -122,21 +122,21 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@ui/dropdown-menu";
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/components/ui/hover-card";
-import { Input } from "@/components/ui/input";
+} from "@ui/hover-card";
+import { Input } from "@ui/input";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from "@/components/ui/input-otp";
-import { Kbd } from "@/components/ui/kbd";
-import { Label } from "@/components/ui/label";
+} from "@ui/input-otp";
+import { Kbd } from "@ui/kbd";
+import { Label } from "@ui/label";
 import {
   Menubar,
   MenubarContent,
@@ -145,7 +145,7 @@ import {
   MenubarSeparator,
   MenubarShortcut,
   MenubarTrigger,
-} from "@/components/ui/menubar";
+} from "@ui/menubar";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -153,7 +153,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
+} from "@ui/navigation-menu";
 import {
   Pagination,
   PaginationContent,
@@ -162,28 +162,28 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination";
+} from "@ui/pagination";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { Progress } from "@/components/ui/progress";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+} from "@ui/popover";
+import { Progress } from "@ui/progress";
+import { RadioGroup, RadioGroupItem } from "@ui/radio-group";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/components/ui/resizable";
-import { ScrollArea } from "@/components/ui/scroll-area";
+} from "@ui/resizable";
+import { ScrollArea } from "@ui/scroll-area";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
+} from "@ui/select";
+import { Separator } from "@ui/separator";
 import {
   Sheet,
   SheetContent,
@@ -191,11 +191,11 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Slider } from "@/components/ui/slider";
-import { Spinner } from "@/components/ui/spinner";
-import { Switch } from "@/components/ui/switch";
+} from "@ui/sheet";
+import { Skeleton } from "@ui/skeleton";
+import { Slider } from "@ui/slider";
+import { Spinner } from "@ui/spinner";
+import { Switch } from "@ui/switch";
 import {
   Table,
   TableBody,
@@ -204,16 +204,16 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import { Toggle } from "@/components/ui/toggle";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+} from "@ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
+import { Textarea } from "@ui/textarea";
+import { Toggle } from "@ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@ui/toggle-group";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@ui/tooltip";
 
 const CHART_DATA = [
   { month: "Jan", glass: 186, blur: 80 },

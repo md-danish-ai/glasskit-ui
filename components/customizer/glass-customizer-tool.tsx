@@ -20,13 +20,13 @@ import {
   rgbTripletToHex,
 } from "./glass-css-generator";
 import { BACKDROP_OPTIONS, GLASS_PRESETS, type GlassPreset } from "./glass-presets";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@ui/button";
+import { Badge } from "@ui/badge";
+import { Label } from "@ui/label";
+import { Slider } from "@ui/slider";
+import { Switch } from "@ui/switch";
+import { Separator } from "@ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
 
 type GlassCustomizerToolProps = {
   config: GlassConfig;
@@ -50,6 +50,15 @@ export function GlassCustomizerTool({
   const [copied, setCopied] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const [exportMode, setExportMode] = React.useState<"tokens" | "full">("tokens");
+  const copiedTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
 
   const hexColor = React.useMemo(() => rgbTripletToHex(config.rgb), [config.rgb]);
   const generatedCss = React.useMemo(
@@ -65,7 +74,13 @@ export function GlassCustomizerTool({
       await navigator.clipboard.writeText(generatedCss);
       setCopied(true);
       toast.success("Copied glass CSS to clipboard");
-      setTimeout(() => setCopied(false), 1800);
+      if (copiedTimerRef.current !== null) {
+        clearTimeout(copiedTimerRef.current);
+      }
+      copiedTimerRef.current = setTimeout(() => {
+        setCopied(false);
+        copiedTimerRef.current = null;
+      }, 1800);
     } catch {
       toast.error("Unable to copy CSS automatically");
     }
@@ -92,11 +107,17 @@ export function GlassCustomizerTool({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ css: fullCss }),
       });
-      const data = await res.json();
+      const data: { path?: string; bytes?: number; error?: string } | null = await res
+        .json()
+        .catch(() => null);
       if (!res.ok) {
-        toast.error(data.error ?? "Could not save stylesheet");
+        toast.error(data?.error ?? "Could not save stylesheet");
       } else {
-        toast.success(`Saved to ${data.path} (${data.bytes} bytes)`);
+        toast.success(
+          `Saved to ${data?.path ?? "styles/glass-customizer.css"}${
+            typeof data?.bytes === "number" ? ` (${data.bytes} bytes)` : ""
+          }`
+        );
       }
     } catch {
       toast.error("Failed to reach /api/glass-css");
@@ -352,7 +373,11 @@ export function GlassCustomizerTool({
           </Label>
           <Tabs
             value={exportMode}
-            onValueChange={(v) => setExportMode(v as "tokens" | "full")}
+            onValueChange={(v) => {
+              if (v === "tokens" || v === "full") {
+                setExportMode(v);
+              }
+            }}
           >
             <TabsList className="h-7">
               <TabsTrigger value="tokens" className="px-2 py-0.5 text-[11px]">
