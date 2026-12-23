@@ -5,13 +5,7 @@ import { PaperclipIcon, SendHorizontalIcon, SlidersIcon, SparklesIcon } from "lu
 import { toast } from "sonner";
 import { Badge } from "@ui/badge";
 import { Button } from "@ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/select";
 import { Slider } from "@ui/slider";
 import { Textarea } from "@ui/textarea";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";

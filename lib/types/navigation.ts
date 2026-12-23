@@ -1,10 +1,5 @@
 export type ComponentCategorySlug =
-  | "actions"
-  | "forms"
-  | "navigation"
-  | "overlays"
-  | "feedback"
-  | "data-display";
+  "actions" | "forms" | "navigation" | "overlays" | "feedback" | "data-display";
 
 export type AICategorySlug = "inputs" | "chat" | "tool-calling";
 

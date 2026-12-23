@@ -142,8 +142,7 @@ export const GLASS_PRESETS: GlassPreset[] = [
     description: "Ocean-slate frosted glass over topo rings",
     tone: "dark",
     backdrop: "topo",
-    swatch:
-      "repeating-radial-gradient(circle at 30% 35%, #5eead4 0px, #07131a 4px, #07131a 8px)",
+    swatch: "repeating-radial-gradient(circle at 30% 35%, #5eead4 0px, #07131a 4px, #07131a 8px)",
     config: {
       rgb: "204, 251, 241",
       alpha: 0.14,
@@ -351,8 +350,7 @@ export const GLASS_PRESETS: GlassPreset[] = [
 export const DEFAULT_PRESET: GlassPreset = GLASS_PRESETS[0];
 
 export const BACKDROP_OPTIONS: BackdropOption[] = GLASS_PRESETS.filter(
-  (preset, index, list) =>
-    list.findIndex((item) => item.backdrop === preset.backdrop) === index
+  (preset, index, list) => list.findIndex((item) => item.backdrop === preset.backdrop) === index
 ).map((preset) => ({
   id: preset.backdrop,
   label: preset.backdropLabel ?? preset.name,

@@ -2,13 +2,7 @@
 
 import * as React from "react";
 import { SidebarInset, SidebarProvider } from "@ui/sidebar";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
 import { AppSidebar } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import { CommandPalette } from "./command-palette";
@@ -21,10 +15,10 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
     glassConfig,
     backdrop,
     tone,
+    activePresetId,
     customizerOpen,
     setCustomizerOpen,
     setGlassConfig,
-    setBackdrop,
     setTone,
     applyPreset,
   } = useGlassTheme();
@@ -51,7 +45,7 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
       <Sheet open={customizerOpen} onOpenChange={setCustomizerOpen}>
         <SheetContent side="right" className="w-full sm:max-w-md p-0">
           <SheetHeader className="px-5 pt-5 pb-3 border-b border-white/15">
-            <SheetTitle>Glass Customizer (css.glass)</SheetTitle>
+            <SheetTitle>Glass Customizer</SheetTitle>
             <SheetDescription>
               Adjust transparency, blur, color, outline, shadow, and radius in real time.
             </SheetDescription>
@@ -61,8 +55,8 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
               config={glassConfig}
               backdrop={backdrop}
               tone={tone}
+              activePresetId={activePresetId}
               onConfigChange={setGlassConfig}
-              onBackdropChange={setBackdrop}
               onToneChange={setTone}
               onApplyPreset={applyPreset}
             />

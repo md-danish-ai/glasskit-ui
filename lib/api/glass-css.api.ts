@@ -7,7 +7,7 @@ export async function saveGlassCss(css: string): Promise<SaveGlassCssResponse> {
     body: JSON.stringify({ css }),
   });
 
-  const payload: Partial<SaveGlassCssResponse> & { error?: string } | null = await response
+  const payload: (Partial<SaveGlassCssResponse> & { error?: string }) | null = await response
     .json()
     .catch(() => null);
 

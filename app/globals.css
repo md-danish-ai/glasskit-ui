@@ -109,25 +109,6 @@
 
   body {
     @apply bg-background text-foreground font-sans;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
-}
-
-/* Custom subtle scrollbars for glass surfaces */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.24);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.38);
 }

@@ -31,7 +31,10 @@ export function PageHeader({
               {breadcrumbs.map((crumb, index) => {
                 const isLast = index === breadcrumbs.length - 1;
                 return (
-                  <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-1.5">
+                  <span
+                    key={`${crumb.label}-${index}`}
+                    className="inline-flex items-center gap-1.5"
+                  >
                     <BreadcrumbItem>
                       {isLast || !crumb.href ? (
                         <BreadcrumbPage>{crumb.label}</BreadcrumbPage>

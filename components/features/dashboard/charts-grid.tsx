@@ -108,9 +108,30 @@ export function ChartsGrid() {
             <YAxis fontSize={12} />
             <Tooltip contentStyle={TOOLTIP_STYLE} />
             <Legend />
-            <Area type="monotone" dataKey="views" stackId="1" stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.35} />
-            <Area type="monotone" dataKey="saves" stackId="1" stroke="var(--chart-2)" fill="var(--chart-2)" fillOpacity={0.4} />
-            <Area type="monotone" dataKey="exports" stackId="1" stroke="var(--chart-3)" fill="var(--chart-3)" fillOpacity={0.45} />
+            <Area
+              type="monotone"
+              dataKey="views"
+              stackId="1"
+              stroke="var(--chart-1)"
+              fill="var(--chart-1)"
+              fillOpacity={0.35}
+            />
+            <Area
+              type="monotone"
+              dataKey="saves"
+              stackId="1"
+              stroke="var(--chart-2)"
+              fill="var(--chart-2)"
+              fillOpacity={0.4}
+            />
+            <Area
+              type="monotone"
+              dataKey="exports"
+              stackId="1"
+              stroke="var(--chart-3)"
+              fill="var(--chart-3)"
+              fillOpacity={0.45}
+            />
           </AreaChart>
         </ChartFrame>
       </ChartCard>
@@ -168,7 +189,11 @@ export function ChartsGrid() {
         </ChartFrame>
       </ChartCard>
 
-      <ChartCard title="Multi-Line Chart" description="Growth trends across key actions" badge="Line">
+      <ChartCard
+        title="Multi-Line Chart"
+        description="Growth trends across key actions"
+        badge="Line"
+      >
         <ChartFrame>
           <LineChart data={MONTHLY_TRAFFIC_DATA}>
             <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
@@ -176,9 +201,27 @@ export function ChartsGrid() {
             <YAxis fontSize={12} />
             <Tooltip contentStyle={TOOLTIP_STYLE} />
             <Legend />
-            <Line type="monotone" dataKey="views" stroke="var(--chart-1)" strokeWidth={2.5} dot={{ r: 3 }} />
-            <Line type="monotone" dataKey="saves" stroke="var(--chart-2)" strokeWidth={2.5} dot={{ r: 3 }} />
-            <Line type="monotone" dataKey="exports" stroke="var(--chart-3)" strokeWidth={2.5} dot={{ r: 3 }} />
+            <Line
+              type="monotone"
+              dataKey="views"
+              stroke="var(--chart-1)"
+              strokeWidth={2.5}
+              dot={{ r: 3 }}
+            />
+            <Line
+              type="monotone"
+              dataKey="saves"
+              stroke="var(--chart-2)"
+              strokeWidth={2.5}
+              dot={{ r: 3 }}
+            />
+            <Line
+              type="monotone"
+              dataKey="exports"
+              stroke="var(--chart-3)"
+              strokeWidth={2.5}
+              dot={{ r: 3 }}
+            />
           </LineChart>
         </ChartFrame>
       </ChartCard>
@@ -195,7 +238,13 @@ export function ChartsGrid() {
             <YAxis fontSize={12} />
             <Tooltip contentStyle={TOOLTIP_STYLE} />
             <Legend />
-            <Area type="monotone" dataKey="views" fill="var(--chart-1)" fillOpacity={0.25} stroke="var(--chart-1)" />
+            <Area
+              type="monotone"
+              dataKey="views"
+              fill="var(--chart-1)"
+              fillOpacity={0.25}
+              stroke="var(--chart-1)"
+            />
             <Bar dataKey="saves" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
             <Line type="monotone" dataKey="exports" stroke="var(--chart-4)" strokeWidth={2.5} />
           </ComposedChart>
@@ -216,7 +265,11 @@ export function ChartsGrid() {
         </ChartFrame>
       </ChartCard>
 
-      <ChartCard title="Donut Chart" description="Surface distribution with hollow center" badge="Donut">
+      <ChartCard
+        title="Donut Chart"
+        description="Surface distribution with hollow center"
+        badge="Donut"
+      >
         <ChartFrame>
           <PieChart>
             <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -237,15 +290,31 @@ export function ChartsGrid() {
         </ChartFrame>
       </ChartCard>
 
-      <ChartCard title="Radar Chart" description="glasskit-ui vs flat baseline metrics" badge="Radar">
+      <ChartCard
+        title="Radar Chart"
+        description="glasskit-ui vs flat baseline metrics"
+        badge="Radar"
+      >
         <ChartFrame>
           <RadarChart data={RADAR_CAPABILITY_DATA}>
             <PolarGrid strokeOpacity={0.25} />
             <PolarAngleAxis dataKey="metric" fontSize={11} />
             <Tooltip contentStyle={TOOLTIP_STYLE} />
             <Legend />
-            <Radar name="GlassKit" dataKey="glass" stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.35} />
-            <Radar name="Baseline" dataKey="baseline" stroke="var(--chart-4)" fill="var(--chart-4)" fillOpacity={0.22} />
+            <Radar
+              name="GlassKit"
+              dataKey="glass"
+              stroke="var(--chart-1)"
+              fill="var(--chart-1)"
+              fillOpacity={0.35}
+            />
+            <Radar
+              name="Baseline"
+              dataKey="baseline"
+              stroke="var(--chart-4)"
+              fill="var(--chart-4)"
+              fillOpacity={0.22}
+            />
           </RadarChart>
         </ChartFrame>
       </ChartCard>
@@ -266,12 +335,23 @@ export function ChartsGrid() {
         </ChartFrame>
       </ChartCard>
 
-      <ChartCard title="Scatter Chart" description="Blur radius (px) vs frame rate (FPS)" badge="Scatter">
+      <ChartCard
+        title="Scatter Chart"
+        description="Blur radius (px) vs frame rate (FPS)"
+        badge="Scatter"
+      >
         <ChartFrame>
           <ScatterChart>
             <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
             <XAxis type="number" dataKey="blurPx" name="Blur" unit="px" fontSize={12} />
-            <YAxis type="number" dataKey="fps" name="FPS" unit="" domain={[85, 125]} fontSize={12} />
+            <YAxis
+              type="number"
+              dataKey="fps"
+              name="FPS"
+              unit=""
+              domain={[85, 125]}
+              fontSize={12}
+            />
             <ZAxis type="number" dataKey="alpha" range={[80, 260]} />
             <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ strokeDasharray: "3 3" }} />
             <Scatter name="Presets" data={SCATTER_LATENCY_DATA} fill="var(--chart-3)" />
@@ -279,12 +359,22 @@ export function ChartsGrid() {
         </ChartFrame>
       </ChartCard>
 
-      <ChartCard title="Funnel Chart" description="Developer workbench conversion funnel" badge="Funnel">
+      <ChartCard
+        title="Funnel Chart"
+        description="Developer workbench conversion funnel"
+        badge="Funnel"
+      >
         <ChartFrame>
           <FunnelChart>
             <Tooltip contentStyle={TOOLTIP_STYLE} />
             <Funnel dataKey="value" data={FUNNEL_ADOPTION_DATA} isAnimationActive={false}>
-              <LabelList position="right" fill="currentColor" stroke="none" dataKey="name" fontSize={11} />
+              <LabelList
+                position="right"
+                fill="currentColor"
+                stroke="none"
+                dataKey="name"
+                fontSize={11}
+              />
             </Funnel>
           </FunnelChart>
         </ChartFrame>

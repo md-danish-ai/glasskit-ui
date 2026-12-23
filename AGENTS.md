@@ -18,7 +18,7 @@ These instructions apply to all AI agents and developers working inside `glasski
 
 ## 1. Stack, Dependencies, and Version Awareness
 
-`glasskit-ui` is a Next.js App Router Glassmorphism Theme Template and live `css.glass`-compatible workbench for `shadcn/ui` and AI UI components:
+`glasskit-ui` is a Next.js App Router Glassmorphism Theme Template and live theming workbench for `shadcn/ui` and AI UI components:
 
 - Next.js `16.5.3` (App Router, `cacheComponents: true`, `partialPrefetching: true`, Turbopack with `@tailwindcss/turbopack`)
 - React `19.3.1` & `react-dom` `19.3.1`
@@ -70,21 +70,21 @@ Inspect the actual repository before editing - never rely solely on memory, summ
 
 Keep `tsconfig.json` and `components.json` configured with these exact aliases (no `@/*` catch-all):
 
-| Alias           | Target                  | Purpose                                               |
-| --------------- | ----------------------- | ----------------------------------------------------- |
-| `@ui/*`         | `components/ui/*`       | All `shadcn/ui` primitives (mandatory)                |
-| `@ui-cards/*`   | `components/ui-cards/*` | Reusable glass cards & requirement-specific cards     |
-| `@components/*` | `components/*`          | Shared shell, skeletons, AI, customizer helpers       |
-| `@features/*`   | `components/features/*` | Domain feature UI & logic                             |
-| `@providers/*`  | `components/providers/*`| Root React context providers                          |
-| `@hooks/*`      | `hooks/*`               | Reusable client hooks (`shadcn` convention)           |
-| `@lib/*`        | `lib/*`                 | Pure cross-component utilities (`cn`, formatters)     |
-| `@api/*`        | `lib/api/*`             | Typed client API wrappers                             |
-| `@config/*`     | `lib/config/*`          | Site metadata, SEO defaults, nested navigation tree   |
-| `@data/*`       | `lib/data/*`            | Centralized static mock datasets (zero React/JSX)     |
-| `@schemas/*`    | `lib/schemas/*`         | Shared Zod validation schemas                         |
-| `@app-types/*`  | `lib/types/*`           | Shared TS domain types (never `@types/*`)             |
-| `@animations/*` | `lib/animations/*`      | TS motion presets (CSS keyframes in `styles/`)        |
+| Alias           | Target                   | Purpose                                             |
+| --------------- | ------------------------ | --------------------------------------------------- |
+| `@ui/*`         | `components/ui/*`        | All `shadcn/ui` primitives (mandatory)              |
+| `@ui-cards/*`   | `components/ui-cards/*`  | Reusable glass cards & requirement-specific cards   |
+| `@components/*` | `components/*`           | Shared shell, skeletons, AI, customizer helpers     |
+| `@features/*`   | `components/features/*`  | Domain feature UI & logic                           |
+| `@providers/*`  | `components/providers/*` | Root React context providers                        |
+| `@hooks/*`      | `hooks/*`                | Reusable client hooks (`shadcn` convention)         |
+| `@lib/*`        | `lib/*`                  | Pure cross-component utilities (`cn`, formatters)   |
+| `@api/*`        | `lib/api/*`              | Typed client API wrappers                           |
+| `@config/*`     | `lib/config/*`           | Site metadata, SEO defaults, nested navigation tree |
+| `@data/*`       | `lib/data/*`             | Centralized static mock datasets (zero React/JSX)   |
+| `@schemas/*`    | `lib/schemas/*`          | Shared Zod validation schemas                       |
+| `@app-types/*`  | `lib/types/*`            | Shared TS domain types (never `@types/*`)           |
+| `@animations/*` | `lib/animations/*`       | TS motion presets (CSS keyframes in `styles/`)      |
 
 ```tsx
 // Correct
@@ -245,6 +245,7 @@ glasskit-ui/
 ## 9. Strict Do's & Don'ts
 
 ### DO
+
 - Check `git status`, diffs, `package.json`, `tsconfig.json`, and `components.json` before editing.
 - Read relevant docs in `node_modules/next/dist/docs/` before writing Next.js-specific code.
 - Keep `app/` routes thin with SEO metadata and put complete UI/logic inside `features/*`.
@@ -257,6 +258,7 @@ glasskit-ui/
 - Run and report exact verification command outcomes honestly.
 
 ### DON'T
+
 - Don't remove or alter the auto-generated `<!-- BEGIN:nextjs-agent-rules -->` or `<!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders

@@ -20,11 +20,7 @@ import {
   WrenchIcon,
 } from "lucide-react";
 import { Badge } from "@ui/badge";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@ui/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/collapsible";
 import {
   Sidebar,
   SidebarContent,
@@ -38,6 +34,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@ui/sidebar";
+import { SidebarUserMenu } from "./sidebar-user-menu";
 import { cn } from "@lib/utils";
 import { NAVIGATION_TREE, getGroupItemCount } from "@config/navigation";
 import { SITE_CONFIG } from "@config/site";
@@ -89,9 +86,7 @@ export function AppSidebar() {
                 <span className="text-sm font-semibold tracking-tight truncate">
                   {SITE_CONFIG.name}
                 </span>
-                <span className="text-[11px] opacity-65 truncate">
-                  Glass Theme Template
-                </span>
+                <span className="text-[11px] opacity-65 truncate">Glass Theme Template</span>
               </div>
             )}
           </Link>
@@ -144,18 +139,12 @@ export function AppSidebar() {
 
               const GroupIcon = ICON_MAP[entry.icon];
               const groupCount = getGroupItemCount(entry.items);
-              const hasActiveChild = entry.items.some((item) =>
-                isRouteActive(pathname, item.href)
-              );
+              const hasActiveChild = entry.items.some((item) => isRouteActive(pathname, item.href));
 
               if (collapsed) {
                 return (
                   <SidebarMenuItem key={entry.id}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={hasActiveChild}
-                      tooltip={entry.label}
-                    >
+                    <SidebarMenuButton asChild isActive={hasActiveChild} tooltip={entry.label}>
                       <Link href={entry.items[0].href}>
                         <GroupIcon className="size-4 shrink-0" />
                       </Link>
@@ -175,7 +164,7 @@ export function AppSidebar() {
                       <button
                         type="button"
                         className={cn(
-                          "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-all cursor-pointer",
+                          "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-all cursor-pointer",
                           "hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-ring outline-none",
                           hasActiveChild && "font-medium"
                         )}
@@ -191,8 +180,8 @@ export function AppSidebar() {
                         <ChevronRightIcon className="size-3.5 shrink-0 opacity-70 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                       </button>
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="pt-1 pl-4">
-                      <ul className="flex flex-col gap-0.5 border-l border-white/20 pl-2">
+                    <CollapsibleContent className="pt-1.5 pl-4">
+                      <ul className="flex flex-col gap-1 border-l border-white/20 pl-2.5">
                         {entry.items.map((child) => {
                           const ChildIcon = ICON_MAP[child.icon];
                           const active = isRouteActive(pathname, child.href);
@@ -204,16 +193,16 @@ export function AppSidebar() {
                                   if (isMobile) setOpenMobile(false);
                                 }}
                                 className={cn(
-                                  "flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition-all",
+                                  "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm transition-all",
                                   "hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-ring outline-none",
                                   active
                                     ? "bg-white/22 font-medium border border-white/25 shadow-xs"
                                     : "opacity-85"
                                 )}
                               >
-                                <ChildIcon className="size-3.5 shrink-0" />
+                                <ChildIcon className="size-4 shrink-0" />
                                 <span className="flex-1 truncate">{child.label}</span>
-                                <span className="font-mono text-[10px] opacity-65">
+                                <span className="font-mono text-[11px] opacity-65">
                                   {child.count}
                                 </span>
                               </Link>
@@ -231,14 +220,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
-        {!collapsed && (
-          <div className="rounded-lg border border-white/20 bg-white/10 p-3 text-xs">
-            <div className="font-medium mb-0.5">Single Theme File</div>
-            <p className="text-[11px] opacity-70 font-mono truncate">
-              styles/glass-customizer.css
-            </p>
-          </div>
-        )}
+        <SidebarUserMenu collapsed={collapsed} />
       </SidebarFooter>
     </Sidebar>
   );

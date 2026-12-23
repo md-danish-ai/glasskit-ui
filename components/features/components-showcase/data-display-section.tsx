@@ -58,7 +58,10 @@ export function DataDisplaySection() {
       <UsageTableCard />
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <GlassSectionCard title="Accordion & Collapsible" description="Expandable frosted disclosure sections.">
+        <GlassSectionCard
+          title="Accordion & Collapsible"
+          description="Expandable frosted disclosure sections."
+        >
           <div className="space-y-4">
             <Accordion type="single" collapsible>
               <AccordionItem value="item-1">
@@ -89,7 +92,10 @@ export function DataDisplaySection() {
           </div>
         </GlassSectionCard>
 
-        <GlassSectionCard title="Avatar, Aspect Ratio & Item" description="Media containers and structured list rows.">
+        <GlassSectionCard
+          title="Avatar, Aspect Ratio & Item"
+          description="Media containers and structured list rows."
+        >
           <div className="space-y-4">
             <div className="flex items-center -space-x-2">
               {["GK", "SH", "AI", "UI", "+9"].map((initials) => (
@@ -142,7 +148,10 @@ export function DataDisplaySection() {
           </div>
         </GlassSectionCard>
 
-        <GlassSectionCard title="Scroll Area" description="Compact scrollable list of all 20 backdrops.">
+        <GlassSectionCard
+          title="Scroll Area"
+          description="Compact scrollable list of all 20 backdrops."
+        >
           <ScrollArea className="h-36 rounded-lg border border-white/20 bg-white/5 p-3">
             <div className="space-y-2 text-xs">
               {GLASS_PRESETS.map((preset) => (

@@ -1,14 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  CheckIcon,
-  CopyIcon,
-  DownloadIcon,
-  RotateCcwIcon,
-  SaveIcon,
-  SparklesIcon,
-} from "lucide-react";
+import { CheckIcon, CopyIcon, DownloadIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
 import { toast } from "sonner";
 import {
   type BackdropTheme,
@@ -18,12 +11,7 @@ import {
   hexToRgbTriplet,
   rgbTripletToHex,
 } from "./glass-css-generator";
-import {
-  BACKDROP_OPTIONS,
-  DEFAULT_PRESET,
-  GLASS_PRESETS,
-  type GlassPreset,
-} from "./glass-presets";
+import { BACKDROP_OPTIONS, DEFAULT_PRESET, GLASS_PRESETS, type GlassPreset } from "./glass-presets";
 import { saveGlassCss } from "@api/glass-css.api";
 import { useClipboard } from "@hooks/use-clipboard";
 import { Button } from "@ui/button";
@@ -31,6 +19,7 @@ import { Badge } from "@ui/badge";
 import { Label } from "@ui/label";
 import { Slider } from "@ui/slider";
 import { Switch } from "@ui/switch";
+import { ThemePresetSelect } from "@components/shared/theme-preset-select";
 import { Separator } from "@ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
 
@@ -38,8 +27,8 @@ type GlassCustomizerToolProps = {
   config: GlassConfig;
   backdrop: BackdropTheme;
   tone: "light" | "dark";
+  activePresetId: string;
   onConfigChange: (config: GlassConfig) => void;
-  onBackdropChange: (backdrop: BackdropTheme) => void;
   onToneChange: (tone: "light" | "dark") => void;
   onApplyPreset: (preset: GlassPreset) => void;
 };
@@ -48,8 +37,8 @@ export function GlassCustomizerTool({
   config,
   backdrop,
   tone,
+  activePresetId,
   onConfigChange,
-  onBackdropChange,
   onToneChange,
   onApplyPreset,
 }: GlassCustomizerToolProps) {
@@ -98,6 +87,9 @@ export function GlassCustomizerTool({
     }
   };
 
+  const activePreset = GLASS_PRESETS.find((preset) => preset.id === activePresetId);
+  const isLightTone = tone === "light";
+
   return (
     <div className="flex flex-col gap-5">
       {/* Live Preview Card */}
@@ -105,6 +97,7 @@ export function GlassCustomizerTool({
         className="relative overflow-hidden rounded-xl border border-white/25 p-5"
         style={{
           background:
+            activePreset?.swatch ??
             BACKDROP_OPTIONS.find((b) => b.id === backdrop)?.swatch ??
             BACKDROP_OPTIONS[0].swatch,
         }}
@@ -113,34 +106,47 @@ export function GlassCustomizerTool({
           className="flex flex-col gap-1 p-4 transition-all"
           style={{
             background: `rgba(${config.rgb}, ${config.alpha})`,
-            backdropFilter: `blur(${config.blur}px)`,
             WebkitBackdropFilter: `blur(${config.blur}px)`,
+            backdropFilter: `blur(${config.blur}px)`,
             border: `1px solid rgba(${config.rgb}, ${config.outlineAlpha})`,
             borderRadius: `${config.radius}px`,
             boxShadow: config.shadowEnabled ? "0 4px 30px rgba(0, 0, 0, 0.12)" : "none",
           }}
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-white/90">
-              Live Surface Preview
+          <div className="flex items-center justify-between gap-2">
+            <span
+              className={`text-xs font-semibold uppercase tracking-wider truncate ${
+                isLightTone ? "text-slate-800" : "text-white/90"
+              }`}
+            >
+              {activePreset?.name ?? "Custom Surface"}
             </span>
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="shrink-0 font-mono text-[10px]">
               {config.blur}px blur
             </Badge>
           </div>
-          <p className="text-sm font-medium text-white">
+          <p
+            className={`font-mono text-sm font-medium ${
+              isLightTone ? "text-slate-950" : "text-white"
+            }`}
+          >
             rgba({config.rgb}, {config.alpha.toFixed(2)})
           </p>
-          <p className="text-xs text-white/75">
+          <p className={`text-xs ${isLightTone ? "text-slate-700" : "text-white/75"}`}>
             Radius {config.radius}px · Outline {config.outlineAlpha.toFixed(2)}
           </p>
         </div>
       </div>
 
-      {/* Presets */}
+      {/* Unified Themes & Backdrops Dropdown */}
       <div className="grid gap-2">
         <div className="flex items-center justify-between">
-          <Label className="text-xs uppercase tracking-wider opacity-75">Presets</Label>
+          <Label
+            htmlFor="customizer-theme-select"
+            className="text-xs uppercase tracking-wider opacity-75"
+          >
+            Theme & Backdrop ({GLASS_PRESETS.length})
+          </Label>
           <Button
             variant="ghost"
             size="sm"
@@ -154,22 +160,16 @@ export function GlassCustomizerTool({
             Reset
           </Button>
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          {GLASS_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => onApplyPreset(preset)}
-              className="group flex flex-col items-start gap-0.5 rounded-lg border border-white/20 bg-white/10 p-2.5 text-left transition-all hover:bg-white/20 cursor-pointer"
-            >
-              <span className="flex items-center gap-1.5 text-xs font-medium">
-                <SparklesIcon className="size-3 opacity-75" />
-                {preset.name}
-              </span>
-              <span className="text-[10px] opacity-65 line-clamp-1">{preset.description}</span>
-            </button>
-          ))}
-        </div>
+        <ThemePresetSelect
+          id="customizer-theme-select"
+          value={activePresetId}
+          onSelect={onApplyPreset}
+          className="w-full"
+        />
+        <p className="text-[11px] opacity-70">
+          {activePreset?.description ??
+            "Custom tokens active — pick a preset above or save your CSS below."}
+        </p>
       </div>
 
       <Separator />
@@ -283,33 +283,6 @@ export function GlassCustomizerTool({
             checked={tone === "light"}
             onCheckedChange={(checked) => onToneChange(checked ? "light" : "dark")}
           />
-        </div>
-      </div>
-
-      <Separator />
-
-      {/* Backdrop Switcher */}
-      <div className="grid gap-2">
-        <Label className="text-xs uppercase tracking-wider opacity-75">Backdrop Scene</Label>
-        <div className="flex flex-wrap gap-2">
-          {BACKDROP_OPTIONS.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => onBackdropChange(option.id)}
-              className={`flex items-center gap-2 rounded-full border px-3 py-1 text-xs transition-all cursor-pointer ${
-                backdrop === option.id
-                  ? "border-white/80 bg-white/25 font-medium"
-                  : "border-white/20 bg-white/10 hover:bg-white/20"
-              }`}
-            >
-              <span
-                className="size-3 rounded-full border border-white/40"
-                style={{ background: option.swatch }}
-              />
-              {option.label}
-            </button>
-          ))}
         </div>
       </div>
 

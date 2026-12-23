@@ -28,11 +28,7 @@ export async function generateMetadata({
   };
 }
 
-async function AICategoryContent({
-  params,
-}: {
-  params: Promise<{ category: string }>;
-}) {
+async function AICategoryContent({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   if (!isAICategory(category)) {
     notFound();
@@ -40,11 +36,7 @@ async function AICategoryContent({
   return <AIFeature category={category} />;
 }
 
-export default function AICategoryPage({
-  params,
-}: {
-  params: Promise<{ category: string }>;
-}) {
+export default function AICategoryPage({ params }: { params: Promise<{ category: string }> }) {
   return (
     <Suspense fallback={<ComponentGridSkeleton cards={4} />}>
       <AICategoryContent params={params} />

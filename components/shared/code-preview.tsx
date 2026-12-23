@@ -6,13 +6,7 @@ import { Button } from "@ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
 import { useClipboard } from "@hooks/use-clipboard";
 
-export function CodePreview({
-  code,
-  children,
-}: {
-  code: string;
-  children: React.ReactNode;
-}) {
+export function CodePreview({ code, children }: { code: string; children: React.ReactNode }) {
   const { copied, copy } = useClipboard();
 
   const handleCopy = async () => {
@@ -42,7 +36,11 @@ export function CodePreview({
           onClick={handleCopy}
           aria-label="Copy code snippet"
         >
-          {copied ? <CheckIcon className="size-3.5 text-emerald-500" /> : <CopyIcon className="size-3.5" />}
+          {copied ? (
+            <CheckIcon className="size-3.5 text-emerald-500" />
+          ) : (
+            <CopyIcon className="size-3.5" />
+          )}
           {copied ? "Copied" : "Copy"}
         </Button>
       </div>

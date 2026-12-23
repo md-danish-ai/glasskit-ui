@@ -71,7 +71,10 @@ export function NavigationSection() {
         </Tabs>
       </GlassSectionCard>
 
-      <GlassSectionCard title="Breadcrumb & Pagination" description="Hierarchical path & paging controls.">
+      <GlassSectionCard
+        title="Breadcrumb & Pagination"
+        description="Hierarchical path & paging controls."
+      >
         <div className="space-y-4">
           <Breadcrumb>
             <BreadcrumbList>
@@ -113,7 +116,10 @@ export function NavigationSection() {
         </div>
       </GlassSectionCard>
 
-      <GlassSectionCard title="Menubar & Navigation Menu" description="Desktop-grade menus with frosted popovers.">
+      <GlassSectionCard
+        title="Menubar & Navigation Menu"
+        description="Desktop-grade menus with frosted popovers."
+      >
         <div className="space-y-4">
           <Menubar>
             <MenubarMenu>
@@ -140,11 +146,17 @@ export function NavigationSection() {
                 <NavigationMenuTrigger>Explore</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid w-64 gap-2 p-2 text-xs">
-                    <NavigationMenuLink href="/dashboard" className="rounded-md p-2 hover:bg-white/15">
+                    <NavigationMenuLink
+                      href="/dashboard"
+                      className="rounded-md p-2 hover:bg-white/15"
+                    >
                       <div className="font-medium">Dashboard</div>
                       <p className="opacity-70">14 Recharts glass visualizations</p>
                     </NavigationMenuLink>
-                    <NavigationMenuLink href="/ai/chat" className="rounded-md p-2 hover:bg-white/15">
+                    <NavigationMenuLink
+                      href="/ai/chat"
+                      className="rounded-md p-2 hover:bg-white/15"
+                    >
                       <div className="font-medium">AI Components</div>
                       <p className="opacity-70">Inputs, Chat, Tool Calling</p>
                     </NavigationMenuLink>
@@ -156,7 +168,10 @@ export function NavigationSection() {
         </div>
       </GlassSectionCard>
 
-      <GlassSectionCard title="Direction & Command" description="RTL provider toggle and embedded command list.">
+      <GlassSectionCard
+        title="Direction & Command"
+        description="RTL provider toggle and embedded command list."
+      >
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <Button

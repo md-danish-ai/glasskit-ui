@@ -23,7 +23,8 @@ export const NAVIGATION_TREE: NavEntry[] = [
     label: "Dashboard",
     href: "/dashboard",
     icon: "dashboard",
-    description: "KPI overview and every major Recharts visualization styled with live glass tokens.",
+    description:
+      "KPI overview and every major Recharts visualization styled with live glass tokens.",
     count: 13,
   },
   {

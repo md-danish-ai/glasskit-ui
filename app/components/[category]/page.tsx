@@ -28,11 +28,7 @@ export async function generateMetadata({
   };
 }
 
-async function ComponentCategoryContent({
-  params,
-}: {
-  params: Promise<{ category: string }>;
-}) {
+async function ComponentCategoryContent({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   if (!isComponentCategory(category)) {
     notFound();

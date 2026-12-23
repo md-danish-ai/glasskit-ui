@@ -1,6 +1,6 @@
 # glasskit-ui
 
-Next.js App Router showcase and live css.glass theming workbench for shadcn/ui and AI UI components.
+Next.js App Router showcase and live glassmorphism theming workbench for shadcn/ui and AI UI components.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

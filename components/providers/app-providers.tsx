@@ -6,10 +6,7 @@ import { DirectionProvider } from "@ui/direction";
 import { Toaster } from "@ui/sonner";
 import type { BackdropTheme, GlassConfig, GlassPreset, GlassTone } from "@app-types/glass";
 import { applyGlassConfigToDocument } from "@components/customizer/glass-css-generator";
-import {
-  DEFAULT_PRESET,
-  getBackdropTone,
-} from "@components/customizer/glass-presets";
+import { DEFAULT_PRESET, getBackdropTone } from "@components/customizer/glass-presets";
 
 type GlassThemeContextValue = {
   glassConfig: GlassConfig;

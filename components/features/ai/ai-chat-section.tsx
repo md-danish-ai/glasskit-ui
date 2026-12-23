@@ -13,13 +13,7 @@ import {
 } from "@ui/attachment";
 import { Bubble, BubbleContent, BubbleGroup } from "@ui/bubble";
 import { Marker, MarkerContent, MarkerIcon } from "@ui/marker";
-import {
-  Message,
-  MessageAvatar,
-  MessageContent,
-  MessageGroup,
-  MessageHeader,
-} from "@ui/message";
+import { Message, MessageAvatar, MessageContent, MessageGroup, MessageHeader } from "@ui/message";
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -116,7 +110,9 @@ export function AIChatSection() {
                             </Avatar>
                           </MessageAvatar>
                           <MessageContent>
-                            <MessageHeader>{entry.role === "user" ? "You" : "Assistant"}</MessageHeader>
+                            <MessageHeader>
+                              {entry.role === "user" ? "You" : "Assistant"}
+                            </MessageHeader>
                             <BubbleGroup>
                               <Bubble
                                 align={entry.role === "user" ? "end" : "start"}

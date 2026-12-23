@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  BoldIcon,
-  ItalicIcon,
-  PlusIcon,
-  SparklesIcon,
-  UnderlineIcon,
-} from "lucide-react";
+import { BoldIcon, ItalicIcon, PlusIcon, SparklesIcon, UnderlineIcon } from "lucide-react";
 import { Badge } from "@ui/badge";
 import { Button } from "@ui/button";
 import { ButtonGroup } from "@ui/button-group";

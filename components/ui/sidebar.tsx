@@ -9,7 +9,7 @@ import { Button } from "@ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@ui/tooltip";
 
-const SIDEBAR_WIDTH = "16.5rem";
+const SIDEBAR_WIDTH = "18.5rem";
 const SIDEBAR_WIDTH_ICON = "5.25rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
@@ -244,7 +244,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-content"
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden px-2 py-1",
+        "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden px-3 py-1.5",
         className
       )}
       {...props}
@@ -317,7 +317,7 @@ function SidebarMenuButton({
       data-slot="sidebar-menu-button"
       data-active={isActive}
       className={cn(
-        "flex w-full items-center gap-2.5 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm transition-all outline-none cursor-pointer",
+        "flex w-full items-center gap-2.5 overflow-hidden rounded-lg px-3 py-2.5 text-left text-sm transition-all outline-none cursor-pointer",
         "hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-ring",
         isActive && "bg-white/22 font-medium shadow-xs border border-white/25",
         state === "collapsed" && !isMobile && "mx-auto size-10 justify-center p-0",

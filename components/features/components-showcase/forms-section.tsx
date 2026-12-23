@@ -16,31 +16,14 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@ui/combobox";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@ui/field";
 import { Input } from "@ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@ui/input-group";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@ui/input-otp";
 import { Label } from "@ui/label";
 import { NativeSelect, NativeSelectOption } from "@ui/native-select";
 import { RadioGroup, RadioGroupItem } from "@ui/radio-group";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/select";
 import { Skeleton } from "@ui/skeleton";
 import { Slider } from "@ui/slider";
 import { Switch } from "@ui/switch";
@@ -395,11 +378,7 @@ export function FormsSection() {
             </InputGroupButton>
           </InputGroup>
 
-          <Combobox
-            items={FRAMEWORK_OPTIONS}
-            value={framework}
-            onValueChange={setFramework}
-          >
+          <Combobox items={FRAMEWORK_OPTIONS} value={framework} onValueChange={setFramework}>
             <ComboboxInput placeholder="Select stack..." showClear />
             <ComboboxContent>
               <ComboboxEmpty>No framework found.</ComboboxEmpty>

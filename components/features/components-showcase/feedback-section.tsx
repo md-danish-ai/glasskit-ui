@@ -54,10 +54,18 @@ export function FeedbackSection() {
             </div>
             <Progress value={progress} />
             <div className="flex gap-2">
-              <Button size="sm" variant="outline" onClick={() => setProgress((p) => Math.max(0, p - 15))}>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setProgress((p) => Math.max(0, p - 15))}
+              >
                 -15%
               </Button>
-              <Button size="sm" variant="outline" onClick={() => setProgress((p) => Math.min(100, p + 15))}>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setProgress((p) => Math.min(100, p + 15))}
+              >
                 +15%
               </Button>
             </div>
@@ -85,15 +93,26 @@ export function FeedbackSection() {
         </div>
       </GlassSectionCard>
 
-      <GlassSectionCard title="Sonner Toast Triggers" description="Interactive glass toast notifications.">
+      <GlassSectionCard
+        title="Sonner Toast Triggers"
+        description="Interactive glass toast notifications."
+      >
         <div className="flex flex-wrap gap-2">
           <Button size="sm" onClick={() => toast.success("Glass CSS saved successfully")}>
             Success Toast
           </Button>
-          <Button size="sm" variant="outline" onClick={() => toast.info("Switched preset to Daylight Paper")}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => toast.info("Switched preset to Daylight Paper")}
+          >
             Info Toast
           </Button>
-          <Button size="sm" variant="destructive" onClick={() => toast.error("Failed to save in production")}>
+          <Button
+            size="sm"
+            variant="destructive"
+            onClick={() => toast.error("Failed to save in production")}
+          >
             Error Toast
           </Button>
         </div>
@@ -105,7 +124,11 @@ export function FeedbackSection() {
           title="No Custom Presets Yet"
           description="Save your tuned blur, alpha, and radius values to reuse across routes and projects."
           action={
-            <Button size="sm" variant="outline" onClick={() => toast.info("Open Customize Glass to create a preset")}>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => toast.info("Open Customize Glass to create a preset")}
+            >
               Create Preset
             </Button>
           }

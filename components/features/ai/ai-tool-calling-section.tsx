@@ -45,7 +45,7 @@ export function AIToolCallingSection() {
               <span>Pending Tool Call: apply_preset_tokens</span>
             </div>
             <pre className="overflow-x-auto rounded-lg bg-black/35 p-3 font-mono text-[11px] text-sky-100">
-{`{
+              {`{
   "preset": "Daylight Paper",
   "target": "styles/glass-customizer.css",
   "preserveWebkitOrder": true
