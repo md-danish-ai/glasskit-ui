@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { m } from "motion/react";
 import { BotIcon, UserIcon } from "lucide-react";
+import { SPRING_SNAPPY } from "@animations/motion-presets";
 import { cn } from "@lib/utils";
 import { Avatar, AvatarFallback } from "@ui/avatar";
 
@@ -21,7 +23,10 @@ export function AIMessage({
   const isUser = role === "user";
 
   return (
-    <div
+    <m.div
+      initial={{ opacity: 0, y: 10, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={SPRING_SNAPPY}
       className={cn("flex items-start gap-3", isUser ? "flex-row-reverse" : "flex-row", className)}
     >
       <Avatar className="size-8 shrink-0">
@@ -41,6 +46,6 @@ export function AIMessage({
           {children}
         </div>
       </div>
-    </div>
+    </m.div>
   );
 }

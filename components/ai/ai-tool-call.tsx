@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { m } from "motion/react";
 import {
   AlertCircleIcon,
   CheckCircle2Icon,
@@ -8,6 +9,7 @@ import {
   Loader2Icon,
   WrenchIcon,
 } from "lucide-react";
+import { SPRING_SNAPPY } from "@animations/motion-presets";
 import { cn } from "@lib/utils";
 import { Badge } from "@ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/collapsible";
@@ -31,7 +33,25 @@ export function AIToolCall({
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
-      <div data-glass-surface="ai-tool-call" className="overflow-hidden rounded-xl">
+      <m.div
+        initial={{ opacity: 0, y: 6 }}
+        animate={
+          status === "error"
+            ? { opacity: 1, y: 0, x: [-3, 3, -2, 0] }
+            : { opacity: 1, y: 0, x: 0 }
+        }
+        transition={status === "error" ? { duration: 0.32 } : SPRING_SNAPPY}
+        data-glass-surface="ai-tool-call"
+        className="relative overflow-hidden rounded-xl"
+      >
+        {status === "running" ? (
+          <m.span
+            aria-hidden="true"
+            animate={{ x: ["-100%", "100%"] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-transparent via-white/20 to-transparent"
+          />
+        ) : null}
         <CollapsibleTrigger className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs hover:bg-white/10 transition-colors cursor-pointer">
           <div className="flex items-center gap-2 min-w-0">
             <WrenchIcon className="size-3.5 shrink-0 opacity-75" />
@@ -74,7 +94,7 @@ export function AIToolCall({
             </div>
           ) : null}
         </CollapsibleContent>
-      </div>
+      </m.div>
     </Collapsible>
   );
 }

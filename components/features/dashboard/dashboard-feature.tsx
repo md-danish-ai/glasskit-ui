@@ -6,6 +6,11 @@ import { Badge } from "@ui/badge";
 import { KpiCard } from "@ui-cards/kpi-card";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { PageHeader } from "@components/shared/page-header";
+import {
+  ScrollReveal,
+  StaggerGrid,
+  StaggerItem,
+} from "@components/shared/motion-primitives";
 import { GLASS_PRESETS } from "@components/customizer/glass-presets";
 import { useGlassTheme } from "@hooks/use-glass-theme";
 import { DASHBOARD_KPIS } from "@data/dashboard";
@@ -33,38 +38,44 @@ export function DashboardFeature() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {liveKpis.map((metric) => (
-          <KpiCard key={metric.id} metric={metric} />
+          <StaggerItem key={metric.id}>
+            <KpiCard metric={metric} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
 
-      <GlassSectionCard
-        title="Quick Theme Switcher"
-        description="All 20 presets & backdrops update every chart, card, overlay, and AI primitive live."
-        action={
-          <Badge variant="outline" className="font-mono text-[10px]">
-            alpha {glassConfig.alpha.toFixed(2)} · r{glassConfig.radius}px
-          </Badge>
-        }
-      >
-        <div className="flex flex-wrap gap-2">
-          {GLASS_PRESETS.map((preset) => (
-            <Button
-              key={preset.id}
-              variant={activePresetId === preset.id ? "default" : "outline"}
-              size="sm"
-              onClick={() => applyPreset(preset)}
-            >
-              {preset.name}
-            </Button>
-          ))}
-        </div>
-      </GlassSectionCard>
+      <ScrollReveal>
+        <GlassSectionCard
+          title="Quick Theme Switcher"
+          description="All 20 presets & backdrops update every chart, card, overlay, and AI primitive live."
+          action={
+            <Badge variant="outline" className="font-mono text-[10px]">
+              alpha {glassConfig.alpha.toFixed(2)} · r{glassConfig.radius}px
+            </Badge>
+          }
+        >
+          <div className="flex flex-wrap gap-2">
+            {GLASS_PRESETS.map((preset) => (
+              <Button
+                key={preset.id}
+                variant={activePresetId === preset.id ? "default" : "outline"}
+                size="sm"
+                onClick={() => applyPreset(preset)}
+              >
+                {preset.name}
+              </Button>
+            ))}
+          </div>
+        </GlassSectionCard>
+      </ScrollReveal>
 
       <ChartsGrid />
 
-      <UsageTableCard />
+      <ScrollReveal>
+        <UsageTableCard />
+      </ScrollReveal>
     </div>
   );
 }

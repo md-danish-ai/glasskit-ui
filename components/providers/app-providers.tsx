@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { TooltipProvider } from "@ui/tooltip";
 import { DirectionProvider } from "@ui/direction";
 import { Toaster } from "@ui/sonner";
@@ -113,14 +114,18 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <GlassThemeContext.Provider value={value}>
-        <DirectionProvider dir="ltr">
-          <TooltipProvider delayDuration={0}>
-            {children}
-            <Toaster position="bottom-right" />
-          </TooltipProvider>
-        </DirectionProvider>
-      </GlassThemeContext.Provider>
+      <MotionConfig reducedMotion="user">
+        <LazyMotion features={domAnimation} strict>
+          <GlassThemeContext.Provider value={value}>
+            <DirectionProvider dir="ltr">
+              <TooltipProvider delayDuration={0}>
+                {children}
+                <Toaster position="bottom-right" />
+              </TooltipProvider>
+            </DirectionProvider>
+          </GlassThemeContext.Provider>
+        </LazyMotion>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

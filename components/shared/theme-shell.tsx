@@ -1,15 +1,18 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import { SidebarInset, SidebarProvider } from "@ui/sidebar";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
 import { AppSidebar } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import { CommandPalette } from "./command-palette";
+import { PageMotion } from "./motion-primitives";
 import { GlassCustomizerTool } from "@components/customizer/glass-customizer-tool";
 import { useGlassTheme } from "@hooks/use-glass-theme";
 
 export function ThemeShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [commandOpen, setCommandOpen] = React.useState(false);
   const {
     glassConfig,
@@ -35,8 +38,10 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
 
       <SidebarInset>
         <AppHeader onOpenCommand={() => setCommandOpen(true)} />
-        <div className="flex-1 px-3 py-5 sm:px-6 sm:py-6 glass-animate-in">
-          <div className="mx-auto w-full max-w-7xl">{children}</div>
+        <div className="flex-1 px-3 py-5 sm:px-6 sm:py-6">
+          <PageMotion routeKey={pathname} className="mx-auto w-full max-w-7xl">
+            {children}
+          </PageMotion>
         </div>
       </SidebarInset>
 

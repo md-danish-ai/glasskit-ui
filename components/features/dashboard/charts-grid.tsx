@@ -34,6 +34,7 @@ import {
 } from "recharts";
 import { ChartCard } from "@ui-cards/chart-card";
 import { Skeleton } from "@ui/skeleton";
+import { ScrollReveal } from "@components/shared/motion-primitives";
 import {
   CATEGORY_SHARE_DATA,
   FUNNEL_ADOPTION_DATA,
@@ -66,11 +67,11 @@ function ChartFrame({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="h-60 w-full min-w-0">
+    <ScrollReveal className="h-60 w-full min-w-0">
       <ResponsiveContainer width="100%" height="100%">
         {children}
       </ResponsiveContainer>
-    </div>
+    </ScrollReveal>
   );
 }
 

@@ -9,6 +9,7 @@ import { Toggle } from "@ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@ui/toggle-group";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { CodePreview } from "@components/shared/code-preview";
+import { GlassHover, RippleSurface } from "@components/shared/motion-primitives";
 
 const BUTTON_SNIPPET = `import { Button } from "@ui/button";
 
@@ -100,6 +101,24 @@ export function ActionsSection() {
             <span>+</span>
             <Kbd>K</Kbd>
           </div>
+        </div>
+      </GlassSectionCard>
+      <GlassSectionCard
+        title="Interactive Ripple & Spring Hover"
+        description="Pointer-origin expanding ripple and GPU spring press feedback using motion/react."
+        className="md:col-span-2"
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          <GlassHover>
+            <RippleSurface className="flex h-24 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-sm font-medium cursor-pointer select-none">
+              Click anywhere for ripple
+            </RippleSurface>
+          </GlassHover>
+          <GlassHover>
+            <RippleSurface className="flex h-24 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-sm font-medium cursor-pointer select-none">
+              Hover lift + spring press
+            </RippleSurface>
+          </GlassHover>
         </div>
       </GlassSectionCard>
     </div>

@@ -26,7 +26,7 @@ These instructions apply to all AI agents and developers working inside `glasski
 - Tailwind CSS `4.3.3` (`app/globals.css`) + `tw-animate-css` + `styles/glass-transitions.css`
 - `shadcn/ui` (`new-york` style, `rsc: true`, `baseColor: "neutral"`, `cssVariables: true`, `iconLibrary: "lucide"`) built on `radix-ui` (61 official registry primitives in `components/ui/`)
 - Lucide icons (`lucide-react`), `sonner` (toasts), `class-variance-authority`, `clsx`, `tailwind-merge`
-- React Hook Form + Zod (`@hookform/resolvers`), TanStack Query (`@tanstack/react-query`), TanStack Table (`@tanstack/react-table`), Recharts `v3`, `cmdk`, `date-fns`, `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-resizable-panels`, `vaul`, `@base-ui/react`, `@shadcn/react`, and `ai`
+- React Hook Form + Zod (`@hookform/resolvers`), TanStack Query (`@tanstack/react-query`), TanStack Table (`@tanstack/react-table`), `motion` (`motion/react` with `LazyMotion` + `domAnimation`), Recharts `v3`, `cmdk`, `date-fns`, `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-resizable-panels`, `vaul`, `@base-ui/react`, `@shadcn/react`, and `ai`
 - Next.js Route Handler: `app/api/glass-css/route.ts` (development-only writer for `styles/glass-customizer.css`)
 
 **Dependency & version rules:**
@@ -35,7 +35,7 @@ These instructions apply to all AI agents and developers working inside `glasski
 - Respect installed dependency versions in `package.json`; verify APIs against the installed package rather than assuming older Next.js, React, Radix, Tailwind, Recharts, or Zod patterns.
 - Before writing Next.js-specific code, inspect the relevant guide under `node_modules/next/dist/docs/`.
 - Do not add another UI library, state manager, styling framework, or duplicate dependency, and do not upgrade packages merely for convenience without approval.
-- Do not assume packages that are not installed (e.g., Framer Motion, external state stores, or an external backend) exist in this repo.
+- Do not assume packages that are not installed (e.g., GSAP, AOS, legacy `framer-motion`, external state stores, or an external backend) exist in this repo.
 
 ---
 
@@ -49,7 +49,7 @@ Inspect the actual repository before editing - never rely solely on memory, summ
 4. Search existing modules before creating anything new:
    - `@ui/*` (official `shadcn/ui` primitives)
    - `@ui-cards/*` (reusable glass card library: `KpiCard`, `ChartCard`, `FeatureCard`, `GlassSectionCard`, `EmptyStateCard`, `StatusCard`)
-   - `@components/shared/*` (`ThemeShell`, `AppSidebar`, `AppHeader`, `PageHeader`, `CodePreview`, `CommandPalette`)
+   - `@components/shared/*` (`ThemeShell`, `AppSidebar`, `AppHeader`, `PageHeader`, `CodePreview`, `CommandPalette`, `ThemePresetSelect`, `SidebarUserMenu`, `motion-primitives`)
    - `@components/ui-skeleton/*` (`DashboardSkeleton`, `ComponentGridSkeleton`)
    - `@features/*` (`dashboard`, `components-showcase`, `ai`, `customizer`)
    - `@hooks/*` (`useIsMobile`, `useGlassTheme`, `useSaveGlassCssMutation`, `useClipboard`, `useDebounce`, `useKeyboardShortcut`)
@@ -58,8 +58,8 @@ Inspect the actual repository before editing - never rely solely on memory, summ
    - `@schemas/*` (shared Zod validation schemas)
    - `@app-types/*` (shared TypeScript domain types)
    - `@config/*` (`SITE_CONFIG`, `NAVIGATION_TREE`, route helpers)
-   - `@providers/*` (`AppProviders`, `GlassThemeProvider` in `components/providers/`)
-   - `@animations/*` (`motion-presets.ts` in `lib/animations/`) + `styles/glass-transitions.css`
+   - `@providers/*` (`AppProviders` in `components/providers/` — wraps `QueryClientProvider`, `MotionConfig`, `LazyMotion`, `GlassThemeContext`, `DirectionProvider`, `TooltipProvider`, `Toaster`)
+   - `@animations/*` (`motion-presets.ts` in `lib/animations/`) + `styles/glass-transitions.css` + reusable wrappers in `components/shared/motion-primitives.tsx` + AI motion in `components/ai/ai-motion.tsx`
    - `@lib/utils` (`cn`)
 
 **Reuse before creating:** Never write a competing `cn()` helper, mobile breakpoint hook, clipboard hook, debounce hook, hex/RGB converter, glass CSS token generator, preset list, card wrapper, toast wrapper, or duplicate UI primitive when one already exists.
@@ -182,7 +182,9 @@ glasskit-ui/
 - **`components/ui-cards/` (`@ui-cards/*`):** Reusable glass cards and requirement-specific card compositions (KPI, Chart, Feature, Glass Section, Empty State, Status).
 - **`components/shared/`:** Cross-feature layout & utility components (`ThemeShell`, `AppSidebar`, `AppHeader`, `PageHeader`, `CodePreview`, `CommandPalette`).
 - **`components/providers/` (`@providers/*`):** Client root providers (`AppProviders` persists selected theme/backdrop/tone across route transitions).
-- **`components/ui/`:** Clean official `shadcn/ui` primitives; put global glass overrides in `styles/glass-customizer.css`.
+- **`components/ui/`:** Clean official `shadcn/ui` primitives; keep them on Tailwind + `tw-animate-css` (never add `motion` inside `components/ui/*`). Put global glass overrides in `styles/glass-customizer.css`.
+- **`components/ui-skeleton/`:** Pure Tailwind skeletons (zero JS animation overhead during Suspense streaming).
+- **`components/ai/` (`@components/ai/*`):** Reusable AI presentation & chatbot motion primitives (`AIMessage`, `AIPromptInput`, `AIToolCall`, `TextShimmer`, `TypingWave`, `StreamingCaret`, `VoiceWaveform`).
 - **`lib/api/` (`@api/*`):** Pure typed HTTP wrappers (no React imports, no toasts, no router calls).
 - **`lib/data/` (`@data/*`):** Static typed mock datasets only (zero React, zero JSX, zero side effects).
 - **`lib/schemas/` (`@schemas/*`):** Shared Zod schemas used by both forms and API validation.
@@ -234,11 +236,19 @@ glasskit-ui/
 3. **Single source of truth for presets & backdrops:** `GLASS_PRESETS` in `components/customizer/glass-presets.ts` drives Header dropdown, Hero buttons, Customizer Presets, Backdrop pills, Form Selects, Default (`GLASS_PRESETS[0]` — `Daylight Paper`), and Reset.
 4. **Dashboard first with all major Recharts types:** `/` and `/dashboard` render KPI cards plus Area, Stacked Area, Bar, Grouped/Stacked/Horizontal Bar, Line, Multi-Line, Composed, Pie, Donut, Radar, Radial Bar, Scatter, Funnel, and Treemap charts using `@data/*`.
 5. **Centralized `@data/*`:** All mock datasets live in `lib/data/` (zero React/JSX).
-6. **Nested sidebar navigation (`@config/navigation`):** Top `Dashboard`, collapsible `Components` (`Actions`, `Forms & Validation`, `Navigation`, `Overlays`, `Feedback & Loaders`, `Data Display`), and collapsible `AI Components` (`AI Inputs`, `Chat & Messages`, `Tool Calling`).
+6. **Nested sidebar navigation (`@config/navigation`):** Top `Dashboard`, collapsible `Components` (`Buttons & Actions`, `Forms & Validation`, `Navigation`, `Dialogs & Overlays`, `Loaders & Feedback`, `Tables & Data Display`), and collapsible `AI Components` (`Prompt Inputs`, `Chat & Messages`, `Tool Calls & Traces`).
 7. **Forms & Active Validation:** Every showcased form uses live React Hook Form + Zod validation with schemas from `@schemas/*`.
-8. **Dedicated Overlays & Feedback/Loaders:** Overlays live under `Components → Overlays`; all spinners/loaders/progress/skeletons/alerts/empty/toasts live under `Components → Feedback & Loaders`.
+8. **Dedicated Overlays & Loaders:** Overlays live under `Components → Dialogs & Overlays`; all spinners/loaders/progress/skeletons/alerts/empty/toasts live under `Components → Loaders & Feedback`.
 9. **Reusable Cards (`@ui-cards/*`):** Put reusable glass cards and requirement-specific cards inside `components/ui-cards/`.
-10. **Repo naming consistency:** Keep `glasskit-ui` consistent across `package.json`, `package-lock.json`, metadata, branding, and docs.
+10. **Strict Animation Standards (`motion/react`):**
+    - Use `motion` (`motion/react`) with `<MotionConfig reducedMotion="user">` + `<LazyMotion features={domAnimation} strict>` in `AppProviders`.
+    - Always import `m` (never the full `motion` object) inside client components to keep the bundle minimal.
+    - Pure TS easing/spring/viewport presets live in `lib/animations/motion-presets.ts` (`@animations/*`).
+    - Reusable scroll/hover/ripple/page wrappers live in `components/shared/motion-primitives.tsx`.
+    - AI chatbot motion primitives (`TextShimmer`, `TypingWave`, `StreamingCaret`, `VoiceWaveform`, message pop-in, tool-call running/complete/error motion) live in `components/ai/`.
+    - Never put `motion` inside `components/ui/*`, `components/ui-skeleton/*`, or make `components/ui-cards/*` client-only unnecessarily — wrap cards in `components/features/*`.
+    - Animate only GPU-composited properties (`transform`, `opacity`); never animate `backdrop-filter: blur(...)`, `width`, `height`, `top`, or `left`.
+11. **Repo naming consistency:** Keep `glasskit-ui` consistent across `package.json`, `package-lock.json`, metadata, branding, and docs.
 
 ---
 
@@ -248,11 +258,12 @@ glasskit-ui/
 
 - Check `git status`, diffs, `package.json`, `tsconfig.json`, and `components.json` before editing.
 - Read relevant docs in `node_modules/next/dist/docs/` before writing Next.js-specific code.
-- Keep `app/` routes thin with SEO metadata and put complete UI/logic inside `features/*`.
+- Keep `app/` routes thin with SEO metadata and put complete UI/logic inside `components/features/*`.
 - Use all configured aliases (`@ui/*`, `@ui-cards/*`, `@components/*`, `@features/*`, `@hooks/*`, `@api/*`, `@data/*`, `@schemas/*`, `@app-types/*`, `@config/*`, `@providers/*`, `@animations/*`, `@lib/*`).
 - Put reusable & requirement-specific cards inside `components/ui-cards/` (`@ui-cards/*`).
-- Keep all static mock datasets in `data/` (`@data/*`) and all Zod schemas in `schemas/` (`@schemas/*`).
-- Reuse `GLASS_PRESETS`, `NAVIGATION_TREE`, `cn`, `useIsMobile`, `useClipboard`, `useGlassTheme`, and `@ui-cards/*`.
+- Keep all static mock datasets in `lib/data/` (`@data/*`) and all Zod schemas in `lib/schemas/` (`@schemas/*`).
+- Reuse `GLASS_PRESETS`, `NAVIGATION_TREE`, `cn`, `useIsMobile`, `useClipboard`, `useGlassTheme`, `@api/http-client`, `@animations/motion-presets`, and `@ui-cards/*`.
+- Use `m` from `motion/react` inside `LazyMotion` (`domAnimation`, `strict`) with `MotionConfig reducedMotion="user"`.
 - Keep `styles/glass-customizer.css` and `generateFullStylesheetCss()` 100% synced, with `-webkit-backdrop-filter` before `backdrop-filter`.
 - Maintain strict TypeScript (`no any`), clean `useEffect` cleanup, accessible labels/keyboard nav, reduced motion, and dev-only API guards.
 - Run and report exact verification command outcomes honestly.

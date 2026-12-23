@@ -24,8 +24,15 @@ import {
 } from "@ui/message-scroller";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { AIMessage } from "@components/ai/ai-message";
+import {
+  StreamingCaret,
+  TextShimmer,
+  TypingWave,
+  VoiceWaveform,
+} from "@components/ai/ai-motion";
 import { AIPromptInput } from "@components/ai/ai-prompt-input";
 import { AIToolCall } from "@components/ai/ai-tool-call";
+import { Button } from "@ui/button";
 import { generateGlassCss } from "@components/customizer/glass-css-generator";
 import { useGlassTheme } from "@hooks/use-glass-theme";
 import { AI_INITIAL_CONVERSATION, type AIChatMessageFixture } from "@data/ai";
@@ -33,6 +40,7 @@ import { AI_INITIAL_CONVERSATION, type AIChatMessageFixture } from "@data/ai";
 export function AIChatSection() {
   const { glassConfig } = useGlassTheme();
   const [messages, setMessages] = React.useState<AIChatMessageFixture[]>(AI_INITIAL_CONVERSATION);
+  const [listening, setListening] = React.useState(true);
 
   const handleSend = (prompt: string) => {
     const userMsg: AIChatMessageFixture = {
@@ -146,6 +154,47 @@ export function AIChatSection() {
               <MessageScrollerButton aria-label="Scroll to latest message" />
             </MessageScroller>
           </MessageScrollerProvider>
+        </div>
+      </GlassSectionCard>
+
+      <GlassSectionCard
+        title="AI Chatbot Motion Primitives"
+        description="Reusable motion/react thinking shimmer, typing wave, streaming caret, and voice waveform."
+        className="lg:col-span-2"
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-white/20 bg-white/10 p-4 space-y-2">
+            <div className="text-[11px] uppercase tracking-wider opacity-65">Text Shimmer</div>
+            <TextShimmer className="text-sm font-medium">
+              Thinking through glass tokens...
+            </TextShimmer>
+          </div>
+          <div className="rounded-xl border border-white/20 bg-white/10 p-4 space-y-2">
+            <div className="text-[11px] uppercase tracking-wider opacity-65">Typing Wave</div>
+            <TypingWave />
+          </div>
+          <div className="rounded-xl border border-white/20 bg-white/10 p-4 space-y-2">
+            <div className="text-[11px] uppercase tracking-wider opacity-65">Streaming Caret</div>
+            <p className="text-sm">
+              Streaming output
+              <StreamingCaret />
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/20 bg-white/10 p-4 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-wider opacity-65">
+                Voice Waveform
+              </span>
+              <Button
+                variant="ghost"
+                size="xs"
+                onClick={() => setListening((prev) => !prev)}
+              >
+                {listening ? "Pause" : "Listen"}
+              </Button>
+            </div>
+            <VoiceWaveform active={listening} />
+          </div>
         </div>
       </GlassSectionCard>
     </div>
