@@ -1,20 +1,34 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "../styles/glass-transitions.css";
 import "../styles/glass-customizer.css";
-import { Toaster } from "@ui/sonner";
+import { SITE_CONFIG } from "@config/site";
+import { AppProviders } from "@providers/app-providers";
+import { ThemeShell } from "@components/shared/theme-shell";
 
 export const metadata: Metadata = {
-  title: "glasskit-ui - Live Glassmorphism Component Workbench",
-  description:
-    "Next.js App Router showcase and live css.glass theming workbench for shadcn/ui and AI UI components.",
+  metadataBase: new URL(SITE_CONFIG.url),
+  title: {
+    default: SITE_CONFIG.title,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
+  description: SITE_CONFIG.description,
+  keywords: [...SITE_CONFIG.keywords],
+  openGraph: {
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    siteName: SITE_CONFIG.name,
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased glass-tone-light">
       <body className="min-h-full flex flex-col">
-        {children}
-        <Toaster position="bottom-right" />
+        <AppProviders>
+          <ThemeShell>{children}</ThemeShell>
+        </AppProviders>
       </body>
     </html>
   );

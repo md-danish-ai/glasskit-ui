@@ -20,9 +20,18 @@
     ],
     "paths": {
       "@ui/*": ["./components/ui/*"],
+      "@ui-cards/*": ["./components/ui-cards/*"],
       "@components/*": ["./components/*"],
+      "@features/*": ["./components/features/*"],
+      "@providers/*": ["./components/providers/*"],
       "@hooks/*": ["./hooks/*"],
-      "@lib/*": ["./lib/*"]
+      "@lib/*": ["./lib/*"],
+      "@api/*": ["./lib/api/*"],
+      "@config/*": ["./lib/config/*"],
+      "@data/*": ["./lib/data/*"],
+      "@schemas/*": ["./lib/schemas/*"],
+      "@app-types/*": ["./lib/types/*"],
+      "@animations/*": ["./lib/animations/*"]
     }
   },
   "include": [

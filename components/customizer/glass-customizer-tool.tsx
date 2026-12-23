@@ -24,6 +24,8 @@ import {
   GLASS_PRESETS,
   type GlassPreset,
 } from "./glass-presets";
+import { saveGlassCss } from "@api/glass-css.api";
+import { useClipboard } from "@hooks/use-clipboard";
 import { Button } from "@ui/button";
 import { Badge } from "@ui/badge";
 import { Label } from "@ui/label";
@@ -51,18 +53,9 @@ export function GlassCustomizerTool({
   onToneChange,
   onApplyPreset,
 }: GlassCustomizerToolProps) {
-  const [copied, setCopied] = React.useState(false);
+  const { copied, copy } = useClipboard();
   const [saving, setSaving] = React.useState(false);
   const [exportMode, setExportMode] = React.useState<"tokens" | "full">("tokens");
-  const copiedTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  React.useEffect(() => {
-    return () => {
-      if (copiedTimerRef.current !== null) {
-        clearTimeout(copiedTimerRef.current);
-      }
-    };
-  }, []);
 
   const hexColor = React.useMemo(() => rgbTripletToHex(config.rgb), [config.rgb]);
   const generatedCss = React.useMemo(
@@ -71,18 +64,10 @@ export function GlassCustomizerTool({
   );
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(generatedCss);
-      setCopied(true);
+    const ok = await copy(generatedCss);
+    if (ok) {
       toast.success("Copied glass CSS to clipboard");
-      if (copiedTimerRef.current !== null) {
-        clearTimeout(copiedTimerRef.current);
-      }
-      copiedTimerRef.current = setTimeout(() => {
-        setCopied(false);
-        copiedTimerRef.current = null;
-      }, 1800);
-    } catch {
+    } else {
       toast.error("Unable to copy CSS automatically");
     }
   };
@@ -103,25 +88,11 @@ export function GlassCustomizerTool({
     setSaving(true);
     try {
       const fullCss = generateFullStylesheetCss(config);
-      const res = await fetch("/api/glass-css", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ css: fullCss }),
-      });
-      const data: { path?: string; bytes?: number; error?: string } | null = await res
-        .json()
-        .catch(() => null);
-      if (!res.ok) {
-        toast.error(data?.error ?? "Could not save stylesheet");
-      } else {
-        toast.success(
-          `Saved to ${data?.path ?? "styles/glass-customizer.css"}${
-            typeof data?.bytes === "number" ? ` (${data.bytes} bytes)` : ""
-          }`
-        );
-      }
-    } catch {
-      toast.error("Failed to reach /api/glass-css");
+      const data = await saveGlassCss(fullCss);
+      toast.success(`Saved to ${data.path} (${data.bytes} bytes)`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Failed to reach /api/glass-css";
+      toast.error(message);
     } finally {
       setSaving(false);
     }
