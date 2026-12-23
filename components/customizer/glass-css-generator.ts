@@ -7,14 +7,34 @@ export type GlassConfig = {
   shadowEnabled: boolean;
 };
 
-export type BackdropTheme = "mesh" | "aurora" | "sunset" | "daylight" | "obsidian";
+export type BackdropTheme =
+  | "daylight"
+  | "tahoe"
+  | "vision"
+  | "linear"
+  | "stripe"
+  | "emerald"
+  | "amber"
+  | "topo"
+  | "architect"
+  | "obsidian"
+  | "sonoma"
+  | "sakura"
+  | "raycast"
+  | "nord"
+  | "matcha"
+  | "synthwave"
+  | "terrazzo"
+  | "copper"
+  | "oceanic"
+  | "prism";
 
 export const DEFAULT_GLASS_CONFIG: GlassConfig = {
   rgb: "255, 255, 255",
-  alpha: 0.2,
-  blur: 14,
-  outlineAlpha: 0.3,
-  radius: 16,
+  alpha: 0.56,
+  blur: 12,
+  outlineAlpha: 0.68,
+  radius: 14,
   shadowEnabled: true,
 };
 
@@ -116,8 +136,8 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
 [data-slot="attachment"],
 [data-slot="bubble-content"] {
   background: var(--glass-bg) !important;
-  backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   border: var(--glass-border) !important;
   box-shadow: var(--glass-shadow);
   border-radius: var(--glass-radius);
@@ -125,8 +145,8 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
 
 [data-glass-surface="header"] {
   background: rgba(var(--glass-rgb), min(1, calc(var(--glass-alpha) + 0.08))) !important;
-  backdrop-filter: blur(calc(var(--glass-blur) + 4px));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px));
+  backdrop-filter: blur(calc(var(--glass-blur) + 4px));
   border-bottom: var(--glass-border) !important;
   box-shadow: var(--glass-shadow);
 }
@@ -143,8 +163,8 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
 [data-slot="menubar-content"],
 [data-slot="combobox-content"] {
   background: rgba(var(--glass-rgb), clamp(0.18, calc(var(--glass-alpha) + 0.14), 0.92)) !important;
-  backdrop-filter: blur(calc(var(--glass-blur) + 6px));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px));
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px));
 }
 
 [data-slot="input"],
@@ -157,8 +177,8 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
   background: rgba(var(--glass-rgb), calc(var(--glass-alpha) * 0.65));
   border: var(--glass-border);
   border-radius: calc(var(--glass-radius) * 0.65);
-  backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
 }
 
 [data-slot="button"],
@@ -174,15 +194,15 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
 [data-slot="tabs-list"] {
   background: rgba(var(--glass-rgb), calc(var(--glass-alpha) * 0.65));
   border: var(--glass-border-subtle);
-  backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
 }
 
 [data-glass-surface="ai-message-user"] {
   background: rgba(var(--glass-rgb), min(1, calc(var(--glass-alpha) + 0.14))) !important;
   border: var(--glass-border) !important;
-  backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   border-radius: var(--glass-radius);
   box-shadow: var(--glass-shadow);
 }
@@ -191,8 +211,8 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
 [data-glass-surface="ai-tool-call"] {
   background: rgba(var(--glass-rgb), calc(var(--glass-alpha) * 0.8)) !important;
   border: var(--glass-border-subtle) !important;
-  backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   border-radius: var(--glass-radius);
 }
 
@@ -202,47 +222,118 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
   transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
-.glass-backdrop {
+.glass-backdrop,
+.glass-backdrop[data-theme="daylight"] {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #0b1020;
-  background-image:
-    radial-gradient(at 14% 18%, rgba(56, 189, 248, 0.55) 0px, transparent 52%),
-    radial-gradient(at 84% 12%, rgba(168, 85, 247, 0.55) 0px, transparent 48%),
-    radial-gradient(at 52% 82%, rgba(236, 72, 153, 0.42) 0px, transparent 52%),
-    radial-gradient(at 12% 86%, rgba(16, 185, 129, 0.38) 0px, transparent 48%),
-    radial-gradient(at 88% 78%, rgba(251, 191, 36, 0.25) 0px, transparent 44%);
-  background-size: cover;
-  background-attachment: fixed;
-}
-
-.glass-backdrop[data-theme="aurora"] {
-  background-color: #09131c;
-  background-image:
-    radial-gradient(at 20% 20%, rgba(45, 212, 191, 0.52) 0px, transparent 52%),
-    radial-gradient(at 80% 25%, rgba(99, 102, 241, 0.55) 0px, transparent 50%),
-    radial-gradient(at 45% 85%, rgba(139, 92, 246, 0.48) 0px, transparent 54%),
-    radial-gradient(at 85% 80%, rgba(34, 211, 238, 0.35) 0px, transparent 46%);
-}
-
-.glass-backdrop[data-theme="sunset"] {
-  background-color: #1f0e1c;
-  background-image:
-    radial-gradient(at 15% 15%, rgba(251, 146, 60, 0.6) 0px, transparent 52%),
-    radial-gradient(at 82% 20%, rgba(244, 63, 94, 0.55) 0px, transparent 50%),
-    radial-gradient(at 55% 82%, rgba(168, 85, 247, 0.48) 0px, transparent 55%),
-    radial-gradient(at 18% 82%, rgba(250, 204, 21, 0.34) 0px, transparent 45%);
-}
-
-.glass-backdrop[data-theme="daylight"] {
   background-color: #dce9ff;
   background-image:
     radial-gradient(at 18% 18%, rgba(125, 211, 252, 0.9) 0px, transparent 54%),
     radial-gradient(at 82% 16%, rgba(196, 181, 253, 0.85) 0px, transparent 52%),
     radial-gradient(at 48% 88%, rgba(249, 168, 212, 0.72) 0px, transparent 56%),
     radial-gradient(at 88% 80%, rgba(167, 243, 208, 0.7) 0px, transparent 48%);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.glass-backdrop[data-theme="tahoe"] {
+  background-color: #e4eef9;
+  background-image:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(186, 230, 253, 0.56) 28%,
+      rgba(221, 214, 254, 0.48) 56%,
+      rgba(254, 226, 226, 0.4) 80%,
+      rgba(224, 242, 254, 0.7) 100%
+    ),
+    radial-gradient(ellipse 70% 45% at 78% 14%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 15% 86%, rgba(125, 211, 252, 0.55) 0%, transparent 62%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="vision"] {
+  background-color: #eef1f5;
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 255, 255, 0.55) 0px,
+      rgba(255, 255, 255, 0.55) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    radial-gradient(circle at 22% 24%, rgba(186, 230, 253, 0.62) 0%, transparent 48%),
+    radial-gradient(circle at 78% 20%, rgba(233, 213, 255, 0.5) 0%, transparent 50%),
+    radial-gradient(circle at 52% 84%, rgba(226, 232, 240, 0.9) 0%, transparent 58%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="linear"] {
+  background-color: #08090a;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(120, 119, 198, 0.32) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 35% at 85% 82%, rgba(94, 106, 210, 0.16) 0%, transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 72px 72px, 72px 72px;
+}
+
+.glass-backdrop[data-theme="stripe"] {
+  background-color: #0a1026;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 12% 20%, rgba(255, 115, 121, 0.52) 0%, transparent 58%),
+    radial-gradient(ellipse 58% 52% at 52% 14%, rgba(169, 96, 238, 0.55) 0%, transparent 56%),
+    radial-gradient(ellipse 62% 58% at 88% 28%, rgba(80, 200, 255, 0.5) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 50% at 72% 86%, rgba(99, 102, 241, 0.45) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 45% at 18% 82%, rgba(255, 203, 87, 0.32) 0%, transparent 56%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="emerald"] {
+  background-color: #04100d;
+  background-image:
+    radial-gradient(circle at 22% 22%, rgba(16, 185, 129, 0.38) 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(45, 212, 191, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 48% 86%, rgba(5, 150, 105, 0.32) 0%, transparent 54%),
+    conic-gradient(from 190deg at 60% 48%, rgba(110, 231, 183, 0.1), transparent 30%, rgba(6, 78, 59, 0.3) 65%, transparent 100%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="amber"] {
+  background-color: #0d0a07;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 76% 18%, rgba(245, 158, 11, 0.34) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 48% at 18% 76%, rgba(217, 119, 6, 0.28) 0%, transparent 56%),
+    radial-gradient(circle at 52% 48%, rgba(180, 83, 9, 0.18) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(254, 243, 199, 0.04) 0%, transparent 45%, rgba(120, 53, 15, 0.12) 100%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="topo"] {
+  background-color: #07131a;
+  background-image:
+    repeating-radial-gradient(
+      circle at 24% 30%,
+      rgba(94, 234, 212, 0.09) 0px,
+      rgba(94, 234, 212, 0.09) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.26) 0%, transparent 52%),
+    radial-gradient(circle at 24% 30%, rgba(20, 184, 166, 0.22) 0%, transparent 44%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="architect"] {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 75% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 18% 82%, rgba(99, 102, 241, 0.24) 0%, transparent 62%),
+    linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
 }
 
 .glass-backdrop[data-theme="obsidian"] {
@@ -251,6 +342,140 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
     radial-gradient(at 20% 20%, rgba(59, 130, 246, 0.32) 0px, transparent 52%),
     radial-gradient(at 80% 18%, rgba(124, 58, 237, 0.3) 0px, transparent 48%),
     radial-gradient(at 50% 85%, rgba(20, 184, 166, 0.24) 0px, transparent 54%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="sonoma"] {
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% 92%, rgba(244, 114, 182, 0.38) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 48% at 18% 58%, rgba(45, 212, 191, 0.38) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 84% 40%, rgba(59, 130, 246, 0.36) 0%, transparent 62%),
+    linear-gradient(180deg, #0b1120 0%, #162447 52%, #1f2a44 100%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="sakura"] {
+  background-color: #fdf4f5;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(190, 130, 140, 0.04) 0px,
+      rgba(190, 130, 140, 0.04) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    radial-gradient(circle at 20% 22%, rgba(251, 182, 206, 0.65) 0%, transparent 48%),
+    radial-gradient(circle at 82% 28%, rgba(254, 215, 170, 0.52) 0%, transparent 48%),
+    radial-gradient(circle at 52% 84%, rgba(249, 168, 212, 0.55) 0%, transparent 54%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="raycast"] {
+  background-color: #0b0b0f;
+  background-image:
+    linear-gradient(135deg, rgba(255, 99, 99, 0.36) 0%, transparent 38%, rgba(236, 72, 153, 0.24) 72%, rgba(139, 92, 246, 0.32) 100%),
+    radial-gradient(circle at 18% 18%, rgba(255, 99, 99, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(168, 85, 247, 0.32) 0%, transparent 46%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="nord"] {
+  background-color: #eceff4;
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(216, 222, 233, 0.72) 48%, rgba(136, 192, 208, 0.48) 100%),
+    radial-gradient(circle at 78% 16%, rgba(129, 161, 193, 0.46) 0%, transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(143, 188, 187, 0.42) 0%, transparent 50%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="matcha"] {
+  background-color: #f3f5ec;
+  background-image:
+    radial-gradient(circle at 16% 24%, rgba(163, 198, 134, 0.52) 0%, transparent 48%),
+    radial-gradient(circle at 82% 22%, rgba(217, 231, 184, 0.72) 0%, transparent 50%),
+    radial-gradient(circle at 60% 84%, rgba(132, 169, 140, 0.44) 0%, transparent 52%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, transparent 60%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="synthwave"] {
+  background-color: #0e0720;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 114, 182, 0.1) 0px,
+      rgba(244, 114, 182, 0.1) 1px,
+      transparent 1px,
+      transparent 30px
+    ),
+    radial-gradient(circle at 50% 62%, rgba(251, 146, 60, 0.48) 0%, rgba(236, 72, 153, 0.34) 24%, transparent 52%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(56, 189, 248, 0.3) 0%, transparent 65%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="terrazzo"] {
+  background-color: #f8f5ef;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.12) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(217, 119, 6, 0.16) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(148, 163, 184, 0.26) 0%, transparent 48%);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+  background-position: 0 0, 16px 16px, 0 0, 0 0;
+}
+
+.glass-backdrop[data-theme="copper"] {
+  background-color: #160e12;
+  background-image:
+    conic-gradient(
+      from 230deg at 64% 38%,
+      rgba(244, 174, 150, 0.32),
+      rgba(22, 14, 18, 0.1) 26%,
+      rgba(190, 112, 108, 0.28) 52%,
+      rgba(22, 14, 18, 0.08) 74%,
+      rgba(251, 207, 185, 0.26)
+    ),
+    radial-gradient(circle at 22% 78%, rgba(190, 24, 93, 0.2) 0%, transparent 48%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="oceanic"] {
+  background-color: #020c1b;
+  background-image:
+    repeating-radial-gradient(
+      circle at 76% 80%,
+      rgba(56, 189, 248, 0.1) 0px,
+      rgba(56, 189, 248, 0.1) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    radial-gradient(ellipse 65% 55% at 24% 16%, rgba(14, 165, 233, 0.36) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 82% 78%, rgba(6, 182, 212, 0.28) 0%, transparent 55%);
+  background-size: cover;
+}
+
+.glass-backdrop[data-theme="prism"] {
+  background-color: #090b14;
+  background-image:
+    repeating-linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 2px,
+      transparent 2px,
+      transparent 58px
+    ),
+    linear-gradient(
+      125deg,
+      transparent 16%,
+      rgba(96, 165, 250, 0.28) 32%,
+      rgba(196, 181, 253, 0.24) 44%,
+      rgba(253, 224, 71, 0.16) 54%,
+      transparent 66%
+    ),
+    radial-gradient(circle at 18% 24%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 86% 78%, rgba(129, 140, 248, 0.24) 0%, transparent 50%);
+  background-size: cover;
 }
 `;
 }

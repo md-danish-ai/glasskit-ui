@@ -35,6 +35,7 @@ import {
   ItemTitle,
 } from "@ui/item";
 import { NativeSelect, NativeSelectOption } from "@ui/native-select";
+import { DEFAULT_PRESET, GLASS_PRESETS } from "@components/customizer/glass-presets";
 
 const FRAMEWORK_OPTIONS = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Radix UI"];
 
@@ -88,11 +89,12 @@ export function RegistryAdditionsSection() {
           <CardDescription>Accessible browser-native dropdown</CardDescription>
         </CardHeader>
         <CardContent>
-          <NativeSelect defaultValue="frosted">
-            <NativeSelectOption value="frosted">Frosted Light</NativeSelectOption>
-            <NativeSelectOption value="smoked">Smoked Dark</NativeSelectOption>
-            <NativeSelectOption value="aurora">Aurora</NativeSelectOption>
-            <NativeSelectOption value="daylight">Daylight Paper</NativeSelectOption>
+          <NativeSelect defaultValue={DEFAULT_PRESET.backdrop}>
+            {GLASS_PRESETS.map((preset) => (
+              <NativeSelectOption key={preset.id} value={preset.backdrop}>
+                {preset.name}
+              </NativeSelectOption>
+            ))}
           </NativeSelect>
         </CardContent>
       </Card>

@@ -57,7 +57,7 @@ export function AppHeader({
               if (found) onPresetSelect(found);
             }}
           >
-            <SelectTrigger size="sm" className="w-[155px]">
+            <SelectTrigger size="sm" className="w-[175px]">
               <SparklesIcon className="size-3.5 opacity-80" />
               <SelectValue placeholder="Preset" />
             </SelectTrigger>

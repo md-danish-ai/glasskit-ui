@@ -7,11 +7,14 @@ import { AppSidebar, type ShowcaseCategory } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import {
   type BackdropTheme,
-  DEFAULT_GLASS_CONFIG,
   type GlassConfig,
   applyGlassConfigToDocument,
 } from "@components/customizer/glass-css-generator";
-import { type GlassPreset } from "@components/customizer/glass-presets";
+import {
+  DEFAULT_PRESET,
+  type GlassPreset,
+  getBackdropTone,
+} from "@components/customizer/glass-presets";
 import { GlassCustomizerTool } from "@components/customizer/glass-customizer-tool";
 import { ComponentRegistry } from "@components/showcase/component-registry";
 
@@ -20,10 +23,10 @@ export function AppShell() {
   const [searchQuery, setSearchQuery] = React.useState("");
   const [customizerOpen, setCustomizerOpen] = React.useState(false);
 
-  const [glassConfig, setGlassConfig] = React.useState<GlassConfig>(DEFAULT_GLASS_CONFIG);
-  const [backdrop, setBackdrop] = React.useState<BackdropTheme>("mesh");
-  const [tone, setTone] = React.useState<"light" | "dark">("dark");
-  const [activePresetId, setActivePresetId] = React.useState("frosted-light");
+  const [glassConfig, setGlassConfig] = React.useState<GlassConfig>(DEFAULT_PRESET.config);
+  const [backdrop, setBackdrop] = React.useState<BackdropTheme>(DEFAULT_PRESET.backdrop);
+  const [tone, setTone] = React.useState<"light" | "dark">(DEFAULT_PRESET.tone);
+  const [activePresetId, setActivePresetId] = React.useState(DEFAULT_PRESET.id);
 
   React.useEffect(() => {
     applyGlassConfigToDocument(glassConfig);
@@ -33,12 +36,16 @@ export function AppShell() {
     document.documentElement.classList.toggle("glass-tone-light", tone === "light");
   }, [tone]);
 
+  const handleBackdropChange = (nextBackdrop: BackdropTheme) => {
+    setBackdrop(nextBackdrop);
+    setTone(getBackdropTone(nextBackdrop));
+  };
+
   const handleApplyPreset = (preset: GlassPreset) => {
     setActivePresetId(preset.id);
     setGlassConfig(preset.config);
     setBackdrop(preset.backdrop);
-    // Keep crisp readable foreground on daylight preset
-    setTone(preset.id === "daylight-paper" ? "light" : "dark");
+    setTone(preset.tone);
   };
 
   return (
@@ -93,7 +100,7 @@ export function AppShell() {
                 setGlassConfig(next);
                 setActivePresetId("");
               }}
-              onBackdropChange={setBackdrop}
+              onBackdropChange={handleBackdropChange}
               onToneChange={setTone}
               onApplyPreset={handleApplyPreset}
             />

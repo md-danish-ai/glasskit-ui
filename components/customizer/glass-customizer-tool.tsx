@@ -12,14 +12,18 @@ import {
 import { toast } from "sonner";
 import {
   type BackdropTheme,
-  DEFAULT_GLASS_CONFIG,
   type GlassConfig,
   generateFullStylesheetCss,
   generateGlassCss,
   hexToRgbTriplet,
   rgbTripletToHex,
 } from "./glass-css-generator";
-import { BACKDROP_OPTIONS, GLASS_PRESETS, type GlassPreset } from "./glass-presets";
+import {
+  BACKDROP_OPTIONS,
+  DEFAULT_PRESET,
+  GLASS_PRESETS,
+  type GlassPreset,
+} from "./glass-presets";
 import { Button } from "@ui/button";
 import { Badge } from "@ui/badge";
 import { Label } from "@ui/label";
@@ -131,7 +135,7 @@ export function GlassCustomizerTool({
         style={{
           background:
             BACKDROP_OPTIONS.find((b) => b.id === backdrop)?.swatch ??
-            "linear-gradient(135deg, #38bdf8, #a855f7, #ec4899)",
+            BACKDROP_OPTIONS[0].swatch,
         }}
       >
         <div
@@ -171,10 +175,8 @@ export function GlassCustomizerTool({
             size="sm"
             className="h-7 gap-1 px-2 text-xs"
             onClick={() => {
-              onConfigChange(DEFAULT_GLASS_CONFIG);
-              onBackdropChange("mesh");
-              onToneChange("dark");
-              toast.info("Reset to default frosted glass");
+              onApplyPreset(DEFAULT_PRESET);
+              toast.info(`Reset to default ${DEFAULT_PRESET.name} preset`);
             }}
           >
             <RotateCcwIcon className="size-3" />

@@ -16,7 +16,12 @@ import { toast } from "sonner";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import type { ShowcaseCategory } from "@components/layout/app-sidebar";
 import type { GlassConfig } from "@components/customizer/glass-css-generator";
-import { GLASS_PRESETS, type GlassPreset } from "@components/customizer/glass-presets";
+import {
+  BACKDROP_OPTIONS,
+  DEFAULT_PRESET,
+  GLASS_PRESETS,
+  type GlassPreset,
+} from "@components/customizer/glass-presets";
 import { AIComponentsSection } from "./ai-components-section";
 import { AIPrimitivesSection } from "./ai-primitives-section";
 import { RegistryAdditionsSection } from "./registry-additions-section";
@@ -317,15 +322,16 @@ export function ComponentRegistry({
               </div>
               <div className="grid gap-1.5">
                 <Label>Backdrop Style</Label>
-                <Select defaultValue="mesh">
+                <Select defaultValue={DEFAULT_PRESET.backdrop}>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Choose backdrop" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="mesh">Cosmic Mesh</SelectItem>
-                    <SelectItem value="aurora">Aurora</SelectItem>
-                    <SelectItem value="sunset">Sunset</SelectItem>
-                    <SelectItem value="obsidian">Obsidian</SelectItem>
+                    {BACKDROP_OPTIONS.map((option) => (
+                      <SelectItem key={option.id} value={option.id}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>

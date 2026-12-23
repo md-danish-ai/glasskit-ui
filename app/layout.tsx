@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased glass-tone-light">
       <body className="min-h-full flex flex-col">
         {children}
         <Toaster position="bottom-right" />
