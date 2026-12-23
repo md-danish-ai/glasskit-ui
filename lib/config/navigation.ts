@@ -47,8 +47,8 @@ export const NAVIGATION_TREE: NavEntry[] = [
         href: "/components/forms",
         icon: "forms",
         description:
-          "Inputs, selects, combobox, sliders, calendar, OTP, field groups, and active Zod-validated forms.",
-        count: 15,
+          "Inputs, selects, combobox, sliders, calendar, date picker, OTP, field groups, and active Zod-validated forms.",
+        count: 16,
       },
       {
         id: "navigation",
@@ -83,8 +83,8 @@ export const NAVIGATION_TREE: NavEntry[] = [
         href: "/components/data-display",
         icon: "data-display",
         description:
-          "Tables, reusable cards, accordions, collapsibles, carousels, avatars, aspect ratios, scroll areas, and items.",
-        count: 9,
+          "Data table (@tanstack/react-table), typography, reusable cards, accordions, collapsibles, carousels, avatars, aspect ratios, scroll areas, and items.",
+        count: 11,
       },
     ],
   },

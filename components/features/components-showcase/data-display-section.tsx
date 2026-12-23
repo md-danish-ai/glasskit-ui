@@ -28,6 +28,8 @@ import { FeatureCard } from "@ui-cards/feature-card";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { StatusCard } from "@ui-cards/status-card";
 import { GLASS_PRESETS } from "@components/customizer/glass-presets";
+import { DataTableCard } from "./data-table-card";
+import { TypographyCard } from "./typography-card";
 import { UsageTableCard } from "@features/dashboard/usage-table-card";
 
 export function DataDisplaySection() {
@@ -54,6 +56,10 @@ export function DataDisplaySection() {
           <p className="text-xs opacity-75 font-mono">styles/glass-customizer.css</p>
         </StatusCard>
       </div>
+
+      <DataTableCard />
+
+      <TypographyCard />
 
       <UsageTableCard />
 

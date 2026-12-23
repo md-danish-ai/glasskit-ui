@@ -31,6 +31,7 @@ import { Textarea } from "@ui/textarea";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { BACKDROP_OPTIONS, DEFAULT_PRESET } from "@components/customizer/glass-presets";
 import { FRAMEWORK_OPTIONS, PRIORITY_OPTIONS, ROLE_OPTIONS } from "@data/forms";
+import { DatePickerCard } from "./date-picker-card";
 import {
   contactSupportFormSchema,
   profileFormSchema,
@@ -407,6 +408,9 @@ export function FormsSection() {
           </div>
         </div>
       </GlassSectionCard>
+      <div className="lg:col-span-2">
+        <DatePickerCard />
+      </div>
     </div>
   );
 }

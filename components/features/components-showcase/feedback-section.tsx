@@ -94,26 +94,48 @@ export function FeedbackSection() {
       </GlassSectionCard>
 
       <GlassSectionCard
-        title="Sonner Toast Triggers"
-        description="Interactive glass toast notifications."
+        title="Toast (Sonner)"
+        description="Interactive glass toast notifications covering all common variants."
       >
         <div className="flex flex-wrap gap-2">
           <Button size="sm" onClick={() => toast.success("Glass CSS saved successfully")}>
-            Success Toast
+            Success
           </Button>
           <Button
             size="sm"
             variant="outline"
             onClick={() => toast.info("Switched preset to Daylight Paper")}
           >
-            Info Toast
+            Info
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => toast.warning("High blur may reduce FPS on low-end GPUs")}
+          >
+            Warning
           </Button>
           <Button
             size="sm"
             variant="destructive"
             onClick={() => toast.error("Failed to save in production")}
           >
-            Error Toast
+            Error
+          </Button>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() =>
+              toast("Preset updated", {
+                description: "Daylight Paper tokens applied.",
+                action: {
+                  label: "Undo",
+                  onClick: () => toast.info("Undo clicked"),
+                },
+              })
+            }
+          >
+            With Action
           </Button>
         </div>
       </GlassSectionCard>

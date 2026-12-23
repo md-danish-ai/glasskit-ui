@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@ui/tooltip";
 import { DirectionProvider } from "@ui/direction";
 import { Toaster } from "@ui/sonner";
@@ -33,6 +34,21 @@ export function useGlassThemeContext(): GlassThemeContextValue {
 }
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
+  const [queryClient] = React.useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 60_000,
+            refetchOnWindowFocus: false,
+            retry: 1,
+          },
+          mutations: {
+            retry: 0,
+          },
+        },
+      })
+  );
   const [glassConfig, setGlassConfigState] = React.useState<GlassConfig>(DEFAULT_PRESET.config);
   const [backdrop, setBackdropState] = React.useState<BackdropTheme>(DEFAULT_PRESET.backdrop);
   const [tone, setTone] = React.useState<GlassTone>(DEFAULT_PRESET.tone);
@@ -96,13 +112,15 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <GlassThemeContext.Provider value={value}>
-      <DirectionProvider dir="ltr">
-        <TooltipProvider delayDuration={0}>
-          {children}
-          <Toaster position="bottom-right" />
-        </TooltipProvider>
-      </DirectionProvider>
-    </GlassThemeContext.Provider>
+    <QueryClientProvider client={queryClient}>
+      <GlassThemeContext.Provider value={value}>
+        <DirectionProvider dir="ltr">
+          <TooltipProvider delayDuration={0}>
+            {children}
+            <Toaster position="bottom-right" />
+          </TooltipProvider>
+        </DirectionProvider>
+      </GlassThemeContext.Provider>
+    </QueryClientProvider>
   );
 }

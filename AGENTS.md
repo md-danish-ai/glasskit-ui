@@ -26,7 +26,7 @@ These instructions apply to all AI agents and developers working inside `glasski
 - Tailwind CSS `4.3.3` (`app/globals.css`) + `tw-animate-css` + `styles/glass-transitions.css`
 - `shadcn/ui` (`new-york` style, `rsc: true`, `baseColor: "neutral"`, `cssVariables: true`, `iconLibrary: "lucide"`) built on `radix-ui` (61 official registry primitives in `components/ui/`)
 - Lucide icons (`lucide-react`), `sonner` (toasts), `class-variance-authority`, `clsx`, `tailwind-merge`
-- React Hook Form + Zod (`@hookform/resolvers`), Recharts `v3`, `cmdk`, `date-fns`, `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-resizable-panels`, `vaul`, `@base-ui/react`, `@shadcn/react`, and `ai`
+- React Hook Form + Zod (`@hookform/resolvers`), TanStack Query (`@tanstack/react-query`), TanStack Table (`@tanstack/react-table`), Recharts `v3`, `cmdk`, `date-fns`, `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-resizable-panels`, `vaul`, `@base-ui/react`, `@shadcn/react`, and `ai`
 - Next.js Route Handler: `app/api/glass-css/route.ts` (development-only writer for `styles/glass-customizer.css`)
 
 **Dependency & version rules:**
@@ -35,7 +35,7 @@ These instructions apply to all AI agents and developers working inside `glasski
 - Respect installed dependency versions in `package.json`; verify APIs against the installed package rather than assuming older Next.js, React, Radix, Tailwind, Recharts, or Zod patterns.
 - Before writing Next.js-specific code, inspect the relevant guide under `node_modules/next/dist/docs/`.
 - Do not add another UI library, state manager, styling framework, or duplicate dependency, and do not upgrade packages merely for convenience without approval.
-- Do not assume packages that are not installed (e.g., TanStack Query, Framer Motion, external state stores, or an external backend) exist in this repo.
+- Do not assume packages that are not installed (e.g., Framer Motion, external state stores, or an external backend) exist in this repo.
 
 ---
 
@@ -52,8 +52,8 @@ Inspect the actual repository before editing - never rely solely on memory, summ
    - `@components/shared/*` (`ThemeShell`, `AppSidebar`, `AppHeader`, `PageHeader`, `CodePreview`, `CommandPalette`)
    - `@components/ui-skeleton/*` (`DashboardSkeleton`, `ComponentGridSkeleton`)
    - `@features/*` (`dashboard`, `components-showcase`, `ai`, `customizer`)
-   - `@hooks/*` (`useIsMobile`, `useGlassTheme`, `useClipboard`, `useDebounce`, `useKeyboardShortcut`)
-   - `@api/*` (`saveGlassCss` in `glass-css.api.ts`)
+   - `@hooks/*` (`useIsMobile`, `useGlassTheme`, `useSaveGlassCssMutation`, `useClipboard`, `useDebounce`, `useKeyboardShortcut`)
+   - `@api/*` (`apiRequest`, `http`, `ApiError`, `isApiError` in `http-client.ts`, feature APIs like `glass-css.api.ts`)
    - `@data/*` (typed static mock datasets — zero React/JSX)
    - `@schemas/*` (shared Zod validation schemas)
    - `@app-types/*` (shared TypeScript domain types)
@@ -210,7 +210,7 @@ glasskit-ui/
 - **Derived state first:** Compute derived values during render (or `useMemo` when genuinely expensive). Never mirror props/config into `useState` + `useEffect`.
 - **Use `useSyncExternalStore` for browser snapshots:** Follow `hooks/use-mobile.ts`.
 - **`useEffect` only for external systems:** CSS variables, `glass-tone-light` class, event listeners, timers, `URL.createObjectURL` — always with deterministic cleanup.
-- **Client requests & error handling:** Wrap `/api/glass-css` calls through `@api/glass-css.api`, check `res.ok`, parse safely, and show feedback via `sonner` `toast.error(...)`. Guard browser-only APIs for SSR safety.
+- **Client requests & error handling:** All HTTP calls must go through `@api/http-client` (`apiRequest` / `http.get|post|put|patch|delete`) inside feature API files (`lib/api/*.api.ts`), consumed via TanStack Query hooks in `hooks/`. Never call raw `fetch()` inside UI components. Handle `ApiError` safely and show feedback via `sonner` `toast.error(...)`. Guard browser-only APIs for SSR safety.
 
 ---
 

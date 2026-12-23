@@ -12,7 +12,7 @@ import {
   rgbTripletToHex,
 } from "./glass-css-generator";
 import { BACKDROP_OPTIONS, DEFAULT_PRESET, GLASS_PRESETS, type GlassPreset } from "./glass-presets";
-import { saveGlassCss } from "@api/glass-css.api";
+import { useSaveGlassCssMutation } from "@hooks/use-glass-css";
 import { useClipboard } from "@hooks/use-clipboard";
 import { Button } from "@ui/button";
 import { Badge } from "@ui/badge";
@@ -43,7 +43,7 @@ export function GlassCustomizerTool({
   onApplyPreset,
 }: GlassCustomizerToolProps) {
   const { copied, copy } = useClipboard();
-  const [saving, setSaving] = React.useState(false);
+  const saveGlassCssMutation = useSaveGlassCssMutation();
   const [exportMode, setExportMode] = React.useState<"tokens" | "full">("tokens");
 
   const hexColor = React.useMemo(() => rgbTripletToHex(config.rgb), [config.rgb]);
@@ -73,18 +73,17 @@ export function GlassCustomizerTool({
     toast.success("Downloaded glass-customizer.css");
   };
 
-  const handleSaveToFile = async () => {
-    setSaving(true);
-    try {
-      const fullCss = generateFullStylesheetCss(config);
-      const data = await saveGlassCss(fullCss);
-      toast.success(`Saved to ${data.path} (${data.bytes} bytes)`);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Failed to reach /api/glass-css";
-      toast.error(message);
-    } finally {
-      setSaving(false);
-    }
+  const handleSaveToFile = () => {
+    const fullCss = generateFullStylesheetCss(config);
+    saveGlassCssMutation.mutate(fullCss, {
+      onSuccess: (data) => {
+        toast.success(`Saved to ${data.path} (${data.bytes} bytes)`);
+      },
+      onError: (error) => {
+        const message = error instanceof Error ? error.message : "Failed to reach /api/glass-css";
+        toast.error(message);
+      },
+    });
   };
 
   const activePreset = GLASS_PRESETS.find((preset) => preset.id === activePresetId);
@@ -331,9 +330,11 @@ export function GlassCustomizerTool({
           </Button>
         </div>
 
-        <Button size="sm" disabled={saving} onClick={handleSaveToFile}>
+        <Button size="sm" disabled={saveGlassCssMutation.isPending} onClick={handleSaveToFile}>
           <SaveIcon className="size-3.5" />
-          {saving ? "Saving..." : "Save to styles/glass-customizer.css (Dev)"}
+          {saveGlassCssMutation.isPending
+            ? "Saving..."
+            : "Save to styles/glass-customizer.css (Dev)"}
         </Button>
       </div>
     </div>
