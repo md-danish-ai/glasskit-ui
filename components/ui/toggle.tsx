@@ -11,8 +11,7 @@ const toggleVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        outline:
-          "border border-border bg-white/5 shadow-xs hover:bg-white/15",
+        outline: "border border-border bg-white/5 shadow-xs hover:bg-white/15",
       },
       size: {
         default: "h-9 px-2.5 min-w-9",
@@ -32,8 +31,7 @@ function Toggle({
   variant,
   size,
   ...props
-}: React.ComponentProps<typeof TogglePrimitive.Root> &
-  VariantProps<typeof toggleVariants>) {
+}: React.ComponentProps<typeof TogglePrimitive.Root> & VariantProps<typeof toggleVariants>) {
   return (
     <TogglePrimitive.Root
       data-slot="toggle"

@@ -62,10 +62,7 @@ export function GlassCustomizerTool({
 
   const hexColor = React.useMemo(() => rgbTripletToHex(config.rgb), [config.rgb]);
   const generatedCss = React.useMemo(
-    () =>
-      exportMode === "tokens"
-        ? generateGlassCss(config)
-        : generateFullStylesheetCss(config),
+    () => (exportMode === "tokens" ? generateGlassCss(config) : generateFullStylesheetCss(config)),
     [config, exportMode]
   );
 
@@ -145,9 +142,7 @@ export function GlassCustomizerTool({
             WebkitBackdropFilter: `blur(${config.blur}px)`,
             border: `1px solid rgba(${config.rgb}, ${config.outlineAlpha})`,
             borderRadius: `${config.radius}px`,
-            boxShadow: config.shadowEnabled
-              ? "0 4px 30px rgba(0, 0, 0, 0.12)"
-              : "none",
+            boxShadow: config.shadowEnabled ? "0 4px 30px rgba(0, 0, 0, 0.12)" : "none",
           }}
         >
           <div className="flex items-center justify-between">
@@ -170,9 +165,7 @@ export function GlassCustomizerTool({
       {/* Presets */}
       <div className="grid gap-2">
         <div className="flex items-center justify-between">
-          <Label className="text-xs uppercase tracking-wider opacity-75">
-            Presets
-          </Label>
+          <Label className="text-xs uppercase tracking-wider opacity-75">Presets</Label>
           <Button
             variant="ghost"
             size="sm"
@@ -200,9 +193,7 @@ export function GlassCustomizerTool({
                 <SparklesIcon className="size-3 opacity-75" />
                 {preset.name}
               </span>
-              <span className="text-[10px] opacity-65 line-clamp-1">
-                {preset.description}
-              </span>
+              <span className="text-[10px] opacity-65 line-clamp-1">{preset.description}</span>
             </button>
           ))}
         </div>
@@ -222,9 +213,7 @@ export function GlassCustomizerTool({
             max={1}
             step={0.01}
             value={[config.alpha]}
-            onValueChange={([val]) =>
-              onConfigChange({ ...config, alpha: Number(val.toFixed(2)) })
-            }
+            onValueChange={([val]) => onConfigChange({ ...config, alpha: Number(val.toFixed(2)) })}
           />
         </div>
 
@@ -245,9 +234,7 @@ export function GlassCustomizerTool({
         <div className="grid gap-2">
           <div className="flex items-center justify-between text-xs">
             <Label>Outline Opacity</Label>
-            <span className="font-mono opacity-80">
-              {config.outlineAlpha.toFixed(2)}
-            </span>
+            <span className="font-mono opacity-80">{config.outlineAlpha.toFixed(2)}</span>
           </div>
           <Slider
             min={0}
@@ -279,9 +266,7 @@ export function GlassCustomizerTool({
             Glass Tint Color
           </Label>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs opacity-75">
-              rgb({config.rgb})
-            </span>
+            <span className="font-mono text-xs opacity-75">rgb({config.rgb})</span>
             <input
               id="glass-tint-color"
               type="color"
@@ -302,16 +287,12 @@ export function GlassCustomizerTool({
             <Label htmlFor="glass-shadow-switch" className="text-xs">
               Drop Shadow
             </Label>
-            <span className="text-[11px] opacity-65">
-              0 4px 30px rgba(0, 0, 0, 0.12)
-            </span>
+            <span className="text-[11px] opacity-65">0 4px 30px rgba(0, 0, 0, 0.12)</span>
           </div>
           <Switch
             id="glass-shadow-switch"
             checked={config.shadowEnabled}
-            onCheckedChange={(checked) =>
-              onConfigChange({ ...config, shadowEnabled: checked })
-            }
+            onCheckedChange={(checked) => onConfigChange({ ...config, shadowEnabled: checked })}
           />
         </div>
 
@@ -327,9 +308,7 @@ export function GlassCustomizerTool({
           <Switch
             id="glass-tone-switch"
             checked={tone === "light"}
-            onCheckedChange={(checked) =>
-              onToneChange(checked ? "light" : "dark")
-            }
+            onCheckedChange={(checked) => onToneChange(checked ? "light" : "dark")}
           />
         </div>
       </div>
@@ -338,9 +317,7 @@ export function GlassCustomizerTool({
 
       {/* Backdrop Switcher */}
       <div className="grid gap-2">
-        <Label className="text-xs uppercase tracking-wider opacity-75">
-          Backdrop Scene
-        </Label>
+        <Label className="text-xs uppercase tracking-wider opacity-75">Backdrop Scene</Label>
         <div className="flex flex-wrap gap-2">
           {BACKDROP_OPTIONS.map((option) => (
             <button
@@ -368,9 +345,7 @@ export function GlassCustomizerTool({
       {/* CSS Export */}
       <div className="grid gap-2.5">
         <div className="flex items-center justify-between">
-          <Label className="text-xs uppercase tracking-wider opacity-75">
-            Generated CSS
-          </Label>
+          <Label className="text-xs uppercase tracking-wider opacity-75">Generated CSS</Label>
           <Tabs
             value={exportMode}
             onValueChange={(v) => {

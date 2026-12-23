@@ -13,23 +13,14 @@ import {
   UnderlineIcon,
 } from "lucide-react";
 import { toast } from "sonner";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import type { ShowcaseCategory } from "@components/layout/app-sidebar";
 import type { GlassConfig } from "@components/customizer/glass-css-generator";
 import { GLASS_PRESETS, type GlassPreset } from "@components/customizer/glass-presets";
 import { AIComponentsSection } from "./ai-components-section";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@ui/accordion";
+import { AIPrimitivesSection } from "./ai-primitives-section";
+import { RegistryAdditionsSection } from "./registry-additions-section";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@ui/alert";
 import {
   AlertDialog,
@@ -55,14 +46,7 @@ import {
 } from "@ui/breadcrumb";
 import { Button } from "@ui/button";
 import { Calendar } from "@ui/calendar";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/card";
 import {
   Carousel,
   CarouselContent,
@@ -70,18 +54,9 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@ui/carousel";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@ui/chart";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@ui/chart";
 import { Checkbox } from "@ui/checkbox";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@ui/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/collapsible";
 import {
   Command,
   CommandEmpty,
@@ -123,18 +98,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@ui/dropdown-menu";
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@ui/hover-card";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui/hover-card";
 import { Input } from "@ui/input";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from "@ui/input-otp";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@ui/input-otp";
 import { Kbd } from "@ui/kbd";
 import { Label } from "@ui/label";
 import {
@@ -163,26 +129,12 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@ui/pagination";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui/popover";
 import { Progress } from "@ui/progress";
 import { RadioGroup, RadioGroupItem } from "@ui/radio-group";
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@ui/resizable";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@ui/resizable";
 import { ScrollArea } from "@ui/scroll-area";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/select";
 import { Separator } from "@ui/separator";
 import {
   Sheet,
@@ -209,11 +161,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
 import { Textarea } from "@ui/textarea";
 import { Toggle } from "@ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@ui/toggle-group";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/tooltip";
 
 const CHART_DATA = [
   { month: "Jan", glass: 186, blur: 80 },
@@ -420,12 +368,7 @@ export function ComponentRegistry({
                   <Label>Blur Intensity Preview</Label>
                   <span className="font-mono">{sliderVal[0]}%</span>
                 </div>
-                <Slider
-                  value={sliderVal}
-                  onValueChange={setSliderVal}
-                  max={100}
-                  step={1}
-                />
+                <Slider value={sliderVal} onValueChange={setSliderVal} max={100} step={1} />
               </div>
 
               <div className="grid gap-2">
@@ -458,8 +401,8 @@ export function ComponentRegistry({
                   className="rounded-md"
                 />
               ) : (
-                <div className="flex h-[280px] w-[260px] items-center justify-center rounded-md">
-                  <Skeleton className="h-[250px] w-[240px]" />
+                <div className="flex h-70 w-65 items-center justify-center rounded-md">
+                  <Skeleton className="h-62.5 w-60" />
                 </div>
               )}
             </CardContent>
@@ -471,15 +414,7 @@ export function ComponentRegistry({
       id: "navigation",
       title: "Navigation",
       subtitle: "Tabs, breadcrumbs, menubar, navigation menu, pagination, and command",
-      keywords: [
-        "navigation",
-        "tabs",
-        "breadcrumb",
-        "menubar",
-        "pagination",
-        "command",
-        "menu",
-      ],
+      keywords: ["navigation", "tabs", "breadcrumb", "menubar", "pagination", "command", "menu"],
       render: () => (
         <div className="grid gap-5 md:grid-cols-2">
           <Card>
@@ -511,7 +446,8 @@ export function ComponentRegistry({
                   <TabsTrigger value="export">Export</TabsTrigger>
                 </TabsList>
                 <TabsContent value="tokens" className="pt-3 text-sm opacity-85">
-                  All tokens live in <code className="font-mono text-xs">styles/glass-customizer.css</code>.
+                  All tokens live in{" "}
+                  <code className="font-mono text-xs">styles/glass-customizer.css</code>.
                 </TabsContent>
                 <TabsContent value="surfaces" className="pt-3 text-sm opacity-85">
                   Cards, Sidebars, Headers, Dialogs, and AI bubbles update live.
@@ -595,20 +531,13 @@ export function ComponentRegistry({
                 </NavigationMenu>
               </div>
 
-              <Command
-                className="max-h-48"
-                value={commandValue}
-                onValueChange={setCommandValue}
-              >
+              <Command className="max-h-48" value={commandValue} onValueChange={setCommandValue}>
                 <CommandInput placeholder="Filter presets or actions..." />
                 <CommandList>
                   <CommandEmpty>No matching command.</CommandEmpty>
                   <CommandGroup heading="Presets">
                     {GLASS_PRESETS.slice(0, 3).map((preset) => (
-                      <CommandItem
-                        key={preset.id}
-                        onSelect={() => onApplyPreset(preset)}
-                      >
+                      <CommandItem key={preset.id} onSelect={() => onApplyPreset(preset)}>
                         <SparklesIcon className="size-3.5" />
                         <span>Apply {preset.name}</span>
                       </CommandItem>
@@ -624,7 +553,8 @@ export function ComponentRegistry({
     {
       id: "overlays",
       title: "Overlays & Floating Surfaces",
-      subtitle: "Dialog, AlertDialog, Sheet, Drawer, Popover, Tooltip, HoverCard, Dropdown & ContextMenu",
+      subtitle:
+        "Dialog, AlertDialog, Sheet, Drawer, Popover, Tooltip, HoverCard, Dropdown & ContextMenu",
       keywords: [
         "overlay",
         "dialog",
@@ -658,13 +588,11 @@ export function ComponentRegistry({
                   </DialogDescription>
                 </DialogHeader>
                 <div className="py-2 text-sm opacity-85">
-                  Current blur: <span className="font-mono">{glassConfig.blur}px</span> ·
-                  Alpha: <span className="font-mono">{glassConfig.alpha}</span>
+                  Current blur: <span className="font-mono">{glassConfig.blur}px</span> · Alpha:{" "}
+                  <span className="font-mono">{glassConfig.alpha}</span>
                 </div>
                 <DialogFooter>
-                  <Button onClick={() => toast.success("Dialog action confirmed")}>
-                    Confirm
-                  </Button>
+                  <Button onClick={() => toast.success("Dialog action confirmed")}>Confirm</Button>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
@@ -740,10 +668,7 @@ export function ComponentRegistry({
                 <DropdownMenuLabel>Glass Presets</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {GLASS_PRESETS.slice(0, 4).map((preset) => (
-                  <DropdownMenuItem
-                    key={preset.id}
-                    onClick={() => onApplyPreset(preset)}
-                  >
+                  <DropdownMenuItem key={preset.id} onClick={() => onApplyPreset(preset)}>
                     {preset.name}
                   </DropdownMenuItem>
                 ))}
@@ -757,7 +682,8 @@ export function ComponentRegistry({
               <HoverCardContent className="text-xs">
                 <div className="font-semibold mb-1">css.glass Compatible</div>
                 <p className="opacity-80">
-                  Hover cards inherit frosted blur and specular rim borders directly from CSS variables.
+                  Hover cards inherit frosted blur and specular rim borders directly from CSS
+                  variables.
                 </p>
               </HoverCardContent>
             </HoverCard>
@@ -774,9 +700,7 @@ export function ComponentRegistry({
                 Right-click here
               </ContextMenuTrigger>
               <ContextMenuContent>
-                <ContextMenuItem onClick={onOpenCustomizer}>
-                  Open Glass Customizer
-                </ContextMenuItem>
+                <ContextMenuItem onClick={onOpenCustomizer}>Open Glass Customizer</ContextMenuItem>
                 <ContextMenuItem onClick={() => toast.info("Context action triggered")}>
                   Inspect CSS Tokens
                 </ContextMenuItem>
@@ -809,10 +733,7 @@ export function ComponentRegistry({
               </AlertDescription>
             </Alert>
             <div className="flex flex-wrap gap-2">
-              <Button
-                size="sm"
-                onClick={() => toast.success("Saved frosted theme snapshot!")}
-              >
+              <Button size="sm" onClick={() => toast.success("Saved frosted theme snapshot!")}>
                 Trigger Success Toast
               </Button>
               <Button
@@ -868,7 +789,8 @@ export function ComponentRegistry({
     {
       id: "data",
       title: "Data & Disclosure",
-      subtitle: "Charts, Tables, Accordion, Collapsible, Carousel, Resizable, Avatar, AspectRatio & ScrollArea",
+      subtitle:
+        "Charts, Tables, Accordion, Collapsible, Carousel, Resizable, Avatar, AspectRatio & ScrollArea",
       keywords: [
         "data",
         "chart",
@@ -937,13 +859,16 @@ export function ComponentRegistry({
               <AccordionItem value="item-1">
                 <AccordionTrigger>How does the single CSS file work?</AccordionTrigger>
                 <AccordionContent>
-                  Every shadcn/ui component uses a <code className="font-mono text-xs">data-slot</code> selector styled inside <code className="font-mono text-xs">styles/glass-customizer.css</code>.
+                  Every shadcn/ui component uses a{" "}
+                  <code className="font-mono text-xs">data-slot</code> selector styled inside{" "}
+                  <code className="font-mono text-xs">styles/glass-customizer.css</code>.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-2">
                 <AccordionTrigger>Can I save slider edits directly to disk?</AccordionTrigger>
                 <AccordionContent>
-                  Yes. In development mode, click Save to styles/glass-customizer.css inside the customizer drawer.
+                  Yes. In development mode, click Save to styles/glass-customizer.css inside the
+                  customizer drawer.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
@@ -969,11 +894,7 @@ export function ComponentRegistry({
                             <div className="text-sm font-semibold">{preset.name}</div>
                             <p className="text-xs opacity-75">{preset.description}</p>
                           </div>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => onApplyPreset(preset)}
-                          >
+                          <Button size="sm" variant="outline" onClick={() => onApplyPreset(preset)}>
                             Apply Preset
                           </Button>
                         </div>
@@ -1012,12 +933,23 @@ export function ComponentRegistry({
               </CardHeader>
               <CardContent className="grid gap-4">
                 <div className="flex items-center -space-x-2">
-                  <Avatar><AvatarFallback>GL</AvatarFallback></Avatar>
-                  <Avatar><AvatarFallback>SH</AvatarFallback></Avatar>
-                  <Avatar><AvatarFallback>AI</AvatarFallback></Avatar>
-                  <Avatar><AvatarFallback>+9</AvatarFallback></Avatar>
+                  <Avatar>
+                    <AvatarFallback>GL</AvatarFallback>
+                  </Avatar>
+                  <Avatar>
+                    <AvatarFallback>SH</AvatarFallback>
+                  </Avatar>
+                  <Avatar>
+                    <AvatarFallback>AI</AvatarFallback>
+                  </Avatar>
+                  <Avatar>
+                    <AvatarFallback>+9</AvatarFallback>
+                  </Avatar>
                 </div>
-                <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-lg border border-white/25 bg-gradient-to-br from-sky-400/40 via-purple-400/35 to-pink-400/40 flex items-center justify-center text-xs font-medium">
+                <AspectRatio
+                  ratio={16 / 9}
+                  className="overflow-hidden rounded-lg border border-white/25 bg-linear-to-br from-sky-400/40 via-purple-400/35 to-pink-400/40 flex items-center justify-center text-xs font-medium"
+                >
                   16:9 Glass Media Container
                 </AspectRatio>
               </CardContent>
@@ -1070,22 +1002,40 @@ export function ComponentRegistry({
               </CardContent>
             </Card>
           </div>
+          <RegistryAdditionsSection />
         </div>
       ),
     },
     {
       id: "ai",
       title: "AI Components",
-      subtitle: "Chat bubbles, collapsible tool-call blocks, and interactive prompt bar",
-      keywords: ["ai", "chat", "prompt", "message", "tool call", "assistant", "streaming"],
-      render: () => <AIComponentsSection glassConfig={glassConfig} />,
+      subtitle:
+        "Chat bubbles, official shadcn/ui chat primitives, tool-call blocks, and prompt bar",
+      keywords: [
+        "ai",
+        "chat",
+        "prompt",
+        "message",
+        "tool call",
+        "assistant",
+        "streaming",
+        "bubble",
+        "attachment",
+        "marker",
+        "message scroller",
+      ],
+      render: () => (
+        <div className="flex flex-col gap-5">
+          <AIComponentsSection glassConfig={glassConfig} />
+          <AIPrimitivesSection />
+        </div>
+      ),
     },
   ];
 
   const query = searchQuery.trim().toLowerCase();
   const visibleSections = sections.filter((section) => {
-    const matchesCategory =
-      activeCategory === "all" || section.id === activeCategory;
+    const matchesCategory = activeCategory === "all" || section.id === activeCategory;
     if (!matchesCategory) return false;
     if (!query) return true;
     return (
@@ -1116,11 +1066,10 @@ export function ComponentRegistry({
                 radius {glassConfig.radius}px
               </Badge>
             </div>
-            <CardTitle className="text-2xl tracking-tight">
-              glasskit-ui
-            </CardTitle>
+            <CardTitle className="text-2xl tracking-tight">glasskit-ui</CardTitle>
             <CardDescription className="max-w-2xl">
-              Every shadcn/ui component and AI primitive reads live glassmorphism tokens from one master file:{" "}
+              Every shadcn/ui component and AI primitive reads live glassmorphism tokens from one
+              master file:{" "}
               <code className="font-mono text-xs underline decoration-white/40">
                 styles/glass-customizer.css
               </code>
@@ -1149,9 +1098,7 @@ export function ComponentRegistry({
       {visibleSections.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <p className="text-sm opacity-80">
-              No components match &ldquo;{searchQuery}&rdquo;.
-            </p>
+            <p className="text-sm opacity-80">No components match &ldquo;{searchQuery}&rdquo;.</p>
           </CardContent>
         </Card>
       ) : (
@@ -1159,9 +1106,7 @@ export function ComponentRegistry({
           <section key={section.id} id={section.id} className="flex flex-col gap-3 scroll-mt-20">
             <div className="flex items-end justify-between gap-2 px-1">
               <div>
-                <h2 className="text-lg font-semibold tracking-tight">
-                  {section.title}
-                </h2>
+                <h2 className="text-lg font-semibold tracking-tight">{section.title}</h2>
                 <p className="text-xs opacity-75">{section.subtitle}</p>
               </div>
               <Badge variant="outline" className="capitalize">

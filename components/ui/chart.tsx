@@ -26,9 +26,7 @@ function ChartContainer({
   ...props
 }: React.ComponentProps<"div"> & {
   config: ChartConfig;
-  children: React.ComponentProps<
-    typeof RechartsPrimitive.ResponsiveContainer
-  >["children"];
+  children: React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"];
 }) {
   const uniqueId = React.useId();
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`;
@@ -89,7 +87,10 @@ function ChartTooltipContent({
       {label ? <div className="mb-1 font-medium">{label}</div> : null}
       <div className="grid gap-1">
         {payload.map((entry, idx) => (
-          <div key={String(entry.dataKey ?? idx)} className="flex items-center justify-between gap-4">
+          <div
+            key={String(entry.dataKey ?? idx)}
+            className="flex items-center justify-between gap-4"
+          >
             <span className="flex items-center gap-1.5 opacity-85">
               <span
                 className="size-2 rounded-full"

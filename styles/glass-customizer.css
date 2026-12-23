@@ -36,7 +36,11 @@
 [data-slot="tooltip-content"],
 [data-slot="alert"],
 [data-slot="accordion"],
-[data-slot="table-container"] {
+[data-slot="table-container"],
+[data-slot="empty"],
+[data-slot="item"],
+[data-slot="attachment"],
+[data-slot="bubble-content"] {
   background: var(--glass-bg) !important;
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -64,7 +68,8 @@
 [data-slot="context-menu-content"],
 [data-slot="select-content"],
 [data-slot="hover-card-content"],
-[data-slot="menubar-content"] {
+[data-slot="menubar-content"],
+[data-slot="combobox-content"] {
   background: rgba(var(--glass-rgb), clamp(0.18, calc(var(--glass-alpha) + 0.14), 0.92)) !important;
   backdrop-filter: blur(calc(var(--glass-blur) + 6px));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px));
@@ -75,7 +80,9 @@
 [data-slot="textarea"],
 [data-slot="select-trigger"],
 [data-slot="input-otp-slot"],
-[data-slot="combobox-input"] {
+[data-slot="combobox-input"],
+[data-slot="input-group"],
+[data-slot="native-select"] {
   background: rgba(var(--glass-rgb), calc(var(--glass-alpha) * 0.65));
   border: var(--glass-border);
   border-radius: calc(var(--glass-radius) * 0.65);
@@ -89,7 +96,8 @@
 [data-slot="tabs-list"],
 [data-slot="tabs-trigger"],
 [data-slot="toggle"],
-[data-slot="skeleton"] {
+[data-slot="skeleton"],
+[data-slot="button-group"] {
   border-radius: calc(var(--glass-radius) * 0.65);
 }
 

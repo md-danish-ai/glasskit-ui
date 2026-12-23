@@ -22,27 +22,16 @@ export function AIMessage({
 
   return (
     <div
-      className={cn(
-        "flex items-start gap-3",
-        isUser ? "flex-row-reverse" : "flex-row",
-        className
-      )}
+      className={cn("flex items-start gap-3", isUser ? "flex-row-reverse" : "flex-row", className)}
     >
       <Avatar className="size-8 shrink-0">
         <AvatarFallback className={isUser ? "bg-sky-500/30" : "bg-violet-500/30"}>
           {isUser ? <UserIcon className="size-4" /> : <BotIcon className="size-4" />}
         </AvatarFallback>
       </Avatar>
-      <div
-        className={cn(
-          "flex max-w-[85%] flex-col gap-1",
-          isUser ? "items-end" : "items-start"
-        )}
-      >
+      <div className={cn("flex max-w-[85%] flex-col gap-1", isUser ? "items-end" : "items-start")}>
         <div className="flex items-center gap-2 text-[11px] opacity-70 px-1">
-          <span className="font-medium">
-            {isUser ? "You" : model ?? "Glass AI"}
-          </span>
+          <span className="font-medium">{isUser ? "You" : (model ?? "Glass AI")}</span>
           {timestamp ? <span>{timestamp}</span> : null}
         </div>
         <div

@@ -38,20 +38,14 @@ export function AIPromptInput({
             onClick={() => send(suggestion)}
             className="cursor-pointer"
           >
-            <Badge
-              variant="secondary"
-              className="hover:bg-white/25 transition-colors font-normal"
-            >
+            <Badge variant="secondary" className="hover:bg-white/25 transition-colors font-normal">
               <SparklesIcon className="size-3" />
               {suggestion}
             </Badge>
           </button>
         ))}
       </div>
-      <div
-        data-glass-surface="true"
-        className="flex flex-col gap-2 rounded-xl p-2.5"
-      >
+      <div data-glass-surface="true" className="flex flex-col gap-2 rounded-xl p-2.5">
         <Textarea
           value={value}
           onChange={(e) => setValue(e.target.value)}

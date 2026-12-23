@@ -5,10 +5,7 @@ import { cn } from "@lib/utils";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div
-      data-slot="table-container"
-      className="relative w-full overflow-x-auto rounded-xl"
-    >
+    <div data-slot="table-container" className="relative w-full overflow-x-auto rounded-xl">
       <table
         data-slot="table"
         className={cn("w-full caption-bottom text-sm", className)}
@@ -97,13 +94,4 @@ function TableCaption({ className, ...props }: React.ComponentProps<"caption">) 
   );
 }
 
-export {
-  Table,
-  TableHeader,
-  TableBody,
-  TableFooter,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableCaption,
-};
+export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption };

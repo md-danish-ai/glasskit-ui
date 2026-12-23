@@ -5,16 +5,9 @@ import { Accordion as AccordionPrimitive } from "radix-ui";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@lib/utils";
 
-function Accordion({
-  className,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Root>) {
+function Accordion({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return (
-    <AccordionPrimitive.Root
-      data-slot="accordion"
-      className={cn("px-4", className)}
-      {...props}
-    />
+    <AccordionPrimitive.Root data-slot="accordion" className={cn("px-4", className)} {...props} />
   );
 }
 
@@ -64,9 +57,7 @@ function AccordionContent({
       className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
       {...props}
     >
-      <div className={cn("pt-0 pb-4 text-muted-foreground", className)}>
-        {children}
-      </div>
+      <div className={cn("pt-0 pb-4 text-muted-foreground", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

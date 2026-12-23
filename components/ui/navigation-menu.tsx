@@ -68,10 +68,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       data-glass-surface="true"
-      className={cn(
-        "left-0 top-11 z-40 w-full rounded-lg p-3 md:absolute md:w-auto",
-        className
-      )}
+      className={cn("left-0 top-11 z-40 w-full rounded-lg p-3 md:absolute md:w-auto", className)}
       {...props}
     />
   );

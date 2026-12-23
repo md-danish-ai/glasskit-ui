@@ -4,7 +4,7 @@ import "../styles/glass-customizer.css";
 import { Toaster } from "@ui/sonner";
 
 export const metadata: Metadata = {
-  title: "glasskit-ui — Live Glassmorphism Component Workbench",
+  title: "glasskit-ui - Live Glassmorphism Component Workbench",
   description:
     "Next.js App Router showcase and live css.glass theming workbench for shadcn/ui and AI UI components.",
 };

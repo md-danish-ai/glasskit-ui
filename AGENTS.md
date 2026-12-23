@@ -121,8 +121,8 @@ glasskit-ui/
 
 ### Verified Application Routes
 
-- `/` (`app/page.tsx`) — Glassmorphism component workbench and live showcase
-- `/api/glass-css` (`app/api/glass-css/route.ts`) — `POST` endpoint (development-only) to persist generated CSS to `styles/glass-customizer.css`
+- `/` (`app/page.tsx`) - Glassmorphism component workbench and live showcase
+- `/api/glass-css` (`app/api/glass-css/route.ts`) - `POST` endpoint (development-only) to persist generated CSS to `styles/glass-customizer.css`
 
 ### Layer Ownership & Rules
 
@@ -170,12 +170,7 @@ function GlassPresetStrip({
   return (
     <div className="flex flex-wrap gap-2">
       {presets.map((preset) => (
-        <Button
-          key={preset.id}
-          variant="outline"
-          size="sm"
-          onClick={() => onSelect(preset)}
-        >
+        <Button key={preset.id} variant="outline" size="sm" onClick={() => onSelect(preset)}>
           {preset.name}
         </Button>
       ))}
@@ -301,17 +296,26 @@ Explain **why**, never narrate **what** the code visibly does. Keep comments for
 
 ### Verification Commands
 
-Run from the repo root (`glasskit-ui/`) using the scripts defined in `package.json` (`dev`, `build`, `start`, `lint`):
+Run from the repo root (`glasskit-ui/`) using the scripts defined in `package.json` (`dev`, `build`, `start`, `lint`, `format`, `format:check`):
 
 ```bash
 npm run lint
 npx tsc --noEmit
+npm run format:check
 ```
 
-Also run `npm run build` when changing routes, `next.config.ts`, CSS bundling, or server/client boundaries. Note: no `format`, `format:check`, or automated unit/E2E test runner is currently configured in `package.json` - do not invent test/format commands or claim unrun checks passed. If a check fails, inspect the output, fix issues caused by your change without touching unrelated code, and report exact outcomes honestly.
+Also run `npm run build` when changing routes, `next.config.ts`, CSS bundling, or server/client boundaries. Note: no automated unit/E2E test runner is currently configured in `package.json` - do not invent test commands or claim unrun checks passed. If a check fails, inspect the output, fix issues caused by your change without touching unrelated code, and report exact outcomes honestly.
 
 ### Standard Task Workflow
 
 1. **Understand & Plan:** Read `AGENTS.md`, check `git status`, inspect target files + `components/customizer/*`, `styles/glass-customizer.css`, `hooks/*`, `lib/*`, and choose the smallest clean change.
 2. **Implement & Self-Review:** Follow strict layering, reuse existing helpers, keep components focused, keep `styles/glass-customizer.css` and `glass-css-generator.ts` in sync, and inspect the full diff for prohibited aliases (`@/*`, `@/ui/*`, `@/components/*`, `@/components/ui/*`, `@/hooks/*`, `@/lib/*`), duplicated logic, `any`, dead code, or weakened API guards.
 3. **Verify & Report:** Run `npm run lint` and `npx tsc --noEmit` (plus `npm run build` when applicable), and report implemented changes, reused modules, verified command outputs, and any remaining limitations. Never rewrite working code or alter product behavior without a concrete reason, and never fabricate types, APIs, or results.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

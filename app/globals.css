@@ -45,7 +45,8 @@
 
 :root {
   --font-geist-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-geist-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-geist-mono:
+    "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 1rem;
   --background: oklch(0.145 0.015 264);
   --foreground: oklch(0.985 0.005 255);

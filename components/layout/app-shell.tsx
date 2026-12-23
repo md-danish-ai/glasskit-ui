@@ -1,17 +1,8 @@
 "use client";
 
 import * as React from "react";
-import {
-  SidebarInset,
-  SidebarProvider,
-} from "@ui/sidebar";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@ui/sheet";
+import { SidebarInset, SidebarProvider } from "@ui/sidebar";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
 import { AppSidebar, type ShowcaseCategory } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import {
@@ -25,13 +16,11 @@ import { GlassCustomizerTool } from "@components/customizer/glass-customizer-too
 import { ComponentRegistry } from "@components/showcase/component-registry";
 
 export function AppShell() {
-  const [activeCategory, setActiveCategory] =
-    React.useState<ShowcaseCategory>("all");
+  const [activeCategory, setActiveCategory] = React.useState<ShowcaseCategory>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
   const [customizerOpen, setCustomizerOpen] = React.useState(false);
 
-  const [glassConfig, setGlassConfig] =
-    React.useState<GlassConfig>(DEFAULT_GLASS_CONFIG);
+  const [glassConfig, setGlassConfig] = React.useState<GlassConfig>(DEFAULT_GLASS_CONFIG);
   const [backdrop, setBackdrop] = React.useState<BackdropTheme>("mesh");
   const [tone, setTone] = React.useState<"light" | "dark">("dark");
   const [activePresetId, setActivePresetId] = React.useState("frosted-light");

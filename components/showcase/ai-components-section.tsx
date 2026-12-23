@@ -7,10 +7,7 @@ import { Badge } from "@ui/badge";
 import { AIMessage } from "@components/ai/ai-message";
 import { AIToolCall } from "@components/ai/ai-tool-call";
 import { AIPromptInput } from "@components/ai/ai-prompt-input";
-import {
-  type GlassConfig,
-  generateGlassCss,
-} from "@components/customizer/glass-css-generator";
+import { type GlassConfig, generateGlassCss } from "@components/customizer/glass-css-generator";
 
 type ChatEntry = {
   id: string;
@@ -26,11 +23,7 @@ type ChatEntry = {
   };
 };
 
-export function AIComponentsSection({
-  glassConfig,
-}: {
-  glassConfig: GlassConfig;
-}) {
+export function AIComponentsSection({ glassConfig }: { glassConfig: GlassConfig }) {
   const [messages, setMessages] = React.useState<ChatEntry[]>([
     {
       id: "m1",
@@ -111,11 +104,7 @@ export function AIComponentsSection({
           <div className="flex max-h-[420px] flex-col gap-4 overflow-y-auto pr-1">
             {messages.map((entry) => (
               <div key={entry.id} className="flex flex-col gap-2">
-                <AIMessage
-                  role={entry.role}
-                  timestamp={entry.timestamp}
-                  model="Glass AI"
-                >
+                <AIMessage role={entry.role} timestamp={entry.timestamp} model="Glass AI">
                   {entry.content}
                 </AIMessage>
                 {entry.toolCall ? (
@@ -153,7 +142,11 @@ export function AIComponentsSection({
             <AIToolCall
               name="check_wcag_contrast"
               status="running"
-              input={JSON.stringify({ blur: `${glassConfig.blur}px`, alpha: glassConfig.alpha }, null, 2)}
+              input={JSON.stringify(
+                { blur: `${glassConfig.blur}px`, alpha: glassConfig.alpha },
+                null,
+                2
+              )}
             />
           </CardContent>
         </Card>

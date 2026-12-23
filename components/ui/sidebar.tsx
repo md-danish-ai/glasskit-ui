@@ -6,22 +6,11 @@ import { PanelLeftIcon } from "lucide-react";
 import { useIsMobile } from "@hooks/use-mobile";
 import { cn } from "@lib/utils";
 import { Button } from "@ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@ui/sheet";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@ui/tooltip";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@ui/tooltip";
 
 const SIDEBAR_WIDTH = "16.5rem";
-const SIDEBAR_WIDTH_ICON = "3.75rem";
+const SIDEBAR_WIDTH_ICON = "5.25rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
 type SidebarContextProps = {
@@ -80,10 +69,7 @@ function SidebarProvider({
 
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
-        (event.metaKey || event.ctrlKey)
-      ) {
+      if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
         toggleSidebar();
       }
@@ -119,10 +105,7 @@ function SidebarProvider({
               ...style,
             } as React.CSSProperties
           }
-          className={cn(
-            "group/sidebar-wrapper flex min-h-svh w-full",
-            className
-          )}
+          className={cn("group/sidebar-wrapper flex min-h-svh w-full", className)}
           {...props}
         >
           {children}
@@ -194,12 +177,13 @@ function Sidebar({
   );
 }
 
-function SidebarTrigger({
-  className,
-  onClick,
-  ...props
-}: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar();
+function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<typeof Button>) {
+  const { toggleSidebar, state, isMobile } = useSidebar();
+  const label = isMobile
+    ? "Toggle Sidebar"
+    : state === "expanded"
+      ? "Collapse Sidebar"
+      : "Expand Sidebar";
 
   return (
     <Button
@@ -207,7 +191,9 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
-      className={cn("size-8", className)}
+      aria-label={label}
+      title={label}
+      className={cn("size-8 shrink-0 rounded-lg hover:bg-white/15", className)}
       onClick={(event) => {
         onClick?.(event);
         toggleSidebar();
@@ -215,7 +201,7 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeftIcon className="size-4" />
-      <span className="sr-only">Toggle Sidebar</span>
+      <span className="sr-only">{label}</span>
     </Button>
   );
 }
@@ -231,10 +217,13 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
 }
 
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
+  const { state, isMobile } = useSidebar();
+  const collapsed = state === "collapsed" && !isMobile;
+
   return (
     <div
       data-slot="sidebar-header"
-      className={cn("flex flex-col gap-2 p-3", className)}
+      className={cn("flex flex-col gap-2", collapsed ? "items-center px-2 py-3" : "p-3", className)}
       {...props}
     />
   );
@@ -273,10 +262,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SidebarGroupLabel({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+function SidebarGroupLabel({ className, ...props }: React.ComponentProps<"div">) {
   const { state } = useSidebar();
   if (state === "collapsed") return null;
 
@@ -334,7 +320,7 @@ function SidebarMenuButton({
         "flex w-full items-center gap-2.5 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm transition-all outline-none cursor-pointer",
         "hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-ring",
         isActive && "bg-white/22 font-medium shadow-xs border border-white/25",
-        state === "collapsed" && "justify-center px-0",
+        state === "collapsed" && !isMobile && "mx-auto size-10 justify-center p-0",
         className
       )}
       {...props}
