@@ -3,7 +3,7 @@ import { Skeleton } from "@ui/skeleton";
 
 export function ComponentGridSkeleton({ cards = 6 }: { cards?: number }) {
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-5 md:grid-cols-2">
+    <div className="grid w-full gap-4 md:grid-cols-2">
       {Array.from({ length: cards }).map((_, index) => (
         <Card key={index}>
           <CardHeader>

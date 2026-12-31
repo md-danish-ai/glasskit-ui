@@ -24,8 +24,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased glass-tone-light">
-      <body className="min-h-full flex flex-col">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className="h-full antialiased glass-tone-light"
+    >
+      <body suppressHydrationWarning className="min-h-full flex flex-col">
         <AppProviders>
           <ThemeShell>{children}</ThemeShell>
         </AppProviders>

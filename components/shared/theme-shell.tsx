@@ -38,8 +38,8 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
 
       <SidebarInset>
         <AppHeader onOpenCommand={() => setCommandOpen(true)} />
-        <div className="flex-1 px-3 py-5 sm:px-6 sm:py-6">
-          <PageMotion routeKey={pathname} className="mx-auto w-full max-w-7xl">
+        <div className="flex-1 px-3 py-4 sm:px-6 sm:py-5">
+          <PageMotion routeKey={pathname} className="w-full">
             {children}
           </PageMotion>
         </div>

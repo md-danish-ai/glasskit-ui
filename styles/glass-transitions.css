@@ -33,6 +33,18 @@
   }
 }
 
+@keyframes glass-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .glass-animate-in {
   animation: glass-fade-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -61,10 +73,123 @@
   animation: glass-pulse-ring 1.8s ease-out infinite;
 }
 
+.glass-gradient-flow {
+  background-size: 200% auto;
+  animation: glass-gradient-shift 6s ease-in-out infinite;
+}
+
+/* Tactile button, tab & sidebar click ripple + hover/active scale */
+[data-slot="button"],
+[data-slot="tabs-trigger"],
+[data-slot="sidebar-menu-button"] {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+[data-slot="button"]::after,
+[data-slot="tabs-trigger"]::after,
+[data-slot="sidebar-menu-button"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, currentColor 12%, transparent 12.01%) center / 100% 100%
+    no-repeat;
+  opacity: 0;
+  transform: scale(10);
+  pointer-events: none;
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms ease;
+}
+
+[data-slot="button"]:not(:disabled):active::after,
+[data-slot="tabs-trigger"]:not(:disabled):active::after,
+[data-slot="sidebar-menu-button"]:not(:disabled):active::after {
+  transform: scale(0);
+  opacity: 0.22;
+  transition: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="button"]:not(:disabled):hover {
+    transform: scale(1.025);
+  }
+
+  [data-no-hover-scale="true"] [data-slot="button"]:not(:disabled):hover,
+  [data-slot="sidebar"] [data-slot="button"]:not(:disabled):hover {
+    transform: none;
+  }
+}
+
+[data-slot="button"]:not(:disabled):active,
+[data-slot="tabs-trigger"]:not(:disabled):active,
+[data-slot="sidebar-menu-button"]:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+/* Cursor-following spotlight surface */
+.glass-spotlight {
+  position: relative;
+}
+
+.glass-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    160px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.09),
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+.glass-spotlight:hover::before {
+  opacity: 1;
+}
+
+.glass-tone-light .glass-spotlight::before {
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.14),
+    rgba(15, 23, 42, 0.025) 50%,
+    transparent 72%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glass-animate-in,
   .glass-loader-bar,
-  .glass-pulse-dot::after {
+  .glass-pulse-dot::after,
+  .glass-gradient-flow {
     animation: none !important;
+  }
+
+  [data-slot="button"],
+  [data-slot="tabs-trigger"],
+  [data-slot="sidebar-menu-button"],
+  [data-slot="button"]::after,
+  [data-slot="tabs-trigger"]::after,
+  [data-slot="sidebar-menu-button"]::after,
+  .glass-spotlight::before {
+    transition: none !important;
+  }
+
+  [data-slot="button"]:not(:disabled):hover,
+  [data-slot="button"]:not(:disabled):active,
+  [data-slot="tabs-trigger"]:not(:disabled):active,
+  [data-slot="sidebar-menu-button"]:not(:disabled):active {
+    transform: none !important;
   }
 }

@@ -19,7 +19,7 @@ export function SidebarUserMenu({ collapsed }: { collapsed: boolean }) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="Open account menu for Mohammed Danish"
+          aria-label="Open account menu"
           className={cn(
             "flex w-full items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 text-left transition-all cursor-pointer",
             "hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-ring outline-none",
@@ -29,13 +29,13 @@ export function SidebarUserMenu({ collapsed }: { collapsed: boolean }) {
           <Avatar
             className={cn("shrink-0 border border-white/25", collapsed ? "size-8" : "size-9")}
           >
-            <AvatarFallback className="text-xs font-semibold">MD</AvatarFallback>
+            <AvatarFallback className="text-xs font-semibold">AM</AvatarFallback>
           </Avatar>
           {!collapsed && (
             <>
               <div className="flex flex-1 flex-col leading-tight min-w-0">
-                <span className="truncate text-sm font-medium">Mohammed Danish</span>
-                <span className="truncate text-[11px] opacity-65">Admin</span>
+                <span className="truncate text-sm font-medium">Alex Morgan</span>
+                <span className="truncate text-[11px] opacity-65">Workspace Admin</span>
               </div>
               <ChevronsUpDownIcon className="size-4 shrink-0 opacity-70" />
             </>
@@ -50,11 +50,11 @@ export function SidebarUserMenu({ collapsed }: { collapsed: boolean }) {
       >
         <DropdownMenuLabel className="flex items-center gap-2.5 py-2">
           <Avatar className="size-8 shrink-0 border border-white/20">
-            <AvatarFallback className="text-xs font-semibold">MD</AvatarFallback>
+            <AvatarFallback className="text-xs font-semibold">AM</AvatarFallback>
           </Avatar>
           <div className="flex flex-col leading-tight min-w-0">
-            <span className="truncate text-xs font-semibold">Mohammed Danish</span>
-            <span className="truncate text-[11px] font-normal opacity-65">Admin</span>
+            <span className="truncate text-xs font-semibold">Alex Morgan</span>
+            <span className="truncate text-[11px] font-normal opacity-65">Workspace Admin</span>
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />

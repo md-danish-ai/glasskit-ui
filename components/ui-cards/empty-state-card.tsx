@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@ui/card";
 import {
   Empty,
   EmptyContent,
@@ -7,30 +6,29 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@ui/empty";
+import { cn } from "@lib/utils";
 
 export function EmptyStateCard({
   icon,
   title,
   description,
   action,
+  className,
 }: {
   icon: React.ReactNode;
   title: string;
   description: string;
   action?: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <Card>
-      <CardContent className="py-6">
-        <Empty className="border-0 p-2">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">{icon}</EmptyMedia>
-            <EmptyTitle>{title}</EmptyTitle>
-            <EmptyDescription>{description}</EmptyDescription>
-          </EmptyHeader>
-          {action ? <EmptyContent>{action}</EmptyContent> : null}
-        </Empty>
-      </CardContent>
-    </Card>
+    <Empty className={cn("py-8 px-4", className)}>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">{icon}</EmptyMedia>
+        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
+      </EmptyHeader>
+      {action ? <EmptyContent>{action}</EmptyContent> : null}
+    </Empty>
   );
 }

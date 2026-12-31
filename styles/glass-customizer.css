@@ -49,6 +49,15 @@
   border-radius: var(--glass-radius);
 }
 
+/* Keep empty states inside tables transparent so they blend with the table surface */
+[data-slot="table"] [data-slot="empty"] {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none !important;
+  box-shadow: none;
+}
+
 /* Keep sticky header & floating surfaces cleanly frosted */
 [data-glass-surface="header"] {
   background: rgba(var(--glass-rgb), min(1, calc(var(--glass-alpha) + 0.08))) !important;

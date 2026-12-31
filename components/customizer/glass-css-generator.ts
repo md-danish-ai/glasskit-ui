@@ -116,6 +116,15 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
   border-radius: var(--glass-radius);
 }
 
+/* Keep empty states inside tables transparent so they blend with the table surface */
+[data-slot="table"] [data-slot="empty"] {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none !important;
+  box-shadow: none;
+}
+
 [data-glass-surface="header"] {
   background: rgba(var(--glass-rgb), min(1, calc(var(--glass-alpha) + 0.08))) !important;
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px));
