@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className="h-full antialiased glass-tone-light"
+      className="h-full antialiased"
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         <AppProviders>

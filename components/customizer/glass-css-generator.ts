@@ -3,11 +3,11 @@ import type { BackdropTheme, GlassConfig } from "@app-types";
 export type { BackdropTheme, GlassConfig };
 
 export const DEFAULT_GLASS_CONFIG: GlassConfig = {
-  rgb: "255, 255, 255",
-  alpha: 0.56,
-  blur: 12,
-  outlineAlpha: 0.68,
-  radius: 14,
+  rgb: "204, 251, 241",
+  alpha: 0.14,
+  blur: 14,
+  outlineAlpha: 0.28,
+  radius: 16,
   shadowEnabled: true,
 };
 

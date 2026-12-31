@@ -141,7 +141,7 @@ export function OverlaysSection() {
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Reset glass tokens to Daylight Paper?</AlertDialogTitle>
+              <AlertDialogTitle>Reset glass tokens to Contour Rings?</AlertDialogTitle>
               <AlertDialogDescription>
                 This restores default blur, alpha, outline opacity, and border radius values.
               </AlertDialogDescription>

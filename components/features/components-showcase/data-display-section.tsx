@@ -48,7 +48,7 @@ export function DataDisplaySection() {
         <FeatureCard
           icon={<LayersIcon className="size-4" />}
           title="20 Backdrop Scenes"
-          description="Single source of truth powered by GLASS_PRESETS with Daylight Paper at #1."
+          description="Single source of truth powered by GLASS_PRESETS with Contour Rings at #1."
         />
         <StatusCard
           title="Theme Pipeline"

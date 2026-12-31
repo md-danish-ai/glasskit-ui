@@ -24,6 +24,23 @@ export type BackdropOption = {
  */
 export const GLASS_PRESETS: GlassPreset[] = [
   {
+    id: "contour-rings",
+    name: "Contour Rings",
+    backdropLabel: "Contour",
+    description: "Ocean-slate frosted glass over topo rings",
+    tone: "dark",
+    backdrop: "topo",
+    swatch: "repeating-radial-gradient(circle at 30% 35%, #5eead4 0px, #07131a 4px, #07131a 8px)",
+    config: {
+      rgb: "204, 251, 241",
+      alpha: 0.14,
+      blur: 14,
+      outlineAlpha: 0.28,
+      radius: 16,
+      shadowEnabled: true,
+    },
+  },
+  {
     id: "daylight-paper",
     name: "Daylight Paper",
     backdropLabel: "Daylight",
@@ -132,22 +149,6 @@ export const GLASS_PRESETS: GlassPreset[] = [
       alpha: 0.12,
       blur: 16,
       outlineAlpha: 0.26,
-      radius: 16,
-      shadowEnabled: true,
-    },
-  },
-  {
-    id: "contour-rings",
-    name: "Contour Rings",
-    description: "Ocean-slate frosted glass over topo rings",
-    tone: "dark",
-    backdrop: "topo",
-    swatch: "repeating-radial-gradient(circle at 30% 35%, #5eead4 0px, #07131a 4px, #07131a 8px)",
-    config: {
-      rgb: "204, 251, 241",
-      alpha: 0.14,
-      blur: 14,
-      outlineAlpha: 0.28,
       radius: 16,
       shadowEnabled: true,
     },
