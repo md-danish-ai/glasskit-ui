@@ -1,12 +1,5 @@
-import {
-  TrendingDownIcon,
-  TrendingUpIcon } from "lucide-react";
-import { Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Badge,
-} from "@ui";
+import { TrendingDownIcon, TrendingUpIcon } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, Badge } from "@ui";
 import { cn } from "@lib/utils";
 import type { KpiMetric } from "@app-types";
 

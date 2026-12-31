@@ -1,10 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  usePathname,
-  useRouter } from "next/navigation";
-import { SidebarInset,
+  SidebarInset,
   SidebarProvider,
   Sheet,
   SheetContent,
@@ -12,14 +11,11 @@ import { SidebarInset,
   SheetHeader,
   SheetTitle,
 } from "@ui";
-import {
-  AppSidebar } from "./app-sidebar";
+import { AppSidebar } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import { CommandPalette } from "./command-palette";
 import { PageMotion } from "./motion-primitives";
-import { AuthSkeleton,
-  DashboardSkeleton,
-} from "@skeleton";
+import { AuthSkeleton, DashboardSkeleton } from "@skeleton";
 import { GlassCustomizerTool } from "@customizer";
 import { useGlassTheme } from "@hooks";
 import { useAuth } from "@providers";

@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  SearchIcon,
-  SlidersHorizontalIcon } from "lucide-react";
-import { SidebarTrigger,
-  Button,
-  Kbd,
-} from "@ui";
+import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
+import { SidebarTrigger, Button, Kbd } from "@ui";
 import { ThemePresetSelect } from "./theme-preset-select";
 import { useGlassTheme } from "@hooks";
 

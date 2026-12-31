@@ -1,14 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowLeftIcon,
-  CompassIcon,
-  HomeIcon } from "lucide-react";
-import { Button,
-  Card,
-  CardContent,
-} from "@ui";
+import { ArrowLeftIcon, CompassIcon, HomeIcon } from "lucide-react";
+import { Button, Card, CardContent } from "@ui";
 import { useGlassTheme } from "@hooks";
 
 export default function NotFound() {

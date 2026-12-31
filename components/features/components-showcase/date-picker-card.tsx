@@ -1,17 +1,10 @@
 "use client";
 
 import * as React from "react";
-import {
-  format } from "date-fns";
+import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import type { DateRange } from "react-day-picker";
-import { Button,
-  Calendar,
-  Label,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@ui";
+import { Button, Calendar, Label, Popover, PopoverContent, PopoverTrigger } from "@ui";
 import { GlassSectionCard } from "@ui-cards";
 import { cn } from "@lib/utils";
 

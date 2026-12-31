@@ -15,7 +15,7 @@ export const FRAMEWORK_OPTIONS = [
 ] as const;
 
 export const PRIORITY_OPTIONS = [
-  { value: "low", label: "Low — Minor visual polish" },
-  { value: "medium", label: "Medium — Component enhancement" },
-  { value: "high", label: "High — Accessibility or blocker" },
+  { value: "low", label: "Low - Minor visual polish" },
+  { value: "medium", label: "Medium - Component enhancement" },
+  { value: "high", label: "High - Accessibility or blocker" },
 ] as const;

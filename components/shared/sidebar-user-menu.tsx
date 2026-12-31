@@ -1,13 +1,10 @@
 "use client";
 
-import {
-  useRouter } from "next/navigation";
-import { ChevronsUpDownIcon,
-  KeyRoundIcon,
-  LogOutIcon,
-  UserIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ChevronsUpDownIcon, KeyRoundIcon, LogOutIcon, UserIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Avatar,
+import {
+  Avatar,
   AvatarFallback,
   DropdownMenu,
   DropdownMenuContent,

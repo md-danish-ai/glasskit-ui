@@ -1,16 +1,9 @@
 "use client";
 
 import * as React from "react";
-import {
-  QueryClient,
-  QueryClientProvider } from "@tanstack/react-query";
-import { LazyMotion,
-  MotionConfig,
-  domAnimation } from "motion/react";
-import { TooltipProvider,
-  DirectionProvider,
-  Toaster,
-} from "@ui";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
+import { TooltipProvider, DirectionProvider, Toaster } from "@ui";
 import { AuthProvider } from "./auth-provider";
 import type { BackdropTheme, GlassConfig, GlassPreset, GlassTone } from "@app-types";
 import { applyGlassConfigToDocument, DEFAULT_PRESET, getBackdropTone } from "@customizer";

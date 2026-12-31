@@ -16,10 +16,10 @@ import {
   sortFns,
   tableFeatures,
   useTable,
-  } from "@tanstack/react-table";
-import { ArrowUpDownIcon,
-  ChevronDownIcon } from "lucide-react";
-import { Badge,
+} from "@tanstack/react-table";
+import { ArrowUpDownIcon, ChevronDownIcon } from "lucide-react";
+import {
+  Badge,
   Button,
   Checkbox,
   DropdownMenu,

@@ -2,12 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, m } from "motion/react";
-import {
-  EASE_GLASS,
-  MOTION_TIMING,
-  SPRING_SNAPPY,
-  VIEWPORT_ONCE,
-} from "@animations";
+import { EASE_GLASS, MOTION_TIMING, SPRING_SNAPPY, VIEWPORT_ONCE } from "@animations";
 import { cn } from "@lib/utils";
 
 export function ScrollReveal({

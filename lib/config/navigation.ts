@@ -1,9 +1,4 @@
-import type {
-  AICategorySlug,
-  ComponentCategorySlug,
-  NavEntry,
-  NavLeafItem,
-} from "@app-types";
+import type { AICategorySlug, ComponentCategorySlug, NavEntry, NavLeafItem } from "@app-types";
 import { isNavGroup } from "@app-types";
 
 export const COMPONENT_CATEGORY_SLUGS: ComponentCategorySlug[] = [

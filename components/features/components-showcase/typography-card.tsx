@@ -8,16 +8,16 @@ export function TypographyCard() {
     >
       <div className="space-y-4">
         <h1 className="scroll-m-20 text-3xl font-extrabold tracking-tight lg:text-4xl">
-          Heading H1 — Glassmorphism Design System
+          Heading H1 - Glassmorphism Design System
         </h1>
         <h2 className="scroll-m-20 border-b border-white/20 pb-2 text-2xl font-semibold tracking-tight">
-          Heading H2 — Single Master Token File
+          Heading H2 - Single Master Token File
         </h2>
         <h3 className="scroll-m-20 text-xl font-semibold tracking-tight">
-          Heading H3 — Live Backdrop Refraction
+          Heading H3 - Live Backdrop Refraction
         </h3>
         <h4 className="scroll-m-20 text-lg font-semibold tracking-tight">
-          Heading H4 — Consistent Surface Hierarchy
+          Heading H4 - Consistent Surface Hierarchy
         </h4>
         <p className="text-base leading-7 opacity-85">
           Lead paragraph: Every surface reads live custom properties from{" "}
@@ -27,7 +27,7 @@ export function TypographyCard() {
           and adapts ink contrast across both light and dark backdrop themes.
         </p>
         <blockquote className="border-l-2 border-white/40 pl-4 italic text-sm opacity-80">
-          &ldquo;Clarity and contrast matter more than blur strength — frosted UI should feel calm,
+          &ldquo;Clarity and contrast matter more than blur strength - frosted UI should feel calm,
           not noisy.&rdquo;
         </blockquote>
         <ul className="list-disc space-y-1 pl-6 text-sm opacity-85">

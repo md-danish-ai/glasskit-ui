@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   BellIcon,
   BotIcon,
@@ -19,8 +18,9 @@ import {
   SparklesIcon,
   TerminalIcon,
   WrenchIcon,
-  } from "lucide-react";
-import { Badge,
+} from "lucide-react";
+import {
+  Badge,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -36,13 +36,9 @@ import { Badge,
   SidebarTrigger,
   useSidebar,
 } from "@ui";
-import {
-  SidebarUserMenu } from "./sidebar-user-menu";
+import { SidebarUserMenu } from "./sidebar-user-menu";
 import { cn } from "@lib/utils";
-import { NAVIGATION_TREE,
-  getGroupItemCount,
-  SITE_CONFIG,
-} from "@config";
+import { NAVIGATION_TREE, getGroupItemCount, SITE_CONFIG } from "@config";
 import { isNavGroup, type NavIconKey } from "@app-types";
 
 const ICON_MAP: Record<NavIconKey, React.ComponentType<{ className?: string }>> = {

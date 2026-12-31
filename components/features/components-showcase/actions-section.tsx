@@ -1,19 +1,7 @@
 "use client";
 
-import {
-  BoldIcon,
-  ItalicIcon,
-  PlusIcon,
-  SparklesIcon,
-  UnderlineIcon } from "lucide-react";
-import { Badge,
-  Button,
-  ButtonGroup,
-  Kbd,
-  Toggle,
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@ui";
+import { BoldIcon, ItalicIcon, PlusIcon, SparklesIcon, UnderlineIcon } from "lucide-react";
+import { Badge, Button, ButtonGroup, Kbd, Toggle, ToggleGroup, ToggleGroupItem } from "@ui";
 import { GlassSectionCard } from "@ui-cards";
 import { CodePreview, GlassHover, RippleSurface } from "@shared";
 

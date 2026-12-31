@@ -2,18 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { m } from "motion/react";
-import { EyeIcon,
-  EyeOffIcon,
-  LayersIcon,
-  Loader2Icon,
-  LogInIcon } from "lucide-react";
+import { EyeIcon, EyeOffIcon, LayersIcon, Loader2Icon, LogInIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Button,
+import {
+  Button,
   Card,
   CardContent,
   CardDescription,

@@ -1,10 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { FileCode2Icon, SparklesIcon } from "lucide-react";
 import {
-  FileCode2Icon,
-  SparklesIcon } from "lucide-react";
-import { Avatar,
+  Avatar,
   AvatarFallback,
   Attachment,
   AttachmentContent,

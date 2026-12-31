@@ -1,13 +1,10 @@
 "use client";
 
 import * as React from "react";
-import {
-  PaperclipIcon,
-  SendHorizontalIcon,
-  SlidersIcon,
-  SparklesIcon } from "lucide-react";
+import { PaperclipIcon, SendHorizontalIcon, SlidersIcon, SparklesIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Badge,
+import {
+  Badge,
   Button,
   Select,
   SelectContent,

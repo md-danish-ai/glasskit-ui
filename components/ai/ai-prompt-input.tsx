@@ -1,14 +1,8 @@
 "use client";
 
 import * as React from "react";
-import {
-  PaperclipIcon,
-  SendHorizontalIcon,
-  SparklesIcon } from "lucide-react";
-import { Button,
-  Textarea,
-  Badge,
-} from "@ui";
+import { PaperclipIcon, SendHorizontalIcon, SparklesIcon } from "lucide-react";
+import { Button, Textarea, Badge } from "@ui";
 
 const SUGGESTIONS = [
   "Generate Aurora glass CSS tokens",

@@ -1,12 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { ChevronDownIcon, ChevronRightIcon, LayersIcon, SparklesIcon } from "lucide-react";
 import {
-  ChevronDownIcon,
-  ChevronRightIcon,
-  LayersIcon,
-  SparklesIcon } from "lucide-react";
-import { Accordion,
+  Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
