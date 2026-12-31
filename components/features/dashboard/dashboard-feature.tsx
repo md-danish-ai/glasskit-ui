@@ -7,6 +7,7 @@ import { KpiCard } from "@ui-cards/kpi-card";
 import { GlassSectionCard } from "@ui-cards/glass-section-card";
 import { PageHeader } from "@components/shared/page-header";
 import { ScrollReveal, StaggerGrid, StaggerItem } from "@components/shared/motion-primitives";
+import { MagneticButton, SpotlightSurface } from "@components/shared/advanced-motion";
 import { GLASS_PRESETS } from "@components/customizer/glass-presets";
 import { useGlassTheme } from "@hooks/use-glass-theme";
 import { DASHBOARD_KPIS } from "@data/dashboard";
@@ -27,17 +28,21 @@ export function DashboardFeature() {
         badge="14 Chart Types"
         description="Production glassmorphism theme template overview with live KPI cards and every major Recharts visualization synced to your glass tokens."
         action={
-          <Button onClick={() => setCustomizerOpen(true)}>
-            <SlidersHorizontalIcon className="size-4" />
-            Customize Glass
-          </Button>
+          <MagneticButton>
+            <Button onClick={() => setCustomizerOpen(true)}>
+              <SlidersHorizontalIcon className="size-4" />
+              Customize Glass
+            </Button>
+          </MagneticButton>
         }
       />
 
       <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {liveKpis.map((metric) => (
           <StaggerItem key={metric.id}>
-            <KpiCard metric={metric} />
+            <SpotlightSurface className="rounded-(--glass-radius)">
+              <KpiCard metric={metric} />
+            </SpotlightSurface>
           </StaggerItem>
         ))}
       </StaggerGrid>

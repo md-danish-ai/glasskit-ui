@@ -1,18 +1,25 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { SidebarInset, SidebarProvider } from "@ui/sidebar";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
 import { AppSidebar } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import { CommandPalette } from "./command-palette";
 import { PageMotion } from "./motion-primitives";
+import { AuthSkeleton } from "@components/ui-skeleton/auth-skeleton";
+import { DashboardSkeleton } from "@components/ui-skeleton/dashboard-skeleton";
 import { GlassCustomizerTool } from "@components/customizer/glass-customizer-tool";
 import { useGlassTheme } from "@hooks/use-glass-theme";
+import { useAuth } from "@providers/auth-provider";
+
+const AUTH_ROUTES = new Set(["/", "/register"]);
 
 export function ThemeShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { isAuthenticated, isLoading } = useAuth();
   const [commandOpen, setCommandOpen] = React.useState(false);
   const {
     glassConfig,
@@ -25,6 +32,53 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
     setTone,
     applyPreset,
   } = useGlassTheme();
+
+  const isAuthRoute = AUTH_ROUTES.has(pathname);
+
+  React.useEffect(() => {
+    if (isLoading) return;
+    if (!isAuthRoute && !isAuthenticated) {
+      router.replace("/");
+    } else if (isAuthRoute && isAuthenticated) {
+      router.replace("/dashboard");
+    }
+  }, [isAuthRoute, isLoading, isAuthenticated, router]);
+
+  if (isAuthRoute) {
+    return (
+      <div className="relative min-h-screen w-full">
+        <div
+          className="glass-backdrop pointer-events-none"
+          data-theme={backdrop}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 w-full">
+          {isAuthenticated ? (
+            <div className="px-3 py-4 sm:px-6 sm:py-5">
+              <DashboardSkeleton />
+            </div>
+          ) : (
+            <PageMotion routeKey={pathname}>{children}</PageMotion>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (isLoading || !isAuthenticated) {
+    return (
+      <div className="relative min-h-screen w-full">
+        <div
+          className="glass-backdrop pointer-events-none"
+          data-theme={backdrop}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 w-full">
+          <AuthSkeleton fields={2} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider defaultOpen>

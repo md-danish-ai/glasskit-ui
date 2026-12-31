@@ -6,6 +6,7 @@ import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { TooltipProvider } from "@ui/tooltip";
 import { DirectionProvider } from "@ui/direction";
 import { Toaster } from "@ui/sonner";
+import { AuthProvider } from "./auth-provider";
 import type { BackdropTheme, GlassConfig, GlassPreset, GlassTone } from "@app-types/glass";
 import { applyGlassConfigToDocument } from "@components/customizer/glass-css-generator";
 import { DEFAULT_PRESET, getBackdropTone } from "@components/customizer/glass-presets";
@@ -117,12 +118,14 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       <MotionConfig reducedMotion="user">
         <LazyMotion features={domAnimation} strict>
           <GlassThemeContext.Provider value={value}>
-            <DirectionProvider dir="ltr">
-              <TooltipProvider delayDuration={0}>
-                {children}
-                <Toaster position="bottom-right" />
-              </TooltipProvider>
-            </DirectionProvider>
+            <AuthProvider>
+              <DirectionProvider dir="ltr">
+                <TooltipProvider delayDuration={0}>
+                  {children}
+                  <Toaster position="bottom-right" />
+                </TooltipProvider>
+              </DirectionProvider>
+            </AuthProvider>
           </GlassThemeContext.Provider>
         </LazyMotion>
       </MotionConfig>

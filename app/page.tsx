@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { DashboardFeature } from "@features/dashboard/dashboard-feature";
+import { LoginFeature } from "@features/auth/login-feature";
 
 export const metadata: Metadata = {
-  title: "Dashboard",
-  description:
-    "Live glassmorphism dashboard showcasing KPI cards and 14 Recharts visualizations synced to styles/glass-customizer.css.",
+  title: "Sign In",
+  description: "Sign in to glasskit-ui to access the live dashboard and component showcase.",
 };
 
 export default function HomePage() {
-  return <DashboardFeature />;
+  return <LoginFeature />;
 }

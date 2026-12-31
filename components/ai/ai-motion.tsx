@@ -10,12 +10,12 @@ export function TextShimmer({ children, className }: { children: string; classNa
       transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
       style={{
         backgroundImage:
-          "linear-gradient(90deg, currentColor 0%, rgba(255,255,255,0.92) 50%, currentColor 100%)",
+          "linear-gradient(90deg, color-mix(in srgb, var(--foreground) 45%, transparent) 0%, var(--foreground) 50%, color-mix(in srgb, var(--foreground) 45%, transparent) 100%)",
         backgroundSize: "200% 100%",
         WebkitBackgroundClip: "text",
         backgroundClip: "text",
       }}
-      className={cn("inline-block text-transparent opacity-85", className)}
+      className={cn("inline-block text-transparent", className)}
     >
       {children}
     </m.span>
