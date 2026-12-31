@@ -149,6 +149,31 @@ export function generateFullStylesheetCss(config: GlassConfig): string {
   backdrop-filter: blur(calc(var(--glass-blur) + 6px));
 }
 
+/* Keep dark-mode overlays and form controls readable over busy backdrops */
+html:not(.glass-tone-light) [data-slot="dialog-content"],
+html:not(.glass-tone-light) [data-slot="alert-dialog-content"],
+html:not(.glass-tone-light) [data-slot="sheet-content"],
+html:not(.glass-tone-light) [data-slot="drawer-content"],
+html:not(.glass-tone-light) [data-slot="popover-content"],
+html:not(.glass-tone-light) [data-slot="dropdown-menu-content"],
+html:not(.glass-tone-light) [data-slot="context-menu-content"],
+html:not(.glass-tone-light) [data-slot="select-content"],
+html:not(.glass-tone-light) [data-slot="hover-card-content"],
+html:not(.glass-tone-light) [data-slot="menubar-content"],
+html:not(.glass-tone-light) [data-slot="combobox-content"] {
+  background: rgba(15, 23, 42, clamp(0.76, calc(var(--glass-alpha) + 0.62), 0.92)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 8px));
+  backdrop-filter: blur(calc(var(--glass-blur) + 8px));
+}
+
+html:not(.glass-tone-light) [data-slot="input"],
+html:not(.glass-tone-light) [data-slot="textarea"],
+html:not(.glass-tone-light) [data-slot="select-trigger"] {
+  background: rgba(15, 23, 42, 0.36);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.6));
+}
+
 [data-slot="input"],
 [data-slot="textarea"],
 [data-slot="select-trigger"],

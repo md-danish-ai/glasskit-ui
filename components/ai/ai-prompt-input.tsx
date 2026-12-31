@@ -30,17 +30,19 @@ export function AIPromptInput({
     <div className="flex flex-col gap-2.5">
       <div className="flex flex-wrap gap-1.5">
         {SUGGESTIONS.map((suggestion) => (
-          <button
+          <Button
             key={suggestion}
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={() => send(suggestion)}
-            className="cursor-pointer"
+            className="h-auto p-0 hover:bg-transparent"
           >
             <Badge variant="secondary" className="hover:bg-white/25 transition-colors font-normal">
               <SparklesIcon className="size-3" />
               {suggestion}
             </Badge>
-          </button>
+          </Button>
         ))}
       </div>
       <div data-glass-surface="true" className="flex flex-col gap-2 rounded-xl p-2.5">
