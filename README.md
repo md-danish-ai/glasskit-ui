@@ -1,40 +1,127 @@
 # glasskit-ui
 
-Next.js App Router showcase and live glassmorphism theming workbench for shadcn/ui and AI UI components.
+Next.js App Router glassmorphism theme template and live theming workbench for `shadcn/ui` and AI UI components.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Stack
+
+- Next.js `16.5.3` (App Router, `cacheComponents: true`, `partialPrefetching: true`, Turbopack)
+- React `19.3.1` and TypeScript `^5` (`strict: true`)
+- Tailwind CSS `4.3.3` with `tw-animate-css`
+- `shadcn/ui` (`new-york`, `radix-ui`, 61 primitives in `components/ui/`)
+- React Hook Form + Zod `^4`, TanStack Query `^5`, TanStack Table `^9`
+- `motion` (`motion/react` with `LazyMotion` + `domAnimation`), Recharts `v3`, `lucide-react`, `sonner`
+- ESLint `^10` (`eslint-config-next`) and Prettier `^3`
 
 ## Getting Started
 
-First, run the development server:
+Use `npm` with the committed `package-lock.json`.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo Login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The template ships with an `HttpOnly` cookie session flow for previewing authentication and route guards:
 
-## Learn More
+- Email: `danish@gmail.com`
+- Password: `1234567890`
 
-To learn more about Next.js, take a look at the following resources:
+Both values are prefilled on `/` for quick access. Replace the demo verification logic in `lib/auth/session.ts` with real backend authentication and signed/opaque server sessions before deploying to production.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev           # Start Next.js dev server
+npm run build         # Production build
+npm run start         # Start production server
+npm run typecheck     # Run tsc --noEmit
+npm run lint          # Run ESLint
+npm run verify        # Run typecheck and ESLint
+npm run format        # Format codebase with Prettier
+npm run format:check  # Check formatting without modifying files
+```
 
-## Deploy on Vercel
+## Routes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/` - Sign in (`LoginFeature`); redirects to `/dashboard` when signed in
+- `/register` - Create account (`RegisterFeature`)
+- `/dashboard` - KPI overview and Recharts visualizations
+- `/components/[category]` - Component showcase (`actions`, `forms`, `navigation`, `overlays`, `feedback`, `data-display`)
+- `/ai/[category]` - AI UI showcase (`inputs`, `chat`, `tool-calling`)
+- `/api/auth/{login,register,session,logout}` - `HttpOnly; SameSite=Lax` cookie session BFF handlers
+- `/api/glass-css` - Development-only writer for `styles/glass-customizer.css`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```text
+glasskit-ui/
+├── app/                     # Thin App Router routes, layouts, per-route loading.tsx, API handlers
+├── components/
+│   ├── ui/                  # Official shadcn/ui primitives + index.ts (@ui)
+│   ├── ui-cards/            # Reusable glass cards + index.ts (@ui-cards)
+│   ├── shared/              # Shell, dialogs, pagination, table states, motion + index.ts (@shared)
+│   ├── ui-skeleton/         # Per-route pure Tailwind skeletons + index.ts (@skeleton)
+│   ├── customizer/          # Glass customizer tool, presets, CSS generator + index.ts (@customizer)
+│   ├── ai/                  # AI presentation & motion primitives + index.ts (@ai)
+│   ├── providers/           # AppProviders & AuthProvider + index.ts (@providers)
+│   └── features/            # Domain feature modules (@features/*)
+├── hooks/                   # Reusable client & TanStack Query hooks + index.ts (@hooks)
+├── lib/
+│   ├── animations/          # Motion presets + index.ts (@animations)
+│   ├── api/                 # http-client (single-flight 401 refresh) + *.api.ts + index.ts (@api)
+│   ├── auth/                # session.ts (server HttpOnly cookie helpers)
+│   ├── config/              # site.ts, navigation.ts + index.ts (@config)
+│   ├── data/                # Static typed mock datasets + index.ts (@data, zero JSX)
+│   ├── schemas/             # Shared Zod validation schemas + index.ts (@schemas)
+│   ├── types/               # Shared TypeScript domain types + index.ts (@app-types)
+│   └── utils.ts             # Shared cn helper
+├── styles/
+│   ├── glass-transitions.css # Keyframes, spotlight, gradient flow, ripples, reduced-motion
+│   └── glass-customizer.css  # Single source of truth for glass tokens and surfaces
+├── AGENTS.md                # Repository engineering standards
+└── docs/                    # Guides and improvement reports
+```
+
+## Import Aliases
+
+Import symbols from each barrel folder in a single grouped import. Use relative `./*` imports inside any barrel folder to avoid circular dependencies.
+
+| Alias         | Target                            |
+| ------------- | --------------------------------- |
+| `@ui`         | `components/ui/index.ts`          |
+| `@ui-cards`   | `components/ui-cards/index.ts`    |
+| `@shared`     | `components/shared/index.ts`      |
+| `@skeleton`   | `components/ui-skeleton/index.ts` |
+| `@customizer` | `components/customizer/index.ts`  |
+| `@ai`         | `components/ai/index.ts`          |
+| `@providers`  | `components/providers/index.ts`   |
+| `@hooks`      | `hooks/index.ts`                  |
+| `@api`        | `lib/api/index.ts`                |
+| `@config`     | `lib/config/index.ts`             |
+| `@data`       | `lib/data/index.ts`               |
+| `@schemas`    | `lib/schemas/index.ts`            |
+| `@app-types`  | `lib/types/index.ts`              |
+| `@animations` | `lib/animations/index.ts`         |
+| `@features/*` | `components/features/*`           |
+| `@lib/*`      | `lib/*`                           |
+
+## Key Conventions
+
+- **Glass CSS:** Keep `styles/glass-customizer.css` synced with `generateFullStylesheetCss()` in `components/customizer/glass-css-generator.ts`. Always place `-webkit-backdrop-filter` before `backdrop-filter`.
+- **Skeletons:** Root `app/loading.tsx` returns `null`. Give each route segment its own `loading.tsx` using `@skeleton`.
+- **Tables & CRUD:** Use flat glassy `<Table>` with `TableLoadingRows`, `TableEmptyRow`, `DataTablePagination`, and `ConfirmDeleteDialog` from `@shared`.
+- **Forms:** Wrap `<Label>` and `<Input>` / `<SelectTrigger>` in `flex flex-col gap-1.5` and validate with `noValidate` + React Hook Form + Zod schemas from `@schemas`.
+- **Motion:** Root uses `<MotionConfig reducedMotion="user">` and `<LazyMotion features={domAnimation} strict>`. Always import `m` from `motion/react` (never `motion`).
+- **Full Standards:** Read `AGENTS.md` before adding or refactoring code.
+
+## Using This Template in a New Project
+
+1. Update site metadata and branding in `lib/config/site.ts`.
+2. Replace demo auth in `lib/auth/session.ts` and `app/api/auth/*` with your real backend auth endpoints.
+3. Configure `configureHttpAuth(...)` in `lib/api/auth-session.ts` if your API uses bearer tokens with `401` refresh.
+4. Remove unused showcase folders under `components/features/` and their corresponding routes/nav entries.
+5. Run `npm run verify` and `npm run build`.
