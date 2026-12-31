@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { AICategorySlug } from "@app-types/navigation";
-import { AI_CATEGORY_SLUGS, findNavLeafByHref } from "@config/navigation";
+import type { AICategorySlug } from "@app-types";
+import { AI_CATEGORY_SLUGS, findNavLeafByHref } from "@config";
 import { AIFeature } from "@features/ai/ai-feature";
-import { ComponentGridSkeleton } from "@components/ui-skeleton/component-grid-skeleton";
+import { ComponentGridSkeleton } from "@skeleton";
 
 function isAICategory(value: string): value is AICategorySlug {
   return AI_CATEGORY_SLUGS.some((slug) => slug === value);

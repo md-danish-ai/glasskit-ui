@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeftIcon, CompassIcon, HomeIcon } from "lucide-react";
-import { Button } from "@ui/button";
-import { Card, CardContent } from "@ui/card";
-import { useGlassTheme } from "@hooks/use-glass-theme";
+import {
+  ArrowLeftIcon,
+  CompassIcon,
+  HomeIcon } from "lucide-react";
+import { Button,
+  Card,
+  CardContent,
+} from "@ui";
+import { useGlassTheme } from "@hooks";
 
 export default function NotFound() {
   const { backdrop } = useGlassTheme();

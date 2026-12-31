@@ -1,15 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircleIcon, FolderOpenIcon, InfoIcon, Loader2Icon } from "lucide-react";
+import {
+  AlertCircleIcon,
+  FolderOpenIcon,
+  InfoIcon,
+  Loader2Icon } from "lucide-react";
 import { toast } from "sonner";
-import { Alert, AlertDescription, AlertTitle } from "@ui/alert";
-import { Button } from "@ui/button";
-import { Progress } from "@ui/progress";
-import { Skeleton } from "@ui/skeleton";
-import { Spinner } from "@ui/spinner";
-import { EmptyStateCard } from "@ui-cards/empty-state-card";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
+import { Alert,
+  AlertDescription,
+  AlertTitle,
+  Button,
+  Progress,
+  Skeleton,
+  Spinner,
+} from "@ui";
+import { EmptyStateCard, GlassSectionCard } from "@ui-cards";
 
 export function FeedbackSection() {
   const [progress, setProgress] = React.useState(68);

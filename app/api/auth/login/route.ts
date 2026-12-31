@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { loginSchema } from "@schemas/auth.schema";
+import { loginSchema } from "@schemas";
 import { setSessionCookie, verifyDemoCredentials } from "@lib/auth/session";
 
 export async function POST(request: NextRequest) {

@@ -1,6 +1,7 @@
 "use client";
 
-import { toast } from "sonner";
+import {
+  toast } from "sonner";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,15 +12,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@ui/alert-dialog";
-import { Button } from "@ui/button";
-import {
+  Button,
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuTrigger,
-} from "@ui/context-menu";
-import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -27,8 +24,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@ui/dialog";
-import {
   Drawer,
   DrawerClose,
   DrawerContent,
@@ -37,30 +32,32 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@ui/drawer";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@ui/dropdown-menu";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui/hover-card";
-import { Input } from "@ui/input";
-import { Label } from "@ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@ui/popover";
-import { ScrollArea } from "@ui/scroll-area";
-import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Input,
+  Label,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  ScrollArea,
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@ui/sheet";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/tooltip";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
 
 export function OverlaysSection() {
   return (

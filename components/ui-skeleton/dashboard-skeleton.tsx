@@ -1,5 +1,4 @@
-import { Card, CardContent, CardHeader } from "@ui/card";
-import { Skeleton } from "@ui/skeleton";
+import { Card, CardContent, CardHeader, Skeleton } from "@ui";
 
 export function DashboardSkeleton() {
   return (

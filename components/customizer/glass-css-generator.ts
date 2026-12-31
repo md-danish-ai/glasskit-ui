@@ -1,4 +1,4 @@
-import type { BackdropTheme, GlassConfig } from "@app-types/glass";
+import type { BackdropTheme, GlassConfig } from "@app-types";
 
 export type { BackdropTheme, GlassConfig };
 

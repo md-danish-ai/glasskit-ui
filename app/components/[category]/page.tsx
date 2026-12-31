@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentCategorySlug } from "@app-types/navigation";
-import { COMPONENT_CATEGORY_SLUGS, findNavLeafByHref } from "@config/navigation";
+import type { ComponentCategorySlug } from "@app-types";
+import { COMPONENT_CATEGORY_SLUGS, findNavLeafByHref } from "@config";
 import { ComponentsFeature } from "@features/components-showcase/components-feature";
-import { ComponentGridSkeleton } from "@components/ui-skeleton/component-grid-skeleton";
+import { ComponentGridSkeleton } from "@skeleton";
 
 function isComponentCategory(value: string): value is ComponentCategorySlug {
   return COMPONENT_CATEGORY_SLUGS.some((slug) => slug === value);

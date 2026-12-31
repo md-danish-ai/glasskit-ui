@@ -3,9 +3,9 @@
 import * as React from "react";
 import { m } from "motion/react";
 import { BotIcon, UserIcon } from "lucide-react";
-import { SPRING_SNAPPY } from "@animations/motion-presets";
+import { SPRING_SNAPPY } from "@animations";
 import { cn } from "@lib/utils";
-import { Avatar, AvatarFallback } from "@ui/avatar";
+import { Avatar, AvatarFallback } from "@ui";
 
 export function AIMessage({
   role,

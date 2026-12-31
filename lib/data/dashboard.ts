@@ -1,4 +1,4 @@
-import type { KpiMetric } from "@app-types/charts";
+import type { KpiMetric } from "@app-types";
 
 export const DASHBOARD_KPIS: KpiMetric[] = [
   {

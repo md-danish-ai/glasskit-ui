@@ -3,8 +3,8 @@ import type {
   ComponentCategorySlug,
   NavEntry,
   NavLeafItem,
-} from "@app-types/navigation";
-import { isNavGroup } from "@app-types/navigation";
+} from "@app-types";
+import { isNavGroup } from "@app-types";
 
 export const COMPONENT_CATEGORY_SLUGS: ComponentCategorySlug[] = [
   "actions",

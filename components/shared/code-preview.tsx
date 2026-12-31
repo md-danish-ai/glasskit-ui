@@ -1,10 +1,16 @@
 "use client";
 
-import { CheckIcon, CopyIcon } from "lucide-react";
+import {
+  CheckIcon,
+  CopyIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
-import { useClipboard } from "@hooks/use-clipboard";
+import { Button,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@ui";
+import { useClipboard } from "@hooks";
 
 export function CodePreview({ code, children }: { code: string; children: React.ReactNode }) {
   const { copied, copy } = useClipboard();

@@ -1,6 +1,6 @@
-import { http } from "@api/http-client";
-import type { AuthMutationResponse, AuthSessionResponse } from "@app-types/auth";
-import type { LoginFormValues, RegisterFormValues } from "@schemas/auth.schema";
+import { http } from "./http-client";
+import type { AuthMutationResponse, AuthSessionResponse } from "@app-types";
+import type { LoginFormValues, RegisterFormValues } from "@schemas";
 
 export async function fetchSession(): Promise<AuthSessionResponse> {
   return http.get<AuthSessionResponse>("/api/auth/session");

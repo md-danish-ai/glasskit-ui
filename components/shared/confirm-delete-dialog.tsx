@@ -9,7 +9,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@ui/alert-dialog";
+} from "@ui";
 
 export function ConfirmDeleteDialog({
   open,

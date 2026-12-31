@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "../styles/glass-transitions.css";
 import "../styles/glass-customizer.css";
-import { SITE_CONFIG } from "@config/site";
-import { AppProviders } from "@providers/app-providers";
-import { ThemeShell } from "@components/shared/theme-shell";
+import { SITE_CONFIG } from "@config";
+import { AppProviders } from "@providers";
+import { ThemeShell } from "@shared";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),

@@ -1,8 +1,8 @@
 "use client";
 
-import type { AICategorySlug } from "@app-types/navigation";
-import { findNavLeafByHref } from "@config/navigation";
-import { PageHeader } from "@components/shared/page-header";
+import type { AICategorySlug } from "@app-types";
+import { findNavLeafByHref } from "@config";
+import { PageHeader } from "@shared";
 import { AIInputsSection } from "./ai-inputs-section";
 import { AIChatSection } from "./ai-chat-section";
 import { AIToolCallingSection } from "./ai-tool-calling-section";

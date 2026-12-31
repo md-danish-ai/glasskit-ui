@@ -1,18 +1,28 @@
 "use client";
 
 import * as React from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { SidebarInset, SidebarProvider } from "@ui/sidebar";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
-import { AppSidebar } from "./app-sidebar";
+import {
+  usePathname,
+  useRouter } from "next/navigation";
+import { SidebarInset,
+  SidebarProvider,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@ui";
+import {
+  AppSidebar } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 import { CommandPalette } from "./command-palette";
 import { PageMotion } from "./motion-primitives";
-import { AuthSkeleton } from "@components/ui-skeleton/auth-skeleton";
-import { DashboardSkeleton } from "@components/ui-skeleton/dashboard-skeleton";
-import { GlassCustomizerTool } from "@components/customizer/glass-customizer-tool";
-import { useGlassTheme } from "@hooks/use-glass-theme";
-import { useAuth } from "@providers/auth-provider";
+import { AuthSkeleton,
+  DashboardSkeleton,
+} from "@skeleton";
+import { GlassCustomizerTool } from "@customizer";
+import { useGlassTheme } from "@hooks";
+import { useAuth } from "@providers";
 
 const AUTH_ROUTES = new Set(["/", "/register"]);
 

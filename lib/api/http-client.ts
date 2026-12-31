@@ -1,3 +1,5 @@
+import { getAuthToken, refreshAccessTokenSingleFlight } from "./auth-session";
+
 export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export type QueryParamValue = string | number | boolean | null | undefined;
@@ -61,7 +63,8 @@ function extractErrorMessage(payload: unknown, fallback: string): string {
 
 export async function apiRequest<TResponse, TBody = unknown>(
   url: string,
-  options: ApiRequestOptions<TBody> = {}
+  options: ApiRequestOptions<TBody> = {},
+  hasRetried = false
 ): Promise<TResponse> {
   const { method = "GET", params, body, headers, signal } = options;
   const targetUrl = buildRequestUrl(url, params);
@@ -72,12 +75,24 @@ export async function apiRequest<TResponse, TBody = unknown>(
     requestHeaders.set("Content-Type", "application/json");
   }
 
+  const token = getAuthToken();
+  if (token && !requestHeaders.has("Authorization")) {
+    requestHeaders.set("Authorization", `Bearer ${token}`);
+  }
+
   const response = await fetch(targetUrl, {
     method,
     headers: requestHeaders,
     body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
     signal,
   });
+
+  if (response.status === 401 && !hasRetried) {
+    const refreshedToken = await refreshAccessTokenSingleFlight();
+    if (refreshedToken) {
+      return apiRequest<TResponse, TBody>(url, options, true);
+    }
+  }
 
   if (response.status === 204) {
     return undefined as TResponse;

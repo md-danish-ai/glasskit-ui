@@ -1,7 +1,7 @@
 "use client";
 
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/select";
-import { GLASS_PRESETS, type GlassPreset } from "@components/customizer/glass-presets";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui";
+import { GLASS_PRESETS, type GlassPreset } from "@customizer";
 
 export function ThemePresetSelect({
   id,

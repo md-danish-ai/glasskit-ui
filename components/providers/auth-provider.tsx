@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { fetchSession, loginRequest, logoutRequest, registerRequest } from "@api/auth.api";
-import type { AuthUser } from "@app-types/auth";
-import type { LoginFormValues, RegisterFormValues } from "@schemas/auth.schema";
+import { fetchSession, loginRequest, logoutRequest, registerRequest } from "@api";
+import type { AuthUser } from "@app-types";
+import type { LoginFormValues, RegisterFormValues } from "@schemas";
 
 type AuthContextValue = {
   user: AuthUser | null;

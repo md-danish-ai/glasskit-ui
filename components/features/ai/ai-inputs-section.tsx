@@ -1,16 +1,25 @@
 "use client";
 
 import * as React from "react";
-import { PaperclipIcon, SendHorizontalIcon, SlidersIcon, SparklesIcon } from "lucide-react";
+import {
+  PaperclipIcon,
+  SendHorizontalIcon,
+  SlidersIcon,
+  SparklesIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Badge } from "@ui/badge";
-import { Button } from "@ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/select";
-import { Slider } from "@ui/slider";
-import { Textarea } from "@ui/textarea";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { AIPromptInput } from "@components/ai/ai-prompt-input";
-import { AI_MODELS, AI_PROMPT_SUGGESTIONS } from "@data/ai";
+import { Badge,
+  Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Slider,
+  Textarea,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import { AIPromptInput } from "@ai";
+import { AI_MODELS, AI_PROMPT_SUGGESTIONS } from "@data";
 
 export function AIInputsSection() {
   const [model, setModel] = React.useState<string>(AI_MODELS[0].id);

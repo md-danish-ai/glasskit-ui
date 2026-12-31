@@ -6,8 +6,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@ui/breadcrumb";
-import { Badge } from "@ui/badge";
+  Badge,
+} from "@ui";
 
 export function PageHeader({
   title,

@@ -1,5 +1,4 @@
-import { Badge } from "@ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ui/card";
+import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ui";
 
 export function StatusCard({
   title,

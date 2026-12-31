@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { saveGlassCss } from "@api/glass-css.api";
+import { saveGlassCss } from "@api";
 
 export const glassCssKeys = {
   all: ["glass-css"] as const,

@@ -1,5 +1,5 @@
-import { Badge } from "@ui/badge";
 import {
+  Badge,
   Table,
   TableBody,
   TableCaption,
@@ -7,9 +7,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@ui/table";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { COMPONENT_USAGE_ROWS } from "@data/tables";
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import { COMPONENT_USAGE_ROWS } from "@data";
 
 export function UsageTableCard() {
   return (

@@ -1,8 +1,8 @@
 "use client";
 
 import { AlertCircleIcon } from "lucide-react";
-import { Button } from "@ui/button";
-import { EmptyStateCard } from "@ui-cards/empty-state-card";
+import { Button } from "@ui";
+import { EmptyStateCard } from "@ui-cards";
 
 export default function ErrorPage({
   reset,

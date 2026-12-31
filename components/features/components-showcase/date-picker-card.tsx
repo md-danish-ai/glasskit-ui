@@ -1,14 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { format } from "date-fns";
+import {
+  format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import type { DateRange } from "react-day-picker";
-import { Button } from "@ui/button";
-import { Calendar } from "@ui/calendar";
-import { Label } from "@ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@ui/popover";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
+import { Button,
+  Calendar,
+  Label,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
 import { cn } from "@lib/utils";
 
 export function DatePickerCard() {

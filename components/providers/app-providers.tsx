@@ -1,15 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
-import { TooltipProvider } from "@ui/tooltip";
-import { DirectionProvider } from "@ui/direction";
-import { Toaster } from "@ui/sonner";
+import {
+  QueryClient,
+  QueryClientProvider } from "@tanstack/react-query";
+import { LazyMotion,
+  MotionConfig,
+  domAnimation } from "motion/react";
+import { TooltipProvider,
+  DirectionProvider,
+  Toaster,
+} from "@ui";
 import { AuthProvider } from "./auth-provider";
-import type { BackdropTheme, GlassConfig, GlassPreset, GlassTone } from "@app-types/glass";
-import { applyGlassConfigToDocument } from "@components/customizer/glass-css-generator";
-import { DEFAULT_PRESET, getBackdropTone } from "@components/customizer/glass-presets";
+import type { BackdropTheme, GlassConfig, GlassPreset, GlassTone } from "@app-types";
+import { applyGlassConfigToDocument, DEFAULT_PRESET, getBackdropTone } from "@customizer";
 
 type GlassThemeContextValue = {
   glassConfig: GlassConfig;

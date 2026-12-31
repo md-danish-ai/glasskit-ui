@@ -19,19 +19,22 @@
       }
     ],
     "paths": {
-      "@ui/*": ["./components/ui/*"],
-      "@ui-cards/*": ["./components/ui-cards/*"],
-      "@components/*": ["./components/*"],
+      "@ui": ["./components/ui/index.ts"],
+      "@ui-cards": ["./components/ui-cards/index.ts"],
+      "@shared": ["./components/shared/index.ts"],
+      "@skeleton": ["./components/ui-skeleton/index.ts"],
+      "@customizer": ["./components/customizer/index.ts"],
+      "@ai": ["./components/ai/index.ts"],
       "@features/*": ["./components/features/*"],
-      "@providers/*": ["./components/providers/*"],
-      "@hooks/*": ["./hooks/*"],
+      "@providers": ["./components/providers/index.ts"],
+      "@hooks": ["./hooks/index.ts"],
       "@lib/*": ["./lib/*"],
-      "@api/*": ["./lib/api/*"],
-      "@config/*": ["./lib/config/*"],
-      "@data/*": ["./lib/data/*"],
-      "@schemas/*": ["./lib/schemas/*"],
-      "@app-types/*": ["./lib/types/*"],
-      "@animations/*": ["./lib/animations/*"]
+      "@api": ["./lib/api/index.ts"],
+      "@config": ["./lib/config/index.ts"],
+      "@data": ["./lib/data/index.ts"],
+      "@schemas": ["./lib/schemas/index.ts"],
+      "@app-types": ["./lib/types/index.ts"],
+      "@animations": ["./lib/animations/index.ts"]
     }
   },
   "include": [

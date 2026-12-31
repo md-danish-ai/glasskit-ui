@@ -1,4 +1,4 @@
-import type { ComponentUsageRow } from "@app-types/charts";
+import type { ComponentUsageRow } from "@app-types";
 
 export const COMPONENT_USAGE_ROWS: ComponentUsageRow[] = [
   {

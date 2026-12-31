@@ -1,8 +1,14 @@
-import { TrendingDownIcon, TrendingUpIcon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
-import { Badge } from "@ui/badge";
+import {
+  TrendingDownIcon,
+  TrendingUpIcon } from "lucide-react";
+import { Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Badge,
+} from "@ui";
 import { cn } from "@lib/utils";
-import type { KpiMetric } from "@app-types/charts";
+import type { KpiMetric } from "@app-types";
 
 export function KpiCard({ metric, className }: { metric: KpiMetric; className?: string }) {
   const isUp = metric.trend === "up";

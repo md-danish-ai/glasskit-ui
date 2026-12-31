@@ -2,21 +2,31 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import {
+  useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { m } from "motion/react";
-import { EyeIcon, EyeOffIcon, LayersIcon, Loader2Icon, UserPlusIcon } from "lucide-react";
+import { EyeIcon,
+  EyeOffIcon,
+  LayersIcon,
+  Loader2Icon,
+  UserPlusIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ui/card";
-import { Input } from "@ui/input";
-import { Label } from "@ui/label";
-import { useAuth } from "@providers/auth-provider";
-import { isApiError } from "@api/http-client";
-import { registerSchema, type RegisterFormValues } from "@schemas/auth.schema";
-import { EASE_GLASS } from "@animations/motion-presets";
-import { SITE_CONFIG } from "@config/site";
+import { Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+} from "@ui";
+import { useAuth } from "@providers";
+import { isApiError } from "@api";
+import { registerSchema, type RegisterFormValues } from "@schemas";
+import { EASE_GLASS } from "@animations";
+import { SITE_CONFIG } from "@config";
 
 export function RegisterFeature() {
   const router = useRouter();

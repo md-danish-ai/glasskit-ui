@@ -32,9 +32,9 @@ import {
   YAxis,
   ZAxis,
 } from "recharts";
-import { ChartCard } from "@ui-cards/chart-card";
-import { Skeleton } from "@ui/skeleton";
-import { ScrollReveal } from "@components/shared/motion-primitives";
+import { ChartCard } from "@ui-cards";
+import { Skeleton } from "@ui";
+import { ScrollReveal } from "@shared";
 import {
   CATEGORY_SHARE_DATA,
   FUNNEL_ADOPTION_DATA,
@@ -43,7 +43,7 @@ import {
   RADIAL_PROGRESS_DATA,
   SCATTER_LATENCY_DATA,
   TREEMAP_COMPONENTS_DATA,
-} from "@data/charts";
+} from "@data";
 
 const TOOLTIP_STYLE: React.CSSProperties = {
   background: "rgba(15, 23, 42, 0.86)",

@@ -1,7 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon, CopyIcon, DownloadIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
+import {
+  CheckIcon,
+  CopyIcon,
+  DownloadIcon,
+  RotateCcwIcon,
+  SaveIcon } from "lucide-react";
 import { toast } from "sonner";
 import {
   type BackdropTheme,
@@ -10,18 +15,27 @@ import {
   generateGlassCss,
   hexToRgbTriplet,
   rgbTripletToHex,
-} from "./glass-css-generator";
-import { BACKDROP_OPTIONS, DEFAULT_PRESET, GLASS_PRESETS, type GlassPreset } from "./glass-presets";
-import { useSaveGlassCssMutation } from "@hooks/use-glass-css";
-import { useClipboard } from "@hooks/use-clipboard";
-import { Button } from "@ui/button";
-import { Badge } from "@ui/badge";
-import { Label } from "@ui/label";
-import { Slider } from "@ui/slider";
-import { Switch } from "@ui/switch";
-import { ThemePresetSelect } from "@components/shared/theme-preset-select";
-import { Separator } from "@ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
+  } from "./glass-css-generator";
+import { BACKDROP_OPTIONS,
+  DEFAULT_PRESET,
+  GLASS_PRESETS,
+  type GlassPreset } from "./glass-presets";
+import { useSaveGlassCssMutation,
+  useClipboard,
+} from "@hooks";
+import {
+  Button,
+  Badge,
+  Label,
+  Slider,
+  Switch,
+  Separator,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@ui";
+import { ThemePresetSelect } from "@shared";
 
 type GlassCustomizerToolProps = {
   config: GlassConfig;

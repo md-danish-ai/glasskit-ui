@@ -5,7 +5,7 @@ import type {
   RadarCapabilityPoint,
   ScatterLatencyPoint,
   TreemapNode,
-} from "@app-types/charts";
+} from "@app-types";
 
 export const MONTHLY_TRAFFIC_DATA: MonthlyTrafficPoint[] = [
   { month: "Jan", views: 420, saves: 185, exports: 92 },

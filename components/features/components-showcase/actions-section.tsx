@@ -1,17 +1,23 @@
 "use client";
 
-import { BoldIcon, ItalicIcon, PlusIcon, SparklesIcon, UnderlineIcon } from "lucide-react";
-import { Badge } from "@ui/badge";
-import { Button } from "@ui/button";
-import { ButtonGroup } from "@ui/button-group";
-import { Kbd } from "@ui/kbd";
-import { Toggle } from "@ui/toggle";
-import { ToggleGroup, ToggleGroupItem } from "@ui/toggle-group";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { CodePreview } from "@components/shared/code-preview";
-import { GlassHover, RippleSurface } from "@components/shared/motion-primitives";
+import {
+  BoldIcon,
+  ItalicIcon,
+  PlusIcon,
+  SparklesIcon,
+  UnderlineIcon } from "lucide-react";
+import { Badge,
+  Button,
+  ButtonGroup,
+  Kbd,
+  Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import { CodePreview, GlassHover, RippleSurface } from "@shared";
 
-const BUTTON_SNIPPET = `import { Button } from "@ui/button";
+const BUTTON_SNIPPET = `import { Button } from "@ui";
 
 <Button>Primary</Button>
 <Button variant="secondary">Secondary</Button>

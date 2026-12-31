@@ -1,3 +1,3 @@
 "use client";
 
-export { useGlassThemeContext as useGlassTheme } from "@providers/app-providers";
+export { useGlassThemeContext as useGlassTheme } from "@providers";

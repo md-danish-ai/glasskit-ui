@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import {
+  usePathname } from "next/navigation";
 import {
   BellIcon,
   BotIcon,
@@ -18,10 +19,11 @@ import {
   SparklesIcon,
   TerminalIcon,
   WrenchIcon,
-} from "lucide-react";
-import { Badge } from "@ui/badge";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/collapsible";
-import {
+  } from "lucide-react";
+import { Badge,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -33,12 +35,15 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from "@ui/sidebar";
-import { SidebarUserMenu } from "./sidebar-user-menu";
+} from "@ui";
+import {
+  SidebarUserMenu } from "./sidebar-user-menu";
 import { cn } from "@lib/utils";
-import { NAVIGATION_TREE, getGroupItemCount } from "@config/navigation";
-import { SITE_CONFIG } from "@config/site";
-import { isNavGroup, type NavIconKey } from "@app-types/navigation";
+import { NAVIGATION_TREE,
+  getGroupItemCount,
+  SITE_CONFIG,
+} from "@config";
+import { isNavGroup, type NavIconKey } from "@app-types";
 
 const ICON_MAP: Record<NavIconKey, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboardIcon,

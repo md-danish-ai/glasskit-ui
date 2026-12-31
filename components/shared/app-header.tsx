@@ -1,11 +1,14 @@
 "use client";
 
-import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
-import { SidebarTrigger } from "@ui/sidebar";
-import { Button } from "@ui/button";
-import { Kbd } from "@ui/kbd";
+import {
+  SearchIcon,
+  SlidersHorizontalIcon } from "lucide-react";
+import { SidebarTrigger,
+  Button,
+  Kbd,
+} from "@ui";
 import { ThemePresetSelect } from "./theme-preset-select";
-import { useGlassTheme } from "@hooks/use-glass-theme";
+import { useGlassTheme } from "@hooks";
 
 export function AppHeader({ onOpenCommand }: { onOpenCommand: () => void }) {
   const { activePresetId, applyPreset, setCustomizerOpen } = useGlassTheme();

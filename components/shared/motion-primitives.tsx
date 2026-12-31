@@ -7,7 +7,7 @@ import {
   MOTION_TIMING,
   SPRING_SNAPPY,
   VIEWPORT_ONCE,
-} from "@animations/motion-presets";
+} from "@animations";
 import { cn } from "@lib/utils";
 
 export function ScrollReveal({

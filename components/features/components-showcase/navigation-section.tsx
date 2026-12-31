@@ -8,44 +8,39 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@ui/breadcrumb";
-import { Button } from "@ui/button";
-import {
+  Button,
   Command,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
-} from "@ui/command";
-import { DirectionProvider } from "@ui/direction";
-import {
+  DirectionProvider,
   Menubar,
   MenubarContent,
   MenubarItem,
   MenubarMenu,
   MenubarSeparator,
   MenubarTrigger,
-} from "@ui/menubar";
-import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@ui/navigation-menu";
-import {
   Pagination,
   PaginationContent,
   PaginationItem,
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@ui/pagination";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { ALL_NAV_LEAVES } from "@config/navigation";
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import { ALL_NAV_LEAVES } from "@config";
 
 export function NavigationSection() {
   const [dir, setDir] = React.useState<"ltr" | "rtl">("ltr");

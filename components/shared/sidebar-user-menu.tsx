@@ -1,18 +1,22 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { ChevronsUpDownIcon, KeyRoundIcon, LogOutIcon, UserIcon } from "lucide-react";
-import { toast } from "sonner";
-import { Avatar, AvatarFallback } from "@ui/avatar";
 import {
+  useRouter } from "next/navigation";
+import { ChevronsUpDownIcon,
+  KeyRoundIcon,
+  LogOutIcon,
+  UserIcon } from "lucide-react";
+import { toast } from "sonner";
+import { Avatar,
+  AvatarFallback,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@ui/dropdown-menu";
-import { useAuth } from "@providers/auth-provider";
+} from "@ui";
+import { useAuth } from "@providers";
 import { cn } from "@lib/utils";
 
 function getInitials(name: string): string {

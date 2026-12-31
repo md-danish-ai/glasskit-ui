@@ -1,36 +1,52 @@
 "use client";
 
 import * as React from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, Controller } from "react-hook-form";
+import {
+  zodResolver } from "@hookform/resolvers/zod";
+import { useForm,
+  Controller } from "react-hook-form";
 import { SearchIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@ui/button";
-import { Calendar } from "@ui/calendar";
-import { Checkbox } from "@ui/checkbox";
-import {
+import { Button,
+  Calendar,
+  Checkbox,
   Combobox,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@ui/combobox";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@ui/field";
-import { Input } from "@ui/input";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@ui/input-group";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@ui/input-otp";
-import { Label } from "@ui/label";
-import { NativeSelect, NativeSelectOption } from "@ui/native-select";
-import { RadioGroup, RadioGroupItem } from "@ui/radio-group";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/select";
-import { Skeleton } from "@ui/skeleton";
-import { Slider } from "@ui/slider";
-import { Switch } from "@ui/switch";
-import { Textarea } from "@ui/textarea";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { BACKDROP_OPTIONS, DEFAULT_PRESET } from "@components/customizer/glass-presets";
-import { FRAMEWORK_OPTIONS, PRIORITY_OPTIONS, ROLE_OPTIONS } from "@data/forms";
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+  Label,
+  NativeSelect,
+  NativeSelectOption,
+  RadioGroup,
+  RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Skeleton,
+  Slider,
+  Switch,
+  Textarea,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import { BACKDROP_OPTIONS, DEFAULT_PRESET } from "@customizer";
+import { FRAMEWORK_OPTIONS, PRIORITY_OPTIONS, ROLE_OPTIONS } from "@data";
 import { DatePickerCard } from "./date-picker-card";
 import {
   contactSupportFormSchema,
@@ -39,7 +55,7 @@ import {
   type ContactSupportFormValues,
   type ProfileFormValues,
   type TokenPresetFormValues,
-} from "@schemas/forms.schema";
+} from "@schemas";
 
 export function FormsSection() {
   const [date, setDate] = React.useState<Date | undefined>(undefined);

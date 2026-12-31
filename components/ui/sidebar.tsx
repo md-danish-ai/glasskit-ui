@@ -3,11 +3,11 @@
 import * as React from "react";
 import { Slot as SlotPrimitive } from "radix-ui";
 import { PanelLeftIcon } from "lucide-react";
-import { useIsMobile } from "@hooks/use-mobile";
+import { useIsMobile } from "@hooks";
 import { cn } from "@lib/utils";
-import { Button } from "@ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@ui/sheet";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@ui/tooltip";
+import { Button } from "./button";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./sheet";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
 
 const SIDEBAR_WIDTH = "18.5rem";
 const SIDEBAR_WIDTH_ICON = "5.25rem";

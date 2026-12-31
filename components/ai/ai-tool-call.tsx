@@ -9,10 +9,14 @@ import {
   Loader2Icon,
   WrenchIcon,
 } from "lucide-react";
-import { SPRING_SNAPPY } from "@animations/motion-presets";
-import { cn } from "@lib/utils";
-import { Badge } from "@ui/badge";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/collapsible";
+import { SPRING_SNAPPY } from "@animations";
+import {
+  cn } from "@lib/utils";
+import { Badge,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@ui";
 
 export function AIToolCall({
   name,

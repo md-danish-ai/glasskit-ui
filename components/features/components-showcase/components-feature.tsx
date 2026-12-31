@@ -1,8 +1,8 @@
 "use client";
 
-import type { ComponentCategorySlug } from "@app-types/navigation";
-import { findNavLeafByHref } from "@config/navigation";
-import { PageHeader } from "@components/shared/page-header";
+import type { ComponentCategorySlug } from "@app-types";
+import { findNavLeafByHref } from "@config";
+import { PageHeader } from "@shared";
 import { ActionsSection } from "./actions-section";
 import { FormsSection } from "./forms-section";
 import { NavigationSection } from "./navigation-section";

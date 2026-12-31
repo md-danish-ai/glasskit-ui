@@ -5,7 +5,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@ui/empty";
+} from "@ui";
 import { cn } from "@lib/utils";
 
 export function EmptyStateCard({

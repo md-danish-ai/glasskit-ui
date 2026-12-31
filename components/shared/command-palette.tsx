@@ -11,11 +11,10 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "@ui/command";
-import { ALL_NAV_LEAVES } from "@config/navigation";
-import { GLASS_PRESETS } from "@components/customizer/glass-presets";
-import { useGlassTheme } from "@hooks/use-glass-theme";
-import { useKeyboardShortcut } from "@hooks/use-keyboard-shortcut";
+} from "@ui";
+import { ALL_NAV_LEAVES } from "@config";
+import { GLASS_PRESETS } from "@customizer";
+import { useGlassTheme, useKeyboardShortcut } from "@hooks";
 
 export function CommandPalette({
   open,

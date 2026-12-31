@@ -4,7 +4,7 @@ import * as React from "react";
 import { DayPicker } from "react-day-picker";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { cn } from "@lib/utils";
-import { buttonVariants } from "@ui/button";
+import { buttonVariants } from "./button";
 
 function Calendar({
   className,

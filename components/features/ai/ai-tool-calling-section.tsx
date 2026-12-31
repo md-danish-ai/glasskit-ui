@@ -3,10 +3,10 @@
 import * as React from "react";
 import { ShieldCheckIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@ui/button";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { AIToolCall } from "@components/ai/ai-tool-call";
-import { AI_TOOL_TRACE_FIXTURES } from "@data/ai";
+import { Button } from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import { AIToolCall } from "@ai";
+import { AI_TOOL_TRACE_FIXTURES } from "@data";
 
 export function AIToolCallingSection() {
   const [approvalState, setApprovalState] = React.useState<"pending" | "approved" | "denied">(

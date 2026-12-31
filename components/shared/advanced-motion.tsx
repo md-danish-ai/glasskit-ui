@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { SPRING_SNAPPY } from "@animations/motion-presets";
+import { SPRING_SNAPPY } from "@animations";
 import { cn } from "@lib/utils";
 
 export function SpotlightSurface({

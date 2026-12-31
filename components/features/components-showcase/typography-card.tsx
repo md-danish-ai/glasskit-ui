@@ -1,4 +1,4 @@
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
+import { GlassSectionCard } from "@ui-cards";
 
 export function TypographyCard() {
   return (

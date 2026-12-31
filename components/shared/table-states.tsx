@@ -1,6 +1,5 @@
-import { Skeleton } from "@ui/skeleton";
-import { TableCell, TableRow } from "@ui/table";
-import { EmptyStateCard } from "@ui-cards/empty-state-card";
+import { Skeleton, TableCell, TableRow } from "@ui";
+import { EmptyStateCard } from "@ui-cards";
 
 export function TableLoadingRows({ columns, rows = 5 }: { columns: number; rows?: number }) {
   return (

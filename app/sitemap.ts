@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_CONFIG } from "@config/site";
-import { ALL_NAV_LEAVES } from "@config/navigation";
+import { SITE_CONFIG } from "@config";
+import { ALL_NAV_LEAVES } from "@config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

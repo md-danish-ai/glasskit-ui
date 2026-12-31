@@ -16,22 +16,27 @@ import {
   sortFns,
   tableFeatures,
   useTable,
-} from "@tanstack/react-table";
-import { ArrowUpDownIcon, ChevronDownIcon } from "lucide-react";
-import { Badge } from "@ui/badge";
-import { Button } from "@ui/button";
-import { Checkbox } from "@ui/checkbox";
-import {
+  } from "@tanstack/react-table";
+import { ArrowUpDownIcon,
+  ChevronDownIcon } from "lucide-react";
+import { Badge,
+  Button,
+  Checkbox,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@ui/dropdown-menu";
-import { Input } from "@ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ui/table";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { COMPONENT_USAGE_ROWS } from "@data/tables";
-import type { ComponentUsageRow } from "@app-types/charts";
+  Input,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import { COMPONENT_USAGE_ROWS } from "@data";
+import type { ComponentUsageRow } from "@app-types";
 
 const features = tableFeatures({
   columnFilteringFeature,

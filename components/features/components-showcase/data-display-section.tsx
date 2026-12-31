@@ -1,20 +1,27 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDownIcon, ChevronRightIcon, LayersIcon, SparklesIcon } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ui/accordion";
-import { AspectRatio } from "@ui/aspect-ratio";
-import { Avatar, AvatarFallback } from "@ui/avatar";
-import { Button } from "@ui/button";
 import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  LayersIcon,
+  SparklesIcon } from "lucide-react";
+import { Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  AspectRatio,
+  Avatar,
+  AvatarFallback,
+  Button,
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@ui/carousel";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/collapsible";
-import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Item,
   ItemActions,
   ItemContent,
@@ -22,12 +29,10 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@ui/item";
-import { ScrollArea } from "@ui/scroll-area";
-import { FeatureCard } from "@ui-cards/feature-card";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { StatusCard } from "@ui-cards/status-card";
-import { GLASS_PRESETS } from "@components/customizer/glass-presets";
+  ScrollArea,
+} from "@ui";
+import { FeatureCard, GlassSectionCard, StatusCard } from "@ui-cards";
+import { GLASS_PRESETS } from "@customizer";
 import { DataTableCard } from "./data-table-card";
 import { TypographyCard } from "./typography-card";
 import { UsageTableCard } from "@features/dashboard/usage-table-card";

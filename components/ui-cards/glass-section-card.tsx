@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui";
 import { cn } from "@lib/utils";
 
 export function GlassSectionCard({

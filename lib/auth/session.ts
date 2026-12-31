@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import type { AuthUser } from "@app-types/auth";
+import type { AuthUser } from "@app-types";
 
 export const SESSION_COOKIE_NAME = "glasskit_session";
 

@@ -1,36 +1,49 @@
 "use client";
 
 import * as React from "react";
-import { FileCode2Icon, SparklesIcon } from "lucide-react";
-import { Avatar, AvatarFallback } from "@ui/avatar";
 import {
+  FileCode2Icon,
+  SparklesIcon } from "lucide-react";
+import { Avatar,
+  AvatarFallback,
   Attachment,
   AttachmentContent,
   AttachmentDescription,
   AttachmentGroup,
   AttachmentMedia,
   AttachmentTitle,
-} from "@ui/attachment";
-import { Bubble, BubbleContent, BubbleGroup } from "@ui/bubble";
-import { Marker, MarkerContent, MarkerIcon } from "@ui/marker";
-import { Message, MessageAvatar, MessageContent, MessageGroup, MessageHeader } from "@ui/message";
-import {
+  Bubble,
+  BubbleContent,
+  BubbleGroup,
+  Marker,
+  MarkerContent,
+  MarkerIcon,
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageGroup,
+  MessageHeader,
   MessageScroller,
   MessageScrollerButton,
   MessageScrollerContent,
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@ui/message-scroller";
-import { GlassSectionCard } from "@ui-cards/glass-section-card";
-import { AIMessage } from "@components/ai/ai-message";
-import { StreamingCaret, TextShimmer, TypingWave, VoiceWaveform } from "@components/ai/ai-motion";
-import { AIPromptInput } from "@components/ai/ai-prompt-input";
-import { AIToolCall } from "@components/ai/ai-tool-call";
-import { Button } from "@ui/button";
-import { generateGlassCss } from "@components/customizer/glass-css-generator";
-import { useGlassTheme } from "@hooks/use-glass-theme";
-import { AI_INITIAL_CONVERSATION, type AIChatMessageFixture } from "@data/ai";
+  Button,
+} from "@ui";
+import { GlassSectionCard } from "@ui-cards";
+import {
+  AIMessage,
+  StreamingCaret,
+  TextShimmer,
+  TypingWave,
+  VoiceWaveform,
+  AIPromptInput,
+  AIToolCall,
+} from "@ai";
+import { generateGlassCss } from "@customizer";
+import { useGlassTheme } from "@hooks";
+import { AI_INITIAL_CONVERSATION, type AIChatMessageFixture } from "@data";
 
 export function AIChatSection() {
   const { glassConfig } = useGlassTheme();

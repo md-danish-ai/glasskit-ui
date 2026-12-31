@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
-import { saveGlassCssSchema } from "@schemas/glass-css.schema";
+import { saveGlassCssSchema } from "@schemas";
 
 const MASTER_CSS_PATH = path.join(process.cwd(), "styles", "glass-customizer.css");
 
